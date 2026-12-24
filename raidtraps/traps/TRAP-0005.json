@@ -1,0 +1,73 @@
+{
+ "trap_id": "TRAP-0005",
+ "title": "Restore dead-ended when the file picker locked the app",
+ "bug_family": "state",
+ "trap_type": "state_persistence",
+ "root_cause": "Unlock tried to finish a restore that had no passphrase yet",
+ "affected_components": [
+  "recovery.html"
+ ],
+ "severity": "medium",
+ "impact": "Landed on History with no next step",
+ "origin": "found before release",
+ "reproduction": "Pick a backup file on a phone",
+ "expected": "Asks for the backup passphrase after unlock",
+ "observed": "Landed on History with no next step",
+ "evidence": [
+  {
+   "kind": "browser test failed, then passed",
+   "provenance": "DETERMINISTICALLY_VERIFIED"
+  }
+ ],
+ "source_locations": [
+  {
+   "file": "recovery.html",
+   "symbol": "opener()"
+  },
+  {
+   "file": "recovery.html",
+   "symbol": "restore()"
+  },
+  {
+   "file": "recovery.html",
+   "symbol": "keep()"
+  }
+ ],
+ "shared_mechanism": "Multi-step action interrupted by auto-lock",
+ "likely_sibling_locations": [
+  "opener()",
+  "restore()",
+  "keep()"
+ ],
+ "bug_hop_search_history": [
+  {
+   "run_id": "RS-20261223-recovery-01",
+   "note": "Checked print, the other action that leaves the app."
+  }
+ ],
+ "fix_history": [
+  {
+   "run_id": "RS-20261223-recovery-01",
+   "fix": "The locked file is held and Settings reopens at the right step"
+  }
+ ],
+ "original_failure_retest": {
+  "test": "backup goes to a new phone, twice, without doubling, even when the file picker locks the app",
+  "result": "pass"
+ },
+ "neighbor_retest": {
+  "test": "printing survives the phone switching screens, then clears",
+  "result": "pass"
+ },
+ "regression_added": "backup goes to a new phone, twice, without doubling, even when the file picker locks the app",
+ "false_positive_history": [],
+ "last_verified_version": "6c094e7e54cd40a16664fd6fa0a2966650f44626add87bd2886b3533e1f56a54",
+ "last_verified_commit": "see git log for this file",
+ "run_ids": [
+  "RS-20261223-recovery-01"
+ ],
+ "created_at": "2026-12-24T01:54:11+00:00",
+ "updated_at": "2026-12-24T01:54:11+00:00",
+ "uncertainty": "Not reproduced on a real phone",
+ "state": "RESOLVED"
+}

@@ -14,3 +14,6 @@ Recover original Group-Prep ZIP and manuscript from author-provided private sour
 
 ## Status
 Initial architecture contract only; subsequent source commits are prototypes until tested. No clinical or security certification.
+
+## Recovery log (prototype)
+`recovery.html` is the first working piece with encrypted storage: one-tap cravings, uses, wins, pain, sleep, missed doses and group, plus the My Tuesday page. Spec, limits and status: [docs/CRAVING_TRACKER.md](docs/CRAVING_TRACKER.md). Tested in desktop Chrome at phone size, not yet on a real phone.

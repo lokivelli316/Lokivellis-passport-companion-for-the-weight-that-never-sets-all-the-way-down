@@ -1,0 +1,48 @@
+{
+ "schema_version": 1,
+ "traps": [
+  {
+   "trap_id": "TRAP-0001",
+   "title": "Private content stays on screen after lock",
+   "state": "RESOLVED",
+   "severity": "high"
+  },
+  {
+   "trap_id": "TRAP-0002",
+   "title": "Clock change can lock the owner out",
+   "state": "RESOLVED",
+   "severity": "high"
+  },
+  {
+   "trap_id": "TRAP-0003",
+   "title": "Export left the vault open for a minute",
+   "state": "RESOLVED",
+   "severity": "high"
+  },
+  {
+   "trap_id": "TRAP-0004",
+   "title": "Two Unlock buttons, one wiped the typing",
+   "state": "RESOLVED",
+   "severity": "medium"
+  },
+  {
+   "trap_id": "TRAP-0005",
+   "title": "Restore dead-ended when the file picker locked the app",
+   "state": "RESOLVED",
+   "severity": "medium"
+  },
+  {
+   "trap_id": "TRAP-0006",
+   "title": "Inline comment disabled the rest of a line",
+   "state": "RESOLVED",
+   "severity": "high"
+  },
+  {
+   "trap_id": "TRAP-0007",
+   "title": "Large text overflowed small screens",
+   "state": "RESOLVED",
+   "severity": "medium"
+  }
+ ],
+ "certifies_builds": false
+}

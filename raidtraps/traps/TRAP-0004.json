@@ -1,0 +1,68 @@
+{
+ "trap_id": "TRAP-0004",
+ "title": "Two Unlock buttons, one wiped the typing",
+ "bug_family": "ui",
+ "trap_type": "ui_backend_wiring",
+ "root_cause": "Header button redrew the form instead of submitting it",
+ "affected_components": [
+  "recovery.html"
+ ],
+ "severity": "medium",
+ "impact": "Form cleared",
+ "origin": "found before release",
+ "reproduction": "Type passphrase, tap the header Unlock",
+ "expected": "Unlocks",
+ "observed": "Form cleared",
+ "evidence": [
+  {
+   "kind": "browser test failed, then passed",
+   "provenance": "DETERMINISTICALLY_VERIFIED"
+  }
+ ],
+ "source_locations": [
+  {
+   "file": "recovery.html",
+   "symbol": "paintState()"
+  },
+  {
+   "file": "recovery.html",
+   "symbol": "opener()"
+  }
+ ],
+ "shared_mechanism": "Two controls with one name and different effects",
+ "likely_sibling_locations": [
+  "paintState()",
+  "opener()"
+ ],
+ "bug_hop_search_history": [
+  {
+   "run_id": "RS-20261223-recovery-01",
+   "note": "Checked Keep it and Try again: distinct names, wired."
+  }
+ ],
+ "fix_history": [
+  {
+   "run_id": "RS-20261223-recovery-01",
+   "fix": "Header button hides while a form is up"
+  }
+ ],
+ "original_failure_retest": {
+  "test": "locked phone can log but cannot read",
+  "result": "pass"
+ },
+ "neighbor_retest": {
+  "test": "before a lock exists it says not saved, then keeps it",
+  "result": "pass"
+ },
+ "regression_added": "locked phone can log but cannot read",
+ "false_positive_history": [],
+ "last_verified_version": "6c094e7e54cd40a16664fd6fa0a2966650f44626add87bd2886b3533e1f56a54",
+ "last_verified_commit": "see git log for this file",
+ "run_ids": [
+  "RS-20261223-recovery-01"
+ ],
+ "created_at": "2026-12-24T01:54:11+00:00",
+ "updated_at": "2026-12-24T01:54:11+00:00",
+ "uncertainty": "Not reproduced on a real phone",
+ "state": "RESOLVED"
+}

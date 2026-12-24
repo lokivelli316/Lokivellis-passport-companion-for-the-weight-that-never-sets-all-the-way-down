@@ -1,0 +1,29 @@
+{"event": "dedup_decision", "trap_id": "TRAP-0001", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "decision": "new: no earlier traps in this repository"}
+{"event": "trap_created", "trap_id": "TRAP-0001", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "fix_recorded", "trap_id": "TRAP-0001", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "regression_added", "trap_id": "TRAP-0001", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "dedup_decision", "trap_id": "TRAP-0002", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "decision": "new: no earlier traps in this repository"}
+{"event": "trap_created", "trap_id": "TRAP-0002", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "fix_recorded", "trap_id": "TRAP-0002", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "regression_added", "trap_id": "TRAP-0002", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "dedup_decision", "trap_id": "TRAP-0003", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "decision": "new: no earlier traps in this repository"}
+{"event": "trap_created", "trap_id": "TRAP-0003", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "fix_recorded", "trap_id": "TRAP-0003", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "regression_added", "trap_id": "TRAP-0003", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "dedup_decision", "trap_id": "TRAP-0004", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "decision": "new: no earlier traps in this repository"}
+{"event": "trap_created", "trap_id": "TRAP-0004", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "fix_recorded", "trap_id": "TRAP-0004", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "regression_added", "trap_id": "TRAP-0004", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "dedup_decision", "trap_id": "TRAP-0005", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "decision": "new: no earlier traps in this repository"}
+{"event": "trap_created", "trap_id": "TRAP-0005", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "fix_recorded", "trap_id": "TRAP-0005", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "regression_added", "trap_id": "TRAP-0005", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "dedup_decision", "trap_id": "TRAP-0006", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "decision": "new: no earlier traps in this repository"}
+{"event": "trap_created", "trap_id": "TRAP-0006", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "fix_recorded", "trap_id": "TRAP-0006", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "regression_added", "trap_id": "TRAP-0006", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "dedup_decision", "trap_id": "TRAP-0007", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "decision": "new: no earlier traps in this repository"}
+{"event": "trap_created", "trap_id": "TRAP-0007", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "fix_recorded", "trap_id": "TRAP-0007", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "regression_added", "trap_id": "TRAP-0007", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "occurrence_appended", "trap_id": "TRAP-0007", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "note": "hotline number"}

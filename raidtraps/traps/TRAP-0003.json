@@ -1,0 +1,73 @@
+{
+ "trap_id": "TRAP-0003",
+ "title": "Export left the vault open for a minute",
+ "bug_family": "security",
+ "trap_type": "permission_auth",
+ "root_cause": "A hold meant for printing was also set by file saves",
+ "affected_components": [
+  "recovery.html"
+ ],
+ "severity": "high",
+ "impact": "Stayed open",
+ "origin": "found before release",
+ "reproduction": "Make a backup, leave the app",
+ "expected": "Locks at once",
+ "observed": "Stayed open",
+ "evidence": [
+  {
+   "kind": "browser test failed, then passed",
+   "provenance": "DETERMINISTICALLY_VERIFIED"
+  }
+ ],
+ "source_locations": [
+  {
+   "file": "recovery.html",
+   "symbol": "holdOpen()"
+  },
+  {
+   "file": "recovery.html",
+   "symbol": "VIEWS.preview"
+  },
+  {
+   "file": "recovery.html",
+   "symbol": "keep()"
+  }
+ ],
+ "shared_mechanism": "Shared grace period used wider than needed",
+ "likely_sibling_locations": [
+  "holdOpen()",
+  "VIEWS.preview",
+  "keep()"
+ ],
+ "bug_hop_search_history": [
+  {
+   "run_id": "RS-20261223-recovery-01",
+   "note": "Checked every holdOpen caller. Print is the only one left."
+  }
+ ],
+ "fix_history": [
+  {
+   "run_id": "RS-20261223-recovery-01",
+   "fix": "Only printing sets the hold"
+  }
+ ],
+ "original_failure_retest": {
+  "test": "a backup or a copy does not hold the door open",
+  "result": "pass"
+ },
+ "neighbor_retest": {
+  "test": "printing survives the phone switching screens, then clears",
+  "result": "pass"
+ },
+ "regression_added": "a backup or a copy does not hold the door open",
+ "false_positive_history": [],
+ "last_verified_version": "6c094e7e54cd40a16664fd6fa0a2966650f44626add87bd2886b3533e1f56a54",
+ "last_verified_commit": "see git log for this file",
+ "run_ids": [
+  "RS-20261223-recovery-01"
+ ],
+ "created_at": "2026-12-24T01:54:11+00:00",
+ "updated_at": "2026-12-24T01:54:11+00:00",
+ "uncertainty": "Not reproduced on a real phone",
+ "state": "RESOLVED"
+}

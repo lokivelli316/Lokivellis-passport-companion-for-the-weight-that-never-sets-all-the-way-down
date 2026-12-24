@@ -1,0 +1,63 @@
+{
+ "trap_id": "TRAP-0006",
+ "title": "Inline comment disabled the rest of a line",
+ "bug_family": "regression",
+ "trap_type": "regression",
+ "root_cause": "Repair inserted // in the middle of a one-line function",
+ "affected_components": [
+  "recovery.html"
+ ],
+ "severity": "high",
+ "impact": "Blank button, no idle lock",
+ "origin": "found before release",
+ "reproduction": "Any use after the first repair",
+ "expected": "Lock button labeled and idle lock armed",
+ "observed": "Blank button, no idle lock",
+ "evidence": [
+  {
+   "kind": "browser test failed, then passed",
+   "provenance": "DETERMINISTICALLY_VERIFIED"
+  }
+ ],
+ "source_locations": [
+  {
+   "file": "recovery.html",
+   "symbol": "paintState()"
+  }
+ ],
+ "shared_mechanism": "Dense one-line code plus line comments",
+ "likely_sibling_locations": [
+  "paintState()"
+ ],
+ "bug_hop_search_history": [
+  {
+   "run_id": "RS-20261223-recovery-01",
+   "note": "Searched for // mid-line with code after it: none left. INTRODUCED BY THIS RUN'S OWN REPAIR."
+  }
+ ],
+ "fix_history": [
+  {
+   "run_id": "RS-20261223-recovery-01",
+   "fix": "Comment changed to block form"
+  }
+ ],
+ "original_failure_retest": {
+  "test": "locks itself when idle",
+  "result": "pass"
+ },
+ "neighbor_retest": {
+  "test": "settings stick; motion pauses, stops and obeys the phone",
+  "result": "pass"
+ },
+ "regression_added": "locks itself when idle",
+ "false_positive_history": [],
+ "last_verified_version": "6c094e7e54cd40a16664fd6fa0a2966650f44626add87bd2886b3533e1f56a54",
+ "last_verified_commit": "see git log for this file",
+ "run_ids": [
+  "RS-20261223-recovery-01"
+ ],
+ "created_at": "2026-12-24T01:54:11+00:00",
+ "updated_at": "2026-12-24T01:54:11+00:00",
+ "uncertainty": "Not reproduced on a real phone",
+ "state": "RESOLVED"
+}
