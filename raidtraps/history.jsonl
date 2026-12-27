@@ -27,3 +27,6 @@
 {"event": "fix_recorded", "trap_id": "TRAP-0007", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
 {"event": "regression_added", "trap_id": "TRAP-0007", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
 {"event": "occurrence_appended", "trap_id": "TRAP-0007", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "note": "hotline number"}
+{"event": "created", "trap_id": "TRAP-0008", "run_id": "RS-20261227-companion-01", "at": "2026-12-27T05:55:23+00:00", "note": "Adding to a one-page sheet while locked hid the older copy"}
+{"event": "created", "trap_id": "TRAP-0009", "run_id": "RS-20261227-companion-01", "at": "2026-12-27T05:55:23+00:00", "note": "Details added while locked could replace chosen passports"}
+{"event": "created", "trap_id": "TRAP-0010", "run_id": "RS-20261227-companion-01", "at": "2026-12-27T05:55:23+00:00", "note": "File and print screens could leave the vault open for two minutes"}

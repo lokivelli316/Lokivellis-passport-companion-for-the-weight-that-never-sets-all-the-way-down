@@ -1,0 +1,59 @@
+{
+  "trap_id": "TRAP-0008",
+  "title": "Adding to a one-page sheet while locked hid the older copy",
+  "bug_family": "data",
+  "trap_type": "stale_state",
+  "root_cause": "A locked form cannot see the last sheet, so it saved a new one, and only the newest was read",
+  "affected_components": [
+    "app/index.html"
+  ],
+  "severity": "high",
+  "impact": "The call list disappeared after a locked edit",
+  "origin": "found before release",
+  "reproduction": "Save My Tuesday, lock, add one field, unlock",
+  "expected": "Nothing lost, nothing left open",
+  "observed": "The call list disappeared after a locked edit",
+  "evidence": [
+    {
+      "kind": "browser test failed, then passed",
+      "provenance": "DETERMINISTICALLY_VERIFIED"
+    }
+  ],
+  "source_locations": [
+    {
+      "file": "app/index.html",
+      "symbol": "fold()"
+    }
+  ],
+  "bug_hop_search_history": [
+    {
+      "run_id": "RS-20261227-companion-01",
+      "note": "Sibling FOUND: locked details replaced chosen passports (TRAP-0009). Sibling guarded: buildFront() could clear the no-PIN card if a lock landed mid-update."
+    }
+  ],
+  "fix_history": [
+    {
+      "run_id": "RS-20261227-companion-01",
+      "fix": "fold() carries earlier sheet fields forward"
+    }
+  ],
+  "original_failure_retest": {
+    "test": "adding to a one-page sheet while locked keeps what was on it, and locked details keep the passports",
+    "result": "pass"
+  },
+  "neighbor_retest": {
+    "test": "locked phone can write any page but read none",
+    "result": "pass"
+  },
+  "regression_added": "adding to a one-page sheet while locked keeps what was on it, and locked details keep the passports",
+  "false_positive_history": [],
+  "last_verified_version": "275270adeab5d33afc73b990b5bc75b74850d4f4f5210c169d325ea039adb287",
+  "last_verified_commit": "see git log for this file",
+  "run_ids": [
+    "RS-20261227-companion-01"
+  ],
+  "created_at": "2026-12-27T05:55:23+00:00",
+  "updated_at": "2026-12-27T05:55:23+00:00",
+  "uncertainty": "Not reproduced on a real phone",
+  "state": "RESOLVED"
+}
