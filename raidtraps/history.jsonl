@@ -30,3 +30,9 @@
 {"event": "created", "trap_id": "TRAP-0008", "run_id": "RS-20261227-companion-01", "at": "2026-12-27T05:55:23+00:00", "note": "Adding to a one-page sheet while locked hid the older copy"}
 {"event": "created", "trap_id": "TRAP-0009", "run_id": "RS-20261227-companion-01", "at": "2026-12-27T05:55:23+00:00", "note": "Details added while locked could replace chosen passports"}
 {"event": "created", "trap_id": "TRAP-0010", "run_id": "RS-20261227-companion-01", "at": "2026-12-27T05:55:23+00:00", "note": "File and print screens could leave the vault open for two minutes"}
+{"event": "dedup_decision", "trap_id": "TRAP-0011", "run_id": "RS-20261228-android-01", "at": "2026-12-28T21:43:42+00:00", "note": "New root cause. Compared with TRAP-0001 to TRAP-0010"}
+{"event": "trap_created", "trap_id": "TRAP-0011", "run_id": "RS-20261228-android-01", "at": "2026-12-28T21:43:42+00:00", "note": "Messages moved the call buttons under the thumb"}
+{"event": "dedup_decision", "trap_id": "TRAP-0012", "run_id": "RS-20261228-android-01", "at": "2026-12-28T21:43:42+00:00", "note": "New root cause. Compared with TRAP-0001 to TRAP-0010"}
+{"event": "trap_created", "trap_id": "TRAP-0012", "run_id": "RS-20261228-android-01", "at": "2026-12-28T21:43:42+00:00", "note": "Coming straight back could find the app open"}
+{"event": "dedup_decision", "trap_id": "TRAP-0013", "run_id": "RS-20261228-android-01", "at": "2026-12-28T21:43:42+00:00", "note": "New root cause. Compared with TRAP-0001 to TRAP-0010"}
+{"event": "trap_created", "trap_id": "TRAP-0013", "run_id": "RS-20261228-android-01", "at": "2026-12-28T21:43:42+00:00", "note": "A check passed or failed for the wrong reason"}

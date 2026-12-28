@@ -60,6 +60,24 @@
       "title": "File and print screens could leave the vault open for two minutes",
       "state": "RESOLVED",
       "severity": "high"
+    },
+    {
+      "trap_id": "TRAP-0011",
+      "title": "Messages moved the call buttons under the thumb",
+      "state": "ACTIVE",
+      "severity": "critical"
+    },
+    {
+      "trap_id": "TRAP-0012",
+      "title": "Coming straight back could find the app open",
+      "state": "RESOLVED",
+      "severity": "high"
+    },
+    {
+      "trap_id": "TRAP-0013",
+      "title": "A check passed or failed for the wrong reason",
+      "state": "RESOLVED",
+      "severity": "medium"
     }
   ],
   "certifies_builds": false
