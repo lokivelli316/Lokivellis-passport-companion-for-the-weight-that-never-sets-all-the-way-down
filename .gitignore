@@ -5,3 +5,7 @@ build/
 *.keystore
 *.apk
 local.properties
+emulator-pictures/
+*.p12
+*.b64
+*-key-*.txt
