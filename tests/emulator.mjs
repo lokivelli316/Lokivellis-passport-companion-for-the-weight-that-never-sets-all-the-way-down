@@ -42,10 +42,10 @@ const T = {
     await unlock(); await isOpen(); await nav('Pages'); await hit(/Pain-Pattern Journal/); await hit('Fill it out'); await write(box, 'sideways'); sh('settings put system accelerometer_rotation 0; settings put system user_rotation 1'); await nap(2500); shot('5-sideways'); const s = screen(); sh('settings put system user_rotation 0'); await nap(2000);
     ok(s.some(n => n.t.includes('sideways')), 'lost the words'); ok(s.some(n => n.id === 'lockword' && n.t === 'Open'), 'locked'); ok(screen().some(n => n.t.includes('sideways')), 'lost turning back');
   },
-  async 'the back button goes back a page, then leaves and locks, and half-written words are kept'() { sh('input keyevent 4'); await nap(800); ok(front() === PKG, 'left too soon'); for (let i = 0; i < 40 && front() === PKG; i++) { sh('input keyevent 4'); await nap(500); } ok(front() !== PKG, 'stuck in the app'); await open(); ok(/Locked/.test(await lockword()), 'open after leaving'); await unlock(); await isOpen(); await see(n => n.t.includes('sideways')); },
+  async 'the back button goes back a page, then leaves and locks, and half-written words are kept'() { sh('input keyevent 4'); await nap(800); ok(front() === PKG, 'left too soon'); for (let i = 0; i < 40 && !/launcher/.test(front() || ''); i++) { sh('input keyevent 4'); await nap(500); } ok(/launcher/.test(front() || ''), 'stuck in the app'); await open(); ok(/Locked/.test(await lockword()), 'open after leaving'); await unlock(); await isOpen(); await see(n => n.t.includes('sideways')); },
   async 'leaving and coming straight back still finds it locked'() {
-    for (const key of [3, 4, 3, 4]) { if (await lockword() !== 'Open') { await unlock(); await isOpen(); } await nav('Now'); await nap(500);
-      if (key === 4) for (let i = 0; i < 40 && screen().some(n => n.id === 'back' && n.t === 'Back'); i++) { sh('input keyevent 4'); await nap(300); }
+    // Starting fresh, unlocking leaves one page to go back through: Timeline, then Now, then out.
+    for (const key of [3, 4, 3, 4]) { kill(); await open(); await unlock(); await isOpen(); if (key === 4) { sh('input keyevent 4'); await see('Craving now'); ok(await lockword() === 'Open', 'left too soon'); }
       sh(`input keyevent ${key}; am start -n ${PKG}/${ACT}`); await nap(2500); ok(front() === PKG, 'did not come back'); ok(/Locked/.test(await lockword()), 'open after a quick ' + (key === 3 ? 'home' : 'back')); }
   },
   async 'Red-Flag Door works locked: the dialer opens with the number, and no call is placed'() {

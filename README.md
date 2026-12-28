@@ -19,4 +19,4 @@ Initial architecture contract only; subsequent source commits are prototypes unt
 `recovery.html` is the first working piece with encrypted storage: one-tap cravings, uses, wins, pain, sleep, missed doses and group, plus the My Tuesday page. Spec, limits and status: [docs/CRAVING_TRACKER.md](docs/CRAVING_TRACKER.md). Tested in desktop Chrome at phone size, not yet on a real phone.
 
 ## Passport Companion app
-`app/index.html` is the full app: encrypted vault, all eighteen pages, one timeline, exact export preview. `docs/ROADMAP.md` lists what is built and what is not. `docs/HANDOFF.md` is the next step, the Android APK. Tested in a desktop browser at phone size only. Not reviewed by a clinician or a security professional.
+`app/index.html` is the full app: encrypted vault, all eighteen pages, one timeline, exact export preview. `docs/ROADMAP.md` lists what is built and what is not. The Android app is in `android/` and carries that same file; GitHub builds the APK on every push. Tested in a desktop browser and on emulated Android 14 and 16, not on a real phone. Not reviewed by a clinician or a security professional.

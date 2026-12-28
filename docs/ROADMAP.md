@@ -24,7 +24,9 @@ Nothing from the README, `docs/`, the binding build prompt or the 25 December re
 | 18 Overlap Log, "this one pulled that one" | Built | the helpers |
 | All README passports, custom ones, several at once | Built | backup test; every page |
 | One timeline, selective export and print, exact preview | Built | every page (file is compared with the preview) |
-| Android shell, Keystore, signed APK from GitHub Actions | Claude Code | See `docs/HANDOFF.md` |
+| Android shell, phone key, file, print, dialer, back button | Built | `tests/emulator.mjs` on pretend phones, Android 14 and 16. Not on a real phone |
+| APK from GitHub Actions | Built | Every push. Test app only, until the permanent key exists |
+| Permanent signing key | HOLD | Rob makes it: `docs/SIGNING_KEY.md`. The signing itself is rehearsed in every build with a throwaway key |
 
 ## Recovery packet
 | Item | Status | What is left |
@@ -55,5 +57,7 @@ Book QR links into each page, caregiver instructions beyond the copy page, deskt
 Night log, Caregiver copy, Work and accommodation record. They were listed as "later" and needed nothing new.
 
 ## Needs a decision from the author
+- **`recovery.html` has a jumping-buttons bug:** its messages push the page down and let it jump back up nine seconds later. Fixed in `app/index.html`. `recovery.html` was left alone, as the handoff says. Say the word to fix it there too.
+- **Full phone:** the web viewer does not promise to keep an app's storage when a phone runs completely out of space. Android gives the app no switch for that. A backup file is the protection.
 - **Erase everything:** `MEDICAL_VAULT.md` asks for delete; the standing rules say history is never erased. The app archives only. Clearing the app's storage is the only full erase today.
 - **Tolerance warning on page 14:** uses the sentence already in `recovery.html`. It needs the author's and a clinician's approval.

@@ -4,6 +4,7 @@ name: Passport app
 on:
   push:
     branches: [main, 'passport-companion-*']
+    paths-ignore: ['raidspray/**', 'raidtraps/**'] # audit notes, nothing in the app
   workflow_dispatch:
 permissions:
   contents: read

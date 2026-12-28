@@ -1,6 +1,15 @@
 # Handoff to Claude Code: finish the APK
 The features live in one file, `app/index.html`. It works alone in a browser. Your job is the Android shell around that same file, the GitHub build, and the holds below. Read `CLAUDE.md` first. The owner works from his phone and wants plain language.
 
+**Status:** the shell is in `android/`, the build in `.github/workflows/android.yml`, the phone test in `tests/emulator.mjs`. Still open: the permanent key (`docs/SIGNING_KEY.md`), the holds at the bottom, and a real phone.
+
+Things worth knowing:
+- `applicationId` is `com.lokivelli.passport`. Never change it, and never rename the workflow file: both would stop updates.
+- Android 8 or newer, with an up-to-date Android System WebView (93+). Older gets a plain message instead of a blank screen.
+- `visibilitychange` does fire when the app is hidden (tested). The shell also locks the page itself the moment the person leaves.
+- The phone key is made once. If it ever goes missing the app refuses, rather than quietly making a new one.
+- A phone's own font size setting is ignored on purpose. The page has its own, 16 to 40.
+
 ## Do not
 - Edit root `index.html` or `recovery.html`. They stay as they are.
 - Fork the HTML for Android. The APK loads `app/` as it is, so the two cannot drift.
