@@ -1,5 +1,5 @@
 name: Passport app
-# Every push builds the APK and tries it on two pretend phones. Downloads are at the bottom of the run's page.
+# Every push builds the APK and tries it on three pretend phones. Downloads are at the bottom of the run's page.
 # Do not rename this file: Android only accepts an update with a higher number, and GitHub restarts the count for a new file.
 on:
   push:
@@ -97,7 +97,7 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: { api: [34, 36] }
+      matrix: { api: [30, 34, 36] }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
