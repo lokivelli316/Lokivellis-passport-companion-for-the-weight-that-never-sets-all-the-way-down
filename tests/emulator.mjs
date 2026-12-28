@@ -43,8 +43,13 @@ const T = {
     ok(s.some(n => n.t.includes('sideways')), 'lost the words'); ok(s.some(n => n.id === 'lockword' && n.t === 'Open'), 'locked'); ok(screen().some(n => n.t.includes('sideways')), 'lost turning back');
   },
   async 'the back button goes back a page, then leaves and locks, and half-written words are kept'() { sh('input keyevent 4'); await nap(800); ok(front() === PKG, 'left too soon'); for (let i = 0; i < 40 && front() === PKG; i++) { sh('input keyevent 4'); await nap(500); } ok(front() !== PKG, 'stuck in the app'); await open(); ok(/Locked/.test(await lockword()), 'open after leaving'); await unlock(); await isOpen(); await see(n => n.t.includes('sideways')); },
+  async 'leaving and coming straight back still finds it locked'() {
+    for (const key of [3, 4, 3, 4]) { if (await lockword() !== 'Open') { await unlock(); await isOpen(); } await nav('Now'); await nap(500);
+      if (key === 4) for (let i = 0; i < 40 && screen().some(n => n.id === 'back' && n.t === 'Back'); i++) { sh('input keyevent 4'); await nap(300); }
+      sh(`input keyevent ${key}; am start -n ${PKG}/${ACT}`); await nap(2500); ok(front() === PKG, 'did not come back'); ok(/Locked/.test(await lockword()), 'open after a quick ' + (key === 3 ? 'home' : 'back')); }
+  },
   async 'Red-Flag Door works locked: the dialer opens with the number, and no call is placed'() {
-    await hit(n => n.id === 'lockbtn' && n.t === 'Lock', { scroll: false }); await see(/^Locked/); await hit(n => n.id === 'door', { scroll: false }); await see('The Red-Flag Door'); shot('6-door'); await nap(10000); await see('Call 988'); await hit('Call 988'); await nap(2500); const at = front(); shot('7-dialer'); ok(/dialer/.test(at || ''), 'went to ' + at); await see(n => n.pkg === at && /988/.test(n.t)); ok(!/mCallState=[12]/.test(sh('dumpsys telephony.registry')), 'a call started');
+    if (await lockword() !== 'Open') { await unlock(); await isOpen(); } await hit(n => n.id === 'lockbtn' && n.t === 'Lock', { scroll: false }); await see(/^Locked/); await hit(n => n.id === 'door', { scroll: false }); await see('The Red-Flag Door'); shot('6-door'); await nap(10000); await see('Call 988'); await hit('Call 988'); await nap(2500); const at = front(); shot('7-dialer'); ok(/dialer/.test(at || ''), 'went to ' + at); await see(n => n.pkg === at && /988/.test(n.t)); ok(!/mCallState=[12]/.test(sh('dumpsys telephony.registry')), 'a call started');
     await open(); await hit(n => n.id === 'door', { scroll: false }).catch(() => { }); await hit('Text 988'); await nap(3000); ok(front() !== PKG, 'no message screen'); shot('8-text');
   },
   async 'backup file: saves where the person says, nothing readable in it; backing out saves nothing'() {

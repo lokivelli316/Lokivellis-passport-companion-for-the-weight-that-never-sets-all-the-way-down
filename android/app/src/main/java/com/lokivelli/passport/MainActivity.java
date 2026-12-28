@@ -207,9 +207,13 @@ public final class MainActivity extends Activity {
 
     @Override protected void onResume() { super.onResume(); systemScreen = false; }
 
-    @Override protected void onStop() {
-        super.onStop();
-        // The page locks itself when it's hidden. This is the second lock on the same door.
+    // Home, recent apps, or another app opening. Android can take a second to call the page hidden, and someone who comes right back would find it open.
+    @Override protected void onUserLeaveHint() { super.onUserLeaveHint(); lockPage(); }
+
+    // The page also locks itself when it's hidden. This is the second lock on the same door.
+    @Override protected void onStop() { super.onStop(); lockPage(); }
+
+    private void lockPage() {
         if (web != null && !systemScreen) web.evaluateJavascript("typeof lock==='function'&&lock('Locked while you were gone.')", null);
     }
 
@@ -225,7 +229,7 @@ public final class MainActivity extends Activity {
     private void back() {
         if (web == null) { finish(); return; }
         // Going to the background instead of closing gives half-written words time to be saved.
-        web.evaluateJavascript("window.passportBack?window.passportBack():false", went -> { if (!"true".equals(went)) moveTaskToBack(true); });
+        web.evaluateJavascript("window.passportBack?window.passportBack():false", went -> { if (!"true".equals(went)) { lockPage(); moveTaskToBack(true); } });
     }
 
     private void tooOld() {
