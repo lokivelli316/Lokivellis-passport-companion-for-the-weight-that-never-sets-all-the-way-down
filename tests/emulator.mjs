@@ -12,6 +12,8 @@ function screen(again = 5) {
   const all = [...x.matchAll(/<node ([^>]*?)\/?>/g)].map(([, a]) => { const g = k => un((a.match(new RegExp(`(?:^| )${k}="([^"]*)"`)) || [])[1] || ''), b = (g('bounds').match(/-?\d+/g) || [0, 0, 0, 0]).map(Number); return { t: g('text') || g('content-desc'), id: g('resource-id'), cls: g('class'), pkg: g('package'), pass: g('password') === 'true', b, x: (b[0] + b[2]) >> 1, y: (b[1] + b[3]) >> 1, seen: b[2] - b[0] > 4 && b[3] - b[1] > 4 }; });
   const stuck = all.find(n => /isn.t responding|keeps stopping/.test(n.t)), shut = all.find(n => n.t === 'Close app'); // the pretend phone's own apps, never ours: ours has to fail the test
   if (again && stuck && shut && !/Passport/.test(stuck.t)) { console.log('   closed a pop-up:', stuck.t); sh(`input tap ${shut.x} ${shut.y}; sleep 3`); return screen(again - 1); }
+  const old = all.find(n => /built for an older version of Android/.test(n.t)), fine = all.find(n => /^ok$/i.test(n.t)); // the pretend phone's own Messaging app says this
+  if (again && old && fine && !all.some(n => /Passport/.test(n.t))) { console.log('   closed a pop-up about', all.find(n => n.t)?.t); sh(`input tap ${fine.x} ${fine.y}; sleep 2`); return screen(again - 1); }
   if (again && all.some(n => n.pkg === 'com.android.systemui' && n.t === 'Do Not Disturb')) { console.log('   put the notification shade back up'); sh('cmd statusbar collapse; sleep 2'); return screen(again - 1); }
   return all;
 }
