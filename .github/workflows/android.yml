@@ -98,7 +98,11 @@ jobs:
     timeout-minutes: 45
     strategy:
       fail-fast: false
-      matrix: { api: [30, 34, 36] }
+      matrix:
+        include:
+          - { api: 30, target: google_apis }
+          - { api: 34, target: default } # the Google one kept freezing its own home screen
+          - { api: 36, target: google_apis }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -115,7 +119,7 @@ jobs:
       - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: ${{ matrix.api }}
-          target: google_apis
+          target: ${{ matrix.target }}
           arch: x86_64
           profile: pixel_6
           cores: 4

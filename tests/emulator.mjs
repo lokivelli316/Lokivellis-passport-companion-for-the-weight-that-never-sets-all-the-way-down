@@ -12,6 +12,7 @@ function screen(again = 5) {
   const all = [...x.matchAll(/<node ([^>]*?)\/?>/g)].map(([, a]) => { const g = k => un((a.match(new RegExp(`(?:^| )${k}="([^"]*)"`)) || [])[1] || ''), b = (g('bounds').match(/-?\d+/g) || [0, 0, 0, 0]).map(Number); return { t: g('text') || g('content-desc'), id: g('resource-id'), cls: g('class'), pkg: g('package'), pass: g('password') === 'true', b, x: (b[0] + b[2]) >> 1, y: (b[1] + b[3]) >> 1, seen: b[2] - b[0] > 4 && b[3] - b[1] > 4 }; });
   const stuck = all.find(n => /isn.t responding|keeps stopping/.test(n.t)), shut = all.find(n => n.t === 'Close app'); // the pretend phone's own apps, never ours: ours has to fail the test
   if (again && stuck && shut && !/Passport/.test(stuck.t)) { console.log('   closed a pop-up:', stuck.t); sh(`input tap ${shut.x} ${shut.y}; sleep 3`); return screen(again - 1); }
+  if (again && all.some(n => n.pkg === 'com.android.systemui' && n.t === 'Do Not Disturb')) { console.log('   put the notification shade back up'); sh('cmd statusbar collapse; sleep 2'); return screen(again - 1); }
   return all;
 }
 const is = (n, w) => typeof w === 'function' ? w(n) : w instanceof RegExp ? w.test(n.t) : n.t === w;
@@ -21,7 +22,7 @@ const typing = () => /mInputShown=true/.test(sh('dumpsys input_method')), hideKe
 async function hit(w, { nth = 0, scroll = true } = {}) { // scrolls until the thing is clear of the top bar and the bottom buttons, then taps it
   const [W, H] = size(); for (let i = 0; i < 44; i++) { const up = i % 44 > 21; // down the page, then back up it
     const n = screen().filter(n => is(n, w))[nth]; if (n && n.seen && (!scroll || (n.y > H * .17 && n.y < H * .84))) { sh(`input tap ${n.x} ${n.y}`); await nap(500); return n; }
-    if (n && scroll && n.seen && n.y <= H * .17) sh(`input swipe ${W >> 1} ${H * .4 | 0} ${W >> 1} ${H * .65 | 0} 1000`); else if (scroll) sh(`input swipe ${W - 20} ${H * (up ? .3 : .7) | 0} ${W - 20} ${H * (up ? .7 : .3) | 0} 1000`); await nap(500);
+    if (n && scroll && n.seen && n.y <= H * .17) sh(`input swipe ${W >> 1} ${H * .4 | 0} ${W >> 1} ${H * .65 | 0} 1000`); else if (scroll) sh(`input swipe ${W - 20} ${H * (up ? .3 : .7) | 0} ${W - 20} ${H * (up ? .7 : .3) | 0} 1000`); await nap(500); await hideKeys(); // a slow phone brings the keyboard up late, over the thing being looked for
   } shot('not-found'); throw new Error('could not tap ' + w + '. On screen: ' + screen().map(n => n.t).filter(Boolean).join(' | ').slice(0, 700));
 }
 const nav = n => hit(n, { scroll: false }), box = n => n.cls === 'android.widget.EditText', write = async (w, s, nth = 0) => { await hit(w, { nth }); await nap(600); sh('input text ' + s); await nap(400); await hideKeys(); };
@@ -82,7 +83,7 @@ const T = {
 const OLD = { async 'a web viewer that is too old gets a plain message, not a blank screen, and the window is marked private'() { sh(`am start -W -n ${PKG}/${ACT}`); await see(/too old to run Passport/); shot('old-phone'); ok(/fl=[^\n]*SECURE|FLAG_SECURE/.test(sh('dumpsys window windows')), 'not marked private'); sh('input keyevent 4'); await nap(1500); ok(front() !== PKG, 'back does not leave'); ok(!sh('logcat -d -b crash').includes(PKG), 'crashed'); } };
 adb('wait-for-device'); try { adb('root'); } catch { } await nap(2500); adb('wait-for-device'); sh('settings put secure immersive_mode_confirmations confirmed; settings put global window_animation_scale 0'); sh('locksettings set-disabled true');
 sh('settings put global hide_error_dialogs 1'); // the pretend phone's own home screen sometimes freezes and covers everything with a pop-up. Our own crashes are checked at the end.
-sh('input keyevent 3; sleep 15'); screen(); // let the pretend phone finish waking up
+sh('input keyevent 3; sleep 15; cmd statusbar collapse'); screen(); // let the pretend phone finish waking up
 for (const [p, f] of [[PKG, apk], [DBG, debug]]) { try { adb('uninstall', p); } catch { } adb('install', f); } adb('logcat', '-c');
 for (const [n, f] of Object.entries(+sh('getprop ro.build.version.sdk') < 33 ? OLD : T)) { if (process.env.ONLY && !n.includes(process.env.ONLY)) continue; const t = Date.now(); try { await f(); out.push(1); console.log('PASS', n, ((Date.now() - t) / 1000).toFixed(0) + 's'); } catch (e) { out.push(0); shot('FAIL-' + out.length); console.log('FAIL', n, '\n     ', String(e.message).slice(0, 1200)); } }
 { const bad = (sh('logcat -d -b crash') + sh('logcat -d -s ActivityManager:E')).split('\n').filter(l => /(Process:|ANR in|crash).*com\.lokivelli/.test(l)); out.push(bad.length ? 0 : 1); console.log(bad.length ? 'FAIL' : 'PASS', 'the app never crashed or froze', bad.slice(0, 5).join(' | ')); }
