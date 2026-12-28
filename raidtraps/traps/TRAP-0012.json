@@ -1,0 +1,76 @@
+{
+ "trap_id": "TRAP-0012",
+ "title": "Coming straight back could find the app open",
+ "bug_family": "security",
+ "trap_type": "concurrency_race",
+ "root_cause": "Locking waited for Android to call the page hidden, which can come after a quick return",
+ "affected_components": [
+  "android/app/src/main/java/com/lokivelli/passport/MainActivity.java"
+ ],
+ "severity": "high",
+ "impact": "App read \"Open\" after leaving with the back button, once, on Android 14",
+ "origin": "found before release",
+ "reproduction": "Leave with Home or Back and reopen within a second",
+ "expected": "Locked every time",
+ "observed": "App read \"Open\" after leaving with the back button, once, on Android 14",
+ "evidence": [
+  {
+   "kind": "emulator, one failure in run 52368467424",
+   "provenance": "OBSERVED"
+  },
+  {
+   "kind": "cause",
+   "provenance": "INFERRED"
+  }
+ ],
+ "source_locations": [
+  {
+   "file": "android/app/src/main/java/com/lokivelli/passport/MainActivity.java",
+   "symbol": "lockPage()"
+  },
+  {
+   "file": "android/app/src/main/java/com/lokivelli/passport/MainActivity.java",
+   "symbol": "back()"
+  },
+  {
+   "file": "android/app/src/main/java/com/lokivelli/passport/MainActivity.java",
+   "symbol": "onUserLeaveHint()"
+  }
+ ],
+ "shared_mechanism": "Security step tied to a late lifecycle event",
+ "likely_sibling_locations": [
+  "onStop()",
+  "page visibilitychange"
+ ],
+ "bug_hop_search_history": [
+  {
+   "run_id": "RS-20261228-android-01",
+   "note": "Checked Home, Back, recent apps and screen off. All lock."
+  }
+ ],
+ "fix_history": [
+  {
+   "run_id": "RS-20261228-android-01",
+   "fix": "Lock at the moment of leaving, as well as when hidden"
+  }
+ ],
+ "original_failure_retest": {
+  "test": "the back button goes back a page, then leaves and locks",
+  "result": "pass"
+ },
+ "neighbor_retest": {
+  "test": "leaving locks it; the screen going off locks it; backup file",
+  "result": "pass"
+ },
+ "regression_added": "leaving and coming straight back still finds it locked",
+ "false_positive_history": [],
+ "last_verified_version": "be95e6ee487b8def4791efca352ca075d1a8f8fea488aadebe21bf56a0b689f5",
+ "last_verified_commit": "16b95ec8ff6b9c3231d95f3cb2c2a2030a513fe9",
+ "run_ids": [
+  "RS-20261228-android-01"
+ ],
+ "created_at": "2026-12-28T21:43:42+00:00",
+ "updated_at": "2026-12-28T21:43:42+00:00",
+ "uncertainty": "Seen once. The test could also have looked while Android was between screens, so the cause is a judgement, not a proof",
+ "state": "RESOLVED"
+}

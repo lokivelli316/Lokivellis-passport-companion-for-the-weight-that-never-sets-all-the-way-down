@@ -1,0 +1,63 @@
+{
+ "trap_id": "TRAP-0002",
+ "title": "Clock change can lock the owner out",
+ "bug_family": "security",
+ "trap_type": "validation_input",
+ "root_cause": "Wait time trusted the device clock",
+ "affected_components": [
+  "recovery.html"
+ ],
+ "severity": "high",
+ "impact": "Permanent wait",
+ "origin": "found before release",
+ "reproduction": "Five wrong tries, then set the clock back over a year",
+ "expected": "Owner can still unlock",
+ "observed": "Permanent wait",
+ "evidence": [
+  {
+   "kind": "browser test failed, then passed",
+   "provenance": "DETERMINISTICALLY_VERIFIED"
+  }
+ ],
+ "source_locations": [
+  {
+   "file": "recovery.html",
+   "symbol": "unlock()"
+  }
+ ],
+ "shared_mechanism": "Absolute deadline compared with a clock that can move",
+ "likely_sibling_locations": [
+  "unlock()"
+ ],
+ "bug_hop_search_history": [
+  {
+   "run_id": "RS-20261223-recovery-01",
+   "note": "Checked idle timer: uses a duration, not a deadline."
+  }
+ ],
+ "fix_history": [
+  {
+   "run_id": "RS-20261223-recovery-01",
+   "fix": "A wait longer than the maximum is treated as a clock change"
+  }
+ ],
+ "original_failure_retest": {
+  "test": "wrong passphrase slows down, wipes nothing, and a clock change never locks you out",
+  "result": "pass"
+ },
+ "neighbor_retest": {
+  "test": "locks itself when idle",
+  "result": "pass"
+ },
+ "regression_added": "wrong passphrase slows down, wipes nothing, and a clock change never locks you out",
+ "false_positive_history": [],
+ "last_verified_version": "6c094e7e54cd40a16664fd6fa0a2966650f44626add87bd2886b3533e1f56a54",
+ "last_verified_commit": "see git log for this file",
+ "run_ids": [
+  "RS-20261223-recovery-01"
+ ],
+ "created_at": "2026-12-24T01:54:11+00:00",
+ "updated_at": "2026-12-24T01:54:11+00:00",
+ "uncertainty": "Not reproduced on a real phone",
+ "state": "RESOLVED"
+}

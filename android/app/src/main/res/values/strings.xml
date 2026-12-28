@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Passport</string>
+    <string name="file_saved">File saved.</string>
+    <string name="file_not_saved">No file was saved.</string>
+    <string name="file_failed">That file didn\u2019t save. Nothing in the app changed. Try again.</string>
+    <string name="no_phone_app">No app here can open that. The number is %1$s</string>
+    <string name="cannot_open">This phone couldn\u2019t open that screen.</string>
+    <string name="old_web_view">This phone\u2019s web viewer is missing or too old to run Passport.\n\nOpen the Play Store, update \u201CAndroid System WebView\u201D and \u201CChrome\u201D, then open Passport again.\n\nNothing you saved was touched.</string>
+</resources>

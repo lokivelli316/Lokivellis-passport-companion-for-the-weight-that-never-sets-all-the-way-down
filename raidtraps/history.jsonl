@@ -1,0 +1,38 @@
+{"event": "dedup_decision", "trap_id": "TRAP-0001", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "decision": "new: no earlier traps in this repository"}
+{"event": "trap_created", "trap_id": "TRAP-0001", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "fix_recorded", "trap_id": "TRAP-0001", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "regression_added", "trap_id": "TRAP-0001", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "dedup_decision", "trap_id": "TRAP-0002", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "decision": "new: no earlier traps in this repository"}
+{"event": "trap_created", "trap_id": "TRAP-0002", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "fix_recorded", "trap_id": "TRAP-0002", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "regression_added", "trap_id": "TRAP-0002", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "dedup_decision", "trap_id": "TRAP-0003", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "decision": "new: no earlier traps in this repository"}
+{"event": "trap_created", "trap_id": "TRAP-0003", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "fix_recorded", "trap_id": "TRAP-0003", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "regression_added", "trap_id": "TRAP-0003", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "dedup_decision", "trap_id": "TRAP-0004", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "decision": "new: no earlier traps in this repository"}
+{"event": "trap_created", "trap_id": "TRAP-0004", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "fix_recorded", "trap_id": "TRAP-0004", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "regression_added", "trap_id": "TRAP-0004", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "dedup_decision", "trap_id": "TRAP-0005", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "decision": "new: no earlier traps in this repository"}
+{"event": "trap_created", "trap_id": "TRAP-0005", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "fix_recorded", "trap_id": "TRAP-0005", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "regression_added", "trap_id": "TRAP-0005", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "dedup_decision", "trap_id": "TRAP-0006", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "decision": "new: no earlier traps in this repository"}
+{"event": "trap_created", "trap_id": "TRAP-0006", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "fix_recorded", "trap_id": "TRAP-0006", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "regression_added", "trap_id": "TRAP-0006", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "dedup_decision", "trap_id": "TRAP-0007", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "decision": "new: no earlier traps in this repository"}
+{"event": "trap_created", "trap_id": "TRAP-0007", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "fix_recorded", "trap_id": "TRAP-0007", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "regression_added", "trap_id": "TRAP-0007", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00"}
+{"event": "occurrence_appended", "trap_id": "TRAP-0007", "run_id": "RS-20261223-recovery-01", "at": "2026-12-24T01:54:11+00:00", "note": "hotline number"}
+{"event": "created", "trap_id": "TRAP-0008", "run_id": "RS-20261227-companion-01", "at": "2026-12-27T05:55:23+00:00", "note": "Adding to a one-page sheet while locked hid the older copy"}
+{"event": "created", "trap_id": "TRAP-0009", "run_id": "RS-20261227-companion-01", "at": "2026-12-27T05:55:23+00:00", "note": "Details added while locked could replace chosen passports"}
+{"event": "created", "trap_id": "TRAP-0010", "run_id": "RS-20261227-companion-01", "at": "2026-12-27T05:55:23+00:00", "note": "File and print screens could leave the vault open for two minutes"}
+{"event": "dedup_decision", "trap_id": "TRAP-0011", "run_id": "RS-20261228-android-01", "at": "2026-12-28T21:43:42+00:00", "note": "New root cause. Compared with TRAP-0001 to TRAP-0010"}
+{"event": "trap_created", "trap_id": "TRAP-0011", "run_id": "RS-20261228-android-01", "at": "2026-12-28T21:43:42+00:00", "note": "Messages moved the call buttons under the thumb"}
+{"event": "dedup_decision", "trap_id": "TRAP-0012", "run_id": "RS-20261228-android-01", "at": "2026-12-28T21:43:42+00:00", "note": "New root cause. Compared with TRAP-0001 to TRAP-0010"}
+{"event": "trap_created", "trap_id": "TRAP-0012", "run_id": "RS-20261228-android-01", "at": "2026-12-28T21:43:42+00:00", "note": "Coming straight back could find the app open"}
+{"event": "dedup_decision", "trap_id": "TRAP-0013", "run_id": "RS-20261228-android-01", "at": "2026-12-28T21:43:42+00:00", "note": "New root cause. Compared with TRAP-0001 to TRAP-0010"}
+{"event": "trap_created", "trap_id": "TRAP-0013", "run_id": "RS-20261228-android-01", "at": "2026-12-28T21:43:42+00:00", "note": "A check passed or failed for the wrong reason"}

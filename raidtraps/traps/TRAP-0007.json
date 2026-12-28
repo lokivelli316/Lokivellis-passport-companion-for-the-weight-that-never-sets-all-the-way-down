@@ -1,0 +1,73 @@
+{
+ "trap_id": "TRAP-0007",
+ "title": "Large text overflowed small screens",
+ "bug_family": "accessibility",
+ "trap_type": "ui_backend_wiring",
+ "root_cause": "Minimum widths set in rem outgrew the screen at 36px",
+ "affected_components": [
+  "recovery.html"
+ ],
+ "severity": "medium",
+ "impact": "Menu pushed out of reach",
+ "origin": "found before release",
+ "reproduction": "320px wide screen, text at 36",
+ "expected": "Menu tappable",
+ "observed": "Menu pushed out of reach",
+ "evidence": [
+  {
+   "kind": "browser test failed, then passed",
+   "provenance": "DETERMINISTICALLY_VERIFIED"
+  }
+ ],
+ "source_locations": [
+  {
+   "file": "recovery.html",
+   "symbol": ".grid"
+  },
+  {
+   "file": "recovery.html",
+   "symbol": "#ring"
+  },
+  {
+   "file": "recovery.html",
+   "symbol": ".nb"
+  }
+ ],
+ "shared_mechanism": "rem-sized minimums on narrow screens",
+ "likely_sibling_locations": [
+  ".grid",
+  "#ring",
+  ".nb"
+ ],
+ "bug_hop_search_history": [
+  {
+   "run_id": "RS-20261223-recovery-01",
+   "note": "Recurred once when the hotline number was set not to wrap. Same trap, second occurrence. Fixed."
+  }
+ ],
+ "fix_history": [
+  {
+   "run_id": "RS-20261223-recovery-01",
+   "fix": "Minimums capped to the screen; hotline number allowed to wrap"
+  }
+ ],
+ "original_failure_retest": {
+  "test": "big text, small phone, every theme: readable, tappable, nothing cut",
+  "result": "pass"
+ },
+ "neighbor_retest": {
+  "test": "big text, small phone, every theme: readable, tappable, nothing cut",
+  "result": "pass"
+ },
+ "regression_added": "big text, small phone, every theme: readable, tappable, nothing cut",
+ "false_positive_history": [],
+ "last_verified_version": "6c094e7e54cd40a16664fd6fa0a2966650f44626add87bd2886b3533e1f56a54",
+ "last_verified_commit": "see git log for this file",
+ "run_ids": [
+  "RS-20261223-recovery-01"
+ ],
+ "created_at": "2026-12-24T01:54:11+00:00",
+ "updated_at": "2026-12-24T01:54:11+00:00",
+ "uncertainty": "Not reproduced on a real phone",
+ "state": "RESOLVED"
+}

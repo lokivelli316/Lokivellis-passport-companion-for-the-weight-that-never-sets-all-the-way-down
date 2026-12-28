@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en" data-theme="nuclear">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0b05">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f4ff00'/%3E%3Cpath d='M9 6h11a3 3 0 0 1 3 3v17H9z'/%3E%3C/svg%3E">
+<title>Passport Companion</title>
+<style>
+:root{--size:20px;--breath:10s}
+[data-theme=nuclear]{--bg:#0b0b05;--fg:#fffbd1;--card:#1a1a0c;--line:#8c9100;--a:#f4ff00;--ink:#0b0b05;--b:#39ff14;--c:#ff8a1f}
+[data-theme=toxic]{--bg:#040d03;--fg:#e4ffdc;--card:#0d1f0a;--line:#3f9a2c;--a:#39ff14;--ink:#040d03;--b:#f4ff00;--c:#ff8a1f}
+[data-theme=biohazard]{--bg:#0d0702;--fg:#ffe9d3;--card:#221205;--line:#b3601a;--a:#ff8a1f;--ink:#0d0702;--b:#f4ff00;--c:#39ff14}
+[data-theme=migraine]{--bg:#17130d;--fg:#c9b48f;--card:#211b12;--line:#7a6846;--a:#b08a52;--ink:#17130d;--b:#a99a72;--c:#c08a5a}
+[data-theme=paper]{--bg:#fbf7e6;--fg:#1c1a10;--card:#fffef8;--line:#77704a;--a:#1c1a10;--ink:#f4ff00;--b:#2a5d1c;--c:#8f3f00}
+[data-theme=contrast]{--bg:#000;--fg:#fff;--card:#000;--line:#fff;--a:#fff;--ink:#000;--b:#fff;--c:#fff}
+*{box-sizing:border-box}
+html{font-size:var(--size);background:var(--bg)}
+body{margin:0 auto;max-width:44rem;padding:.8rem .8rem 7rem;font:1rem/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.15;margin:1.1rem 0 .5rem}h1{font-size:1.5rem;font-weight:900}h2{font-size:1.2rem;color:var(--b)}h3{font-size:1rem}
+h1:focus{outline:none}p{margin:.5rem 0}.soft{opacity:.86;font-size:.9rem}
+button,.btn,input,textarea,select{font:inherit;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:.6rem;min-height:max(48px,2.6rem);padding:.5rem .8rem;max-width:100%}
+button,.btn{font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+input:not([type=checkbox]):not([type=range]),textarea,select{width:100%}input[type=range]{width:100%;accent-color:var(--a);padding:0}
+input[type=checkbox]{width:28px;height:28px;min-height:0;accent-color:var(--a);flex:none}
+label{display:block;margin:.8rem 0;font-weight:600}label.tick{display:flex;gap:.7rem;align-items:center;min-height:48px}
+:focus-visible{outline:4px solid var(--b);outline-offset:3px}
+.go{background:var(--a);color:var(--ink);border-color:var(--a)}
+#big{width:100%;margin:.8rem 0;min-height:34vh;font-size:2rem;font-weight:900;border:0;border-radius:1rem;box-shadow:0 0 0 .3rem var(--bg),0 0 0 .55rem var(--a)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.6rem),1fr));gap:.6rem;margin:.8rem 0}.stack{display:grid;gap:.6rem;margin:.8rem 0}
+.card{border:2px solid var(--line);border-radius:.8rem;background:var(--card);padding:.8rem;margin:.8rem 0}.card.hot{border-color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}button[aria-pressed=true]{background:var(--b);color:var(--bg);border-color:var(--b)}
+#state{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-bottom:2px solid var(--line);padding-bottom:.5rem}
+/* Messages float over the page. If they took up room, every button would jump when one goes away, and a thumb headed for one call button would hit the next. */
+#say{position:absolute;left:.8rem;right:.8rem;bottom:calc(100% + .4rem);max-width:46rem;margin:0 auto;background:var(--b);color:var(--bg);font-weight:700;padding:.6rem .8rem;border-radius:.6rem;box-shadow:0 0 0 .2rem var(--bg)}#say:empty{display:none}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;gap:.3rem;padding:.4rem .4rem calc(.4rem + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:11rem;padding:.3rem;font-size:min(.85rem,20px)}nav button[aria-current=page]{background:var(--a);color:var(--ink);border-color:var(--a)}
+#ring{width:min(9rem,55vw);aspect-ratio:1;margin:1.5rem auto;border-radius:50%;border:.5rem solid var(--b);transform:scale(.8);animation:breathe var(--breath) ease-in-out infinite}
+[data-motion=paused] #ring{animation-play-state:paused}[data-motion=off] #ring{animation:none;transform:none}
+@keyframes breathe{0%,100%{transform:scale(.6)}40%{transform:scale(1)}}
+ul{padding-left:1.2rem}pre{white-space:pre-wrap;font:inherit}
+.nb{display:block}
+[hidden]{display:none!important}
+#paper{display:none}
+@media print{body>*{display:none!important}#paper{display:block!important;white-space:pre-wrap;color:#000;font:12pt/1.5 Georgia,serif}html,body{background:#fff;padding:0}}
+
+[data-eye=migraine] :is(header,main,nav){filter:brightness(.72) saturate(.55) sepia(.18)}[data-eye=glare] :is(header,main,nav){filter:contrast(.86) brightness(.9)}[data-eye=bold] body{font-weight:600;line-height:1.6;letter-spacing:.01em}[data-eye=bold] :is(button,.btn,input,textarea,select,.card){border-width:4px}
+header{display:grid;gap:.4rem}#door{width:100%}
+summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}summary::before{content:"+";font-size:1.5rem;width:1.6rem;color:var(--a)}details[open]>summary::before{content:"\2212"}
+.f{margin:1rem 0}.f>.top{display:flex;justify-content:space-between;align-items:end;gap:.5rem}.f label{margin:0;flex:1}.f>.top{margin-bottom:.4rem}.unk{font-size:.8rem;padding:.3rem .6rem;flex:none}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.6rem}.k{font-weight:700;margin:.6rem 0 0;color:var(--b)}.v{white-space:pre-wrap;margin:0}
+.row{display:flex;gap:.4rem;align-items:center;margin:.4rem 0}.row input{flex:1;min-width:0}.row button{flex:none;min-width:48px}
+.huge{font-size:1.5rem;line-height:1.35;white-space:pre-wrap}.old{border-left:4px solid var(--line);padding-left:.6rem;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<header><div id="state"><button id="back" hidden>Back</button><b id="lockword">Starting…</b><button id="lockbtn" hidden></button></div><button id="door">Red-Flag Door</button></header>
+<main id="main"></main>
+<nav aria-label="Main"><div id="say" role="status" aria-live="polite"></div><button data-go="home">Now</button><button data-go="pages">Pages</button><button data-go="timeline">Timeline</button><button data-go="set">Settings</button></nav>
+<div id="paper"></div>
+<noscript>This page needs JavaScript. In an emergency call 911. For a crisis call or text 988.</noscript>
+<script>
+'use strict';
+/* Passport Companion. No network calls. Contract: CLAUDE.md, docs/WORKING_PAGES.md, docs/HANDOFF.md. Lock code carried over from recovery.html. */
+const $ = s => document.querySelector(s), main = $('#main');
+const el = (tag, props = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) n[k] = v; else if (k === 'value' || k === 'checked') n[k] = v;
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  n.append(...kids.flat(9).filter(x => x != null && x !== false)); return n;
+};
+const btn = (label, onclick, cls = '') => el('button', { type: 'button', class: cls || null, onclick }, label);
+let sayTimer; const say = t => { $('#say').textContent = t; clearTimeout(sayTimer); sayTimer = setTimeout(() => $('#say').textContent = '', 9000); }; $('#say').onclick = () => { $('#say').textContent = ''; };
+
+/* ---------- bytes ---------- */
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = buf => { let s = ''; for (const c of new Uint8Array(buf)) s += String.fromCharCode(c); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+const uuid = () => { const b = rnd(16); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128; const h = [...b].map(x => x.toString(16).padStart(2, '0')).join(''); return h.replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-'); };
+
+/* ---------- storage: ciphertext only, plus the public key and the call card if you choose to show it ---------- */
+let db = null, dead = '';
+const openDb = () => new Promise((ok, no) => {
+  const r = indexedDB.open('passport-companion', 1);
+  r.onupgradeneeded = () => { r.result.createObjectStore('meta'); r.result.createObjectStore('sealed', { keyPath: 'id' }); };
+  r.onsuccess = () => { r.result.onversionchange = () => r.result.close(); ok(r.result); }; r.onerror = () => no(r.error); r.onblocked = () => no(new Error('blocked'));
+});
+// Resolves only after the transaction has committed, so "Saved" means saved.
+const tx = (stores, mode, fn) => new Promise((ok, no) => {
+  const t = db.transaction(stores, mode, { durability: 'strict' }); let out;
+  t.oncomplete = () => ok(out && 'result' in out ? out.result : out); t.onabort = t.onerror = () => no(t.error || new Error('storage stopped'));
+  try { out = fn(t); } catch (e) { t.abort(); no(e); }
+});
+const getMeta = k => tx(['meta'], 'readonly', t => t.objectStore('meta').get(k));
+
+/* ---------- vault: locked means "can add, cannot read" ---------- */
+const ITER = 600000, EC = { name: 'ECDH', namedCurve: 'P-256' };
+let priv = null, epoch = 0, damaged = 0, hasVault = false;
+const isOpen = () => !!priv;
+const passKey = async (pass, salt, iter) => crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter },
+  await crypto.subtle.importKey('raw', enc.encode(pass.normalize('NFKC')), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+const box = async (pass, bytes, extra) => {
+  const head = { v: 1, kdf: 'PBKDF2-SHA256', iter: ITER, salt: b64(rnd(16)), iv: b64(rnd(12)), ...extra };
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: unb64(head.iv), additionalData: enc.encode(JSON.stringify(head)) }, await passKey(pass, unb64(head.salt), ITER), bytes);
+  return { head, ct: b64(ct) };
+};
+const unbox = async (pass, b) => {
+  if (!b || !b.head || b.head.v !== 1 || !(b.head.iter >= 100000 && b.head.iter <= 5000000)) throw new Error('format');
+  return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(b.head.iv), additionalData: enc.encode(JSON.stringify(b.head)) }, await passKey(pass, unb64(b.head.salt), b.head.iter), unb64(b.ct));
+};
+const recKey = async (mine, theirs, use) => {
+  const bits = await crypto.subtle.deriveBits({ name: 'ECDH', public: theirs }, mine, 256);
+  return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: enc.encode('passport-companion/1') },
+    await crypto.subtle.importKey('raw', bits, 'HKDF', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, [use]);
+};
+const aad = (vid, id) => enc.encode('1|' + vid + '|' + id);
+const seal = async (vault, id, obj) => {
+  const { vid, pub } = vault.head, eph = await crypto.subtle.generateKey(EC, false, ['deriveBits']);
+  const key = await recKey(eph.privateKey, await crypto.subtle.importKey('raw', unb64(pub), EC, false, []), 'encrypt');
+  const raw = enc.encode(JSON.stringify(obj)), padded = new Uint8Array(Math.ceil((raw.length + 1) / 1024) * 1024).fill(32); padded.set(raw); // size gives nothing away
+  const iv = rnd(12);
+  return { id, vid, epk: b64(await crypto.subtle.exportKey('raw', eph.publicKey)), iv: b64(iv), ct: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: aad(vid, id) }, key, padded)) };
+};
+const unseal = async (r, key = priv) => {
+  const k = await recKey(key, await crypto.subtle.importKey('raw', unb64(r.epk), EC, false, []), 'decrypt');
+  return JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(r.iv), additionalData: aad(r.vid, r.id) }, k, unb64(r.ct))));
+};
+/* ---------- the pages. Labels come from docs/WORKING_PAGES.md. Types: l line, t long text, d date, dt date+time, c pick one, m pick any, o ordered list, p people, r treatment, L1/L2 Truth Gate line ---------- */
+const G = { pain: 'Pain and treatment pages', add: 'Addiction Passport pages', more: 'From the chapters', extra: 'More pages' };
+const M = {
+  pain: { n: 1, g: 'pain', t: 'Pain-Pattern Journal', s: 'Under a minute on a bad day.', f: [['level', 'Pain level (your scale, kept consistent)', 'l'], ['where', 'Where it sat', 't'], ['before', 'What preceded it (sleep, weather, food, stress, activity, nothing)', 't'], ['tried', 'What I tried', 't'], ['did', 'What it did', 't'], ['happened', 'What happened (facts only)', 'L1'], ['weather', 'What I felt / assumed (weather, labeled as weather)', 'L2']] },
+  track: { n: 2, g: 'pain', t: 'Tracking Page', s: 'The daily page. Same record as the Journal, so nothing goes in twice.', same: 'pain', f: [['level', 'Pain level', 'l'], ['where', 'Where it sat', 't'], ['before', 'What preceded it', 't'], ['tried', 'What I tried', 't'], ['did', 'What it did', 't'], ['lost', 'What I lost today (missed work, events, sleep)', 't'], ['happened', 'What happened (facts)', 'L1'], ['weather', 'Weather (feelings, assumptions, labeled)', 'L2']] },
+  flare: { n: 3, g: 'pain', t: 'Flare Reconstruction', s: 'For after a flare, not during.', f: [['opened', 'When did it fully open? (date, time)', 'dt'], ['first', 'Working backward: when do I first remember a warning sign?', 't'], ['signs', 'What were the warning signs, in order?', 'o'], ['h_sleep', 'The 48 hours before: sleep', 't'], ['h_food', 'The 48 hours before: food', 't'], ['h_weather', 'The 48 hours before: weather', 't'], ['h_exert', 'The 48 hours before: exertion', 't'], ['h_stress', 'The 48 hours before: stress', 't'], ['h_meds', 'The 48 hours before: medication timing', 't'], ['window', 'Was there a window where earlier action might have changed the outcome? When?', 't'], ['tried', 'What did I try once it opened, and in what order?', 'o'], ['moved', 'What actually moved it, even slightly?', 't'], ['worse', 'What made it worse?', 't'], ['cost', 'Total cost (hours or days lost, what got cancelled, recovery time after)', 't'], ['next', 'One thing to test next time', 't']] },
+  truth: { n: 4, g: 'pain', t: 'Truth Gate', s: 'Three lanes. It works inside every other page too.', f: [['l1', 'Lane One: What happened', 'L1'], ['l2', 'Lane Two: What I felt', 'L2'], ['l3', 'Lane Three: What I assumed or reconstructed (dated, to be audited later)', 'L3']] },
+  appt: { n: 5, g: 'pain', t: 'Pre-Appointment Preparation Sheet', f: [['headline', 'Since the last visit: the headline in one sentence (better, worse, same, new)', 't'], ['freq', 'Frequency and severity, from the record, not from memory (attacks per week/month, average and worst levels)', 't'], ['meds', 'Current medications and doses, including over-the-counter and anything self-managed', 't'], ['changed', 'What changed since last time (started, stopped, dose changes, side effects, life events)', 't'], ['three', 'The three questions I am not leaving without answers to', 'o'], ['want', 'What I want from this visit (referral, medication review, imaging, documentation, a plan for X)', 't'], ['minor', 'The thing I keep not mentioning because it feels minor or embarrassing (say it: minor is the doctor\u2019s call, not yours)', 't'], ['offered', 'If offered a new treatment, my questions: what should it do, by when, what side effects mean stop, what is the plan if it fails', 't'], ['answers', 'After the visit: the answers', 't']] },
+  med: { n: 6, g: 'pain', t: 'Medication and Treatment History Log', s: 'Prescriptions, over-the-counter, supplements, devices, physical therapy, injections and things tried on my own.', name: 'what', f: [['what', 'Treatment / medication', 'l'], ['kind', 'What kind', 'c', ['Prescription', 'Over-the-counter', 'Supplement', 'Device', 'Physical therapy', 'Injection', 'Tried on my own', 'Other']], ['dose', 'Dose and schedule', 't'], ['start', 'Started', 'l'], ['stop', 'Stopped', 'l'], ['did', 'What it did', 't'], ['side', 'Side effects / cost', 't'], ['state', 'Still running, or ended?', 'c', ['Still running', 'Ended']], ['why', 'Why it ended', 't']] },
+  side: { n: 7, g: 'pain', t: 'Medication Side-Effect Timeline', f: [['med', 'From my treatment log', 'r'], ['what', 'Medication and dose', 'l'], ['effect', 'Side effect noticed', 't'], ['how', 'How severe', 'c', ['Mild', 'Moderate', 'Had to stop']], ['start', 'Date it started', 'd'], ['told', 'Date I reported it', 'd'], ['whom', 'To whom', 'l']] },
+  cost: { n: 8, g: 'pain', t: 'Functional Cost Log', f: [['date', 'Date', 'd'], ['what', 'What I cancelled or couldn\u2019t do (work shift, appointment, meal, event)', 't'], ['long', 'How long I was down (hours / days)', 'l'], ['after', 'What recovery cost afterward (the two-day-later bill)', 't'], ['who', 'Who it affected besides me', 't']] },
+  pace: { n: 9, g: 'pain', t: 'Pacing Log', s: 'The last three stay open. Come back when you know.', f: [['what', 'What I did (and roughly how long)', 't'], ['same', 'How I felt that same day', 't'], ['later', 'How I felt 12 to 48 hours later (or beyond)', 't'], ['cost', 'What it cost me in the days after', 't']] },
+  er: { n: 10, g: 'pain', t: 'Emergency / ER Prep Sheet', sheet: 1, f: [['name', 'Name', 'l'], ['dob', 'Date of birth', 'l'], ['blood', 'Blood type (if known)', 'l'], ['allergy', 'Allergies (drugs and other)', 't'], ['meds', 'Current medications and doses', 't'], ['cond', 'Conditions, in one line', 'l'], ['doc', 'Primary doctor / specialist: name and number', 't'], ['contact', 'Emergency contact', 't'], ['first', 'One sentence a doctor should read first', 't'], ['base', 'My normal baseline', 't'], ['tonight', 'What is different tonight', 't']] },
+  amp: { n: 11, g: 'pain', t: 'Amputation Passport Page', carry: ['name', 'date', 'level', 'surgeon', 'primary', 'rehab', 'pros', 'contact'], f: [['name', 'Name', 'l'], ['date', 'Amputation date', 'l'], ['level', 'Level / side', 'l'], ['surgeon', 'Surgeon', 'l'], ['primary', 'Primary provider', 'l'], ['rehab', 'Rehab / PT', 'l'], ['pros', 'Prosthetist', 'l'], ['contact', 'Emergency contact', 'l'], ['diff', 'What is different today?', 't'], ['hurts', 'What hurts / where? (residual limb, phantom, or both)', 't'], ['due', 'What care was due?', 't'], ['actual', 'What care actually happened?', 't'], ['ask', 'What did I ask for?', 't'], ['tell', 'Who did I tell?', 't'], ['resp', 'What was the response?', 't'], ['next', 'What needs to happen next?', 't']] },
+  ampsub: { g: 'extra', t: 'Amputation care record', s: 'Optional extras for the Amputation page. One thing per entry.', f: [['kind', 'What this is about', 'c', ['Wound / dressing', 'PT / OT', 'Mobility aid', 'Fit, skin or socket', 'Fall or near-fall', 'Transfer', 'Something in the way', 'Food', 'A reading', 'Residual limb feeling', 'Phantom feeling']], ['what', 'What happened', 't'], ['due', 'What was due, and when', 't'], ['happened', 'Did it happen?', 'c', ['Yes', 'Partly', 'Missed', 'Late']], ['why', 'Reason given', 't'], ['told', 'Who I told, and when', 't'], ['resp', 'What came back', 't'], ['next', 'Follow-up', 't']] },
+  intake: { n: 12, g: 'add', t: 'Intake', s: 'So you only have to dig it all up once.', sheet: 1, f: [['used', 'Substances used, route and last use', 't'], ['longest', 'Longest recovery stretch and what helped', 't'], ['meds', 'Medication history, doses as prescribed, effects and adverse reactions', 't'], ['other', 'Other pain, sleep or health passports and allergies', 't'], ['clinic', 'Clinic, pharmacy, counselor and contact details', 't'], ['nalox', 'Naloxone location and trusted support person', 't']] },
+  group: { n: 13, g: 'add', t: 'Before Group', f: [['high', 'High of the week', 't'], ['low', 'Low of the week', 't'], ['concerns', 'Cravings, pain, sleep or medication concerns', 't'], ['week', 'Goal for this week', 't'], ['month', 'Goal for this month', 't'], ['like', 'Something I would like to do; questions for my counselor', 't']] },
+  slip: { n: 14, g: 'add', t: 'If I Slipped: Work the Case', s: '\u201CInvestigation wants cause. Cause, not excuse.\u201D', f: [['what', 'Date and what happened (observations)', 'L1'], ['before', 'What was happening beforehand; possible triggers', 't'], ['told', 'What I felt, assumed or told myself', 'L2'], ['after', 'What happened afterward; what remains unknown', 't'], ['who', 'Who I told and when; support received', 't'], ['now', 'What changes now; next appointment or follow-up', 't'], ['worked', 'What worked during the clean stretch', 't']] },
+  tues: { n: 15, g: 'add', t: 'My Tuesday Page', s: 'Written before I need it.', sheet: 1, f: [['people', 'Who I call first, then who I call if they do not answer', 'p'], ['place', 'Where I can go for support', 't'], ['safer', 'What I can do to reduce risk and make my environment safer', 't'], ['next', 'My next appointment, refill or group meeting', 't'], ['going', 'What helps me keep going; what I want others to know', 't']] },
+  crave: { n: 16, g: 'more', t: 'Craving Tracker', f: [['strong', 'How strong, in words or on my own scale', 'l'], ['before', 'What was going on right before', 'm', ['Nothing happened', 'Bored', 'Pain', 'No sleep', 'Missed dose', 'Lonely', 'Money', 'A person', 'A place or smell', 'Bad news', 'Good news']], ['before2', 'Anything else about right before', 't'], ['active', 'Which passport is active', 'c', ['Pain', 'Craving', 'Both']], ['head', 'What my head was telling me (\u201Cjust once\u201D and so on)', 't'], ['real', 'Real trigger, or a permission slip I forged afterward?', 'c', ['Real trigger', 'Permission slip']], ['body', 'Body signs (smell, stomach, heart racing)', 't'], ['did', 'What I did, and who I talked to', 't'], ['ended', 'How it ended', 'c', ['Passed', 'Still going', 'I used']]] },
+  night: { g: 'extra', t: 'Night log', f: [['when', 'Pain showed up', 'm', ['Going to sleep', 'At the 2 a.m. wakings', 'In the morning']], ['how', 'How the night went', 't'], ['woke', 'What woke me', 't']] },
+  win: { g: 'extra', t: 'Something I did', s: 'It stays on file for good.', f: [['what', 'What was it?', 't']] },
+  tryout: { g: 'extra', t: 'What it cost, what it moved', s: 'Activity, change and the bill after, in the order it happened. A guess can be marked as a guess.', f: [['what', 'What I did or tried', 't'], ['long', 'How long (a guess is fine)', 'l'], ['effort', 'How hard it felt', 'l'], ['base', 'My ordinary baseline', 't'], ['onset', 'When something changed', 'l'], ['change', 'What changed', 't'], ['relief', 'When relief showed up', 'l'], ['end', 'When it ended', 'l'], ['felt', 'What it seemed to do (how it felt)', 't'], ['measured', 'Anything actually measured', 't'], ['also', 'What else was going on that could explain it', 't'], ['bad', 'Bad effects', 't'], ['after', 'What it cost afterward', 't']] },
+  care: { g: 'extra', t: 'Care owed, care given', s: 'What was supposed to happen and what did. The app never decides who was wrong.', f: [['due', 'Care I expected', 't'], ['when', 'When it was due', 'l'], ['actual', 'What was actually delivered', 't'], ['why', 'Reason it was missed or late', 't'], ['src', 'Where that reason came from', 'c', ['I was told', 'Written down', 'My guess']], ['asked', 'Who asked for it', 'l'], ['told', 'Who was notified, and when', 't'], ['answer', 'Answer I got', 't'], ['follow', 'Follow-up', 't'], ['outcome', 'Where it stands now', 't'], ['clash', 'Two records that don\u2019t agree (what each one says)', 't'], ['doc', 'Which document, which version', 't']] },
+  ledger: { g: 'extra', t: 'Setbacks and comebacks', s: 'Only if you want it. Old wins stay.', f: [['trig', 'Trigger', 't'], ['often', 'How often', 'l'], ['counter', 'What I do about it', 't'], ['tested', 'Last time I tested that, and how it went', 't'], ['setback', 'Setback: what happened and what it cost', 't'], ['lesson', 'What it taught me', 't'], ['come', 'Comeback: what I did', 't'], ['proof', 'What shows it', 't'], ['review', 'Look at this again on', 'd']] },
+  legacy: { g: 'extra', t: 'For the record', s: 'Short or long, no clock on you. From the Legacy Journal.', f: [['mode', 'Size', 'c', ['Pulse (30 to 90 seconds)', 'Breath (3 to 5 minutes)', 'Conversation (10 to 20 minutes)', 'Record (as long as needed)']], ['words', 'What stayed', 't'], ['reader', 'Who this is for', 'l'], ['connect', 'Point of connection', 't'], ['challenge', 'A point you may challenge', 't'], ['close', 'Closing', 't']] },
+  caregiver: { g: 'extra', t: 'Caregiver copy', sheet: 1, f: [['meds', 'Medication list', 't'], ['docs', 'Doctors', 't'], ['allergy', 'Allergies', 't'], ['helps', 'What actually helps in a flare', 't']] },
+  work: { g: 'extra', t: 'Work and accommodation record', f: [['what', 'What was requested', 't'], ['when', 'When', 'l'], ['answer', 'The answer', 't']] },
+  link: { hide: 1, t: 'This one pulled that one', f: [['note', 'Why I think so', 'L3']] }
+};
+const PASSPORTS = ['Migraine', 'Recovery', 'Back pain', 'Joint pain / arthritis / gout', 'Nerve pain', 'Fatigue', 'Autoimmune flares', 'Diabetes', 'Gastrointestinal', 'Sinuses / allergies', 'Fibromyalgia', 'Trigeminal neuralgia', 'Hypermobility / EDS', 'Endometriosis / pelvic pain', 'Sickle cell', 'ME/CFS / PEM', 'Amputation', 'Sciatica'];
+const LANE = { 1: 'What happened', 2: 'What I felt', 3: 'What I assumed or reconstructed' }, TAGS = ['Observed', 'Felt', 'Interpreted', 'Unknown', 'Planned', 'Reconstructed'], VERDICT = { fact: 'Graduated into a fact', retired: 'Retired', open: 'Still open' };
+const CHECKED = 'December 27, 2026';
+/* ---------- optional phone shell (see docs/HANDOFF.md). In a plain browser N is null and everything still works. ---------- */
+const N = window.PassportNative || null;
+const wrapped = v => N?.wrap ? { native: 1, w: N.wrap(b64(enc.encode(JSON.stringify(v)))) } : v;
+const unwrapped = v => { if (!v?.native) return v; if (!N?.unwrap) throw new Error('This phone\u2019s key is missing.'); return JSON.parse(dec.decode(unb64(N.unwrap(v.w)))); };
+const vaultOf = async () => unwrapped(await getMeta('vault'));
+
+/* ---------- vault actions ---------- */
+async function makeVault(pass) {
+  const pair = await crypto.subtle.generateKey(EC, true, ['deriveBits']);
+  const v = await box(pass, await crypto.subtle.exportKey('pkcs8', pair.privateKey), { vid: uuid(), pub: b64(await crypto.subtle.exportKey('raw', pair.publicKey)) });
+  await tx(['meta'], 'readwrite', t => { t.objectStore('meta').add(wrapped(v), 'vault'); }); // add, never overwrite
+  hasVault = true; navigator.storage?.persist?.().catch(() => {});
+}
+const commit = (vault, sealed) => tx(['meta', 'sealed'], 'readwrite', t => {
+  const q = t.objectStore('meta').get('vault');
+  q.onsuccess = () => { let v = null; try { v = unwrapped(q.result); } catch { } if (v?.head.vid !== vault.head.vid) return t.abort(); for (const s of sealed) t.objectStore('sealed').add(s); }; // add: a saved row is never written over
+});
+async function unlock(pass) {
+  const mine = ++epoch, gate = await getMeta('gate') || { fails: 0, until: 0 }, wait = gate.until - Date.now();
+  if (wait > 0 && wait <= 900000) throw new Error('Too many tries. Give it ' + Math.ceil(wait / 1000) + ' seconds. Nothing gets wiped.');
+  const vault = await vaultOf(); let key;
+  try { key = await crypto.subtle.importKey('pkcs8', await unbox(pass, vault), EC, false, ['deriveBits']); }
+  catch {
+    const fails = gate.fails + 1; await tx(['meta'], 'readwrite', t => { t.objectStore('meta').put({ fails, until: fails < 5 ? 0 : Date.now() + Math.min(900000, 30000 * 2 ** (fails - 5)) }, 'gate'); });
+    throw new Error('That one didn\u2019t open it. Try again.');
+  }
+  await tx(['meta'], 'readwrite', t => { t.objectStore('meta').delete('gate'); });
+  if (mine !== epoch) return;
+  priv = key; await reload(mine);
+}
+
+/* ---------- records: only ever added. A correction, a move or an archive is a new row that points at the old one. ---------- */
+let rows = [], E = new Map(), custom = [], front = null, frontPick = { er: [], people: false };
+const UUID = /^[0-9a-f-]{36}$/, str = (x, n = 20000) => typeof x === 'string' ? x.slice(0, n) : '', isUnk = v => !!v && v.unk === true;
+const iso = x => Number.isFinite(Date.parse(x)) ? new Date(x).toISOString() : null, offOk = x => Number.isInteger(x) && Math.abs(x) <= 900 ? x : 0;
+const defs = Object.fromEntries(Object.entries(M).map(([k, m]) => [k, Object.fromEntries(m.f.map(f => [f[0], f]))]));
+const field = (mod, k) => defs[mod][k] || (mod === 'pain' && defs.track[k]);
+function cleanVal(f, v) {
+  if (isUnk(v)) return { unk: true };
+  if (f[2] === 'm') return Array.isArray(v) ? f[3].filter(x => v.includes(x)) : [];
+  if (f[2] === 'o') return Array.isArray(v) ? v.slice(0, 200).map(x => str(x, 2000)).filter(Boolean) : [];
+  if (f[2] === 'p') return Array.isArray(v) ? v.slice(0, 20).map(x => ({ name: str(x?.name, 80), phone: str(x?.phone, 40) })).filter(x => x.name || x.phone) : [];
+  if (f[2] === 'c') return f[3].includes(v) ? v : '';
+  if (f[2] === 'r') return UUID.test(v || '') ? v : '';
+  return str(v);
+}
+const cleanF = (mod, f) => { const o = {}; for (const [k, v] of Object.entries(f && typeof f === 'object' ? f : {})) { const d = Object.hasOwn(defs[mod], k) || (mod === 'pain' && Object.hasOwn(defs.track, k)) ? field(mod, k) : null; if (d && !/^L/.test(d[2])) o[k] = cleanVal(d, v); } return o; };
+const cleanLines = a => (Array.isArray(a) ? a : []).slice(0, 200).filter(l => l && UUID.test(l.id || '') && LANE[l.lane] && str(l.text)).map(l => ({ id: l.id, lane: +l.lane, text: str(l.text), k: str(l.k, 20), tag: TAGS.includes(l.tag) ? l.tag : '' }));
+const cleanPP = a => [...new Set((Array.isArray(a) ? a : []).map(x => str(x, 60)).filter(Boolean))].slice(0, 60);
+const cleanEnd = e => e && typeof e === 'object' && ['going', 'over', 'unknown'].includes(e.s) ? { s: e.s, at: iso(e.at) } : null;
+// Every row, from this phone or from a backup file, goes through here before it is stored or shown.
+function clean(r, id) {
+  if (!r || typeof r !== 'object' || !UUID.test(id || '') || !iso(r.rec)) throw new Error('row');
+  const base = { v: 2, id, t: r.t, rec: iso(r.rec), seq: Number.isFinite(r.seq) ? r.seq : Date.parse(r.rec) }, of = () => { if (!UUID.test(r.of || '')) throw new Error('of'); return r.of; };
+  if (r.t === 'entry') { if (!Object.hasOwn(M, r.mod) || !iso(r.at)) throw new Error('entry'); return { ...base, mod: r.mod, at: iso(r.at), off: offOk(r.off), tz: str(r.tz, 60), back: r.back === true, pp: cleanPP(r.pp), mood: str(r.mood, 2000), end: cleanEnd(r.end), f: cleanF(r.mod, r.f), lines: cleanLines(r.lines), refs: (Array.isArray(r.refs) ? r.refs : []).filter(x => UUID.test(x)).slice(0, 20) }; }
+  if (r.t === 'rev') { if (!Object.hasOwn(M, r.mod)) throw new Error('rev'); const c = r.ch || {}, ch = { f: cleanF(r.mod, c.f), lines: cleanLines(c.lines) }; if (iso(c.at)) { ch.at = iso(c.at); ch.off = offOk(c.off); } if (Array.isArray(c.pp)) ch.pp = cleanPP(c.pp); if (typeof c.mood === 'string') ch.mood = str(c.mood, 2000); if (cleanEnd(c.end)) ch.end = cleanEnd(c.end); return { ...base, of: of(), mod: r.mod, ch }; }
+  if (r.t === 'line') { if (!UUID.test(r.line || '')) throw new Error('line'); return { ...base, of: of(), line: r.line, to: LANE[r.to] ? +r.to : 0, text: str(r.text), v: Object.hasOwn(VERDICT, r.v || '') ? r.v : '' }; }
+  if (r.t === 'arch') return { ...base, of: of(), on: r.on === true };
+  if (r.t === 'pass' && str(r.name, 60).trim()) return { ...base, name: str(r.name, 60).trim() };
+  throw new Error('kind');
+}
+let seq = 0; const nextSeq = () => seq = Math.max(Date.now(), seq + 1);
+const row = (t, x) => clean({ t, rec: new Date().toISOString(), seq: nextSeq(), ...x }, uuid());
+const entryRow = (mod, x = {}) => { const d = x.at ? new Date(x.at) : new Date(); return row('entry', { mod, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, back: Date.now() - d > 600000, ...x, at: d.toISOString(), off: -d.getTimezoneOffset() }); };
+function fold() {
+  E = new Map(); custom = []; rows.sort((a, b) => a.seq - b.seq || (a.id < b.id ? -1 : 1));
+  for (const r of rows) if (r.t === 'entry') E.set(r.id, { ...r, f: { ...r.f }, lines: r.lines.map(l => ({ ...l, rec: r.rec, v: 'open', was: [] })), hist: [], arch: false }); else if (r.t === 'pass' && !custom.includes(r.name)) custom.push(r.name);
+  for (const r of rows) {
+    const e = E.get(r.of); if (!e) continue;
+    if (r.t === 'rev' && r.mod === e.mod) {
+      for (const [k, v] of Object.entries(r.ch.f)) { if (has(e.f[k])) e.hist.push({ rec: r.rec, what: label(e.mod, k), old: val(e.f[k]) }); e.f[k] = v; }
+      if (r.ch.at && r.ch.at !== e.at) { e.hist.push({ rec: r.rec, what: 'Date and time', old: longDay(day(e)) + ', ' + clock(e) }); e.at = r.ch.at; e.off = r.ch.off; }
+      if (r.ch.pp) { if (e.pp.length) e.hist.push({ rec: r.rec, what: 'Passports', old: e.pp.join(', ') }); e.pp = r.ch.pp; }
+      if (r.ch.mood != null) { if (e.mood) e.hist.push({ rec: r.rec, what: 'Mood', old: e.mood }); e.mood = r.ch.mood; }
+      if (r.ch.end) { if (e.end) e.hist.push({ rec: r.rec, what: 'Is it over?', old: endText(e) }); e.end = r.ch.end; }
+      for (const l of r.ch.lines) if (!e.lines.some(x => x.id === l.id)) e.lines.push({ ...l, rec: r.rec, v: 'open', was: [] });
+    } else if (r.t === 'line') { const l = e.lines.find(x => x.id === r.line); if (l) { if (r.to && r.to !== l.lane) { l.was.push({ rec: r.rec, old: 'Was in \u201C' + LANE[l.lane] + '\u201D' }); l.lane = r.to; } if (r.text && r.text !== l.text) { l.was.push({ rec: r.rec, old: 'First said: ' + l.text }); l.text = r.text; } if (r.v && r.v !== l.v) { l.was.push({ rec: r.rec, old: 'Marked: ' + VERDICT[r.v] }); l.v = r.v; } } }
+    else if (r.t === 'arch') e.arch = r.on;
+  }
+  // One-page sheets: a copy started while locked only holds what was typed, so it picks up everything else from the copy before it.
+  for (const m of Object.keys(M)) if (M[m].sheet) of(m).reduce((was, e) => { for (const k in was?.f) if (!(k in e.f)) e.f[k] = was.f[k]; return e; }, null);
+}
+const has = v => isUnk(v) || (Array.isArray(v) ? v.length > 0 : !!v), label = (mod, k) => (field(mod, k) || [])[1] || k;
+const val = v => isUnk(v) ? 'Unknown' : Array.isArray(v) ? v.map((x, i) => typeof x === 'string' ? x : [x.name, x.phone].filter(Boolean).join(': ')).join('\n') : v || '';
+const show1 = (e, k) => { const f = field(e.mod, k), v = e.f[k]; if (f?.[2] === 'o' && Array.isArray(v)) return v.map((x, i) => i + 1 + '. ' + x).join('\n'); if (f?.[2] === 'm' && Array.isArray(v)) return v.join(', '); if (f?.[2] === 'r' && !isUnk(v)) return v ? nameOf(E.get(v)) : ''; if (f?.[2] === 'dt' && v && !isUnk(v)) return v.replace('T', ' '); return val(v); };
+const nameOf = e => !e ? 'An entry that isn\u2019t here' : (M[e.mod].name && val(e.f[M[e.mod].name])) || title(e.mod);
+const title = m => m === 'pain' ? 'Pain' : m === 'crave' ? 'Craving' : m === 'link' ? M.link.t : M[m].t;
+const endText = e => e.end ? { going: 'Still going', unknown: 'Don\u2019t know if it\u2019s over', over: 'Over' + (e.end.at ? ' ' + new Date(e.end.at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '') }[e.end.s] : '';
+const live = () => [...E.values()].filter(e => !e.arch).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)), of = m => live().filter(e => e.mod === m), latest = m => of(m).pop();
+const local = e => new Date(Date.parse(e.at) + e.off * 60000), day = e => local(e).toISOString().slice(0, 10);
+const clock = e => local(e).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
+const longDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const stamp = d => new Date(+d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+
+const waiting = []; // written before there was a lock, or while storage refused
+let chain = Promise.resolve(true);
+const save = (...rs) => chain = chain.catch(() => { }).then(() => store(rs));
+async function store(rs) {
+  const vault = dead ? null : await vaultOf().catch(() => null);
+  try { if (!vault) throw 0; await commit(vault, await Promise.all(rs.map(r => seal(vault, r.id, r)))); } catch { waiting.push(...rs); paintState(); return false; }
+  if (isOpen()) { rows.push(...rs); fold(); await buildFront(); } tell(); paintState(); return true;
+}
+async function flush() { const w = waiting.splice(0); if (w.length) await save(...w); paintState(); }
+async function reload(mine = epoch) {
+  if (!priv) return; const key = priv, raw = await tx(['sealed'], 'readonly', t => t.objectStore('sealed').getAll()); let bad = 0; const list = [];
+  for (let i = 0; i < raw.length; i += 200) { list.push(...await Promise.all(raw.slice(i, i + 200).map(async r => { try { return clean(await unseal(r, key), r.id); } catch { bad++; } }))); if (mine !== epoch) return; }
+  rows = list.filter(Boolean); damaged = bad; fold(); for (const r of rows) seq = Math.max(seq, r.seq); await buildFront(); paintState();
+}
+// The only thing readable without the PIN: exactly the pieces switched on, nothing else.
+async function buildFront() {
+  if (!isOpen()) return; // locked means nothing to build from, not nothing to show
+  const er = latest('er'), tu = latest('tues'), f = {}; const pick = frontPick;
+  if (er) for (const k of pick.er) if (has(er.f[k])) (f.er ||= []).push([label('er', k), show1(er, k)]);
+  if (pick.people && tu) { f.people = Array.isArray(tu.f.people) ? tu.f.people : []; f.place = val(tu.f.place); }
+  if (JSON.stringify(front || {}) === JSON.stringify(f)) return; front = Object.keys(f).length ? f : null;
+  await tx(['meta'], 'readwrite', t => { front ? t.objectStore('meta').put(wrapped(front), 'front') : t.objectStore('meta').delete('front'); }).catch(() => say('Couldn\u2019t update what shows without the PIN.'));
+}
+async function setPick(next) { frontPick = next; await tx(['meta'], 'readwrite', t => { t.objectStore('meta').put(next, 'pick'); }); await buildFront(); }
+function lock(why) {
+  stash(); epoch++; const was = isOpen(); priv = null; rows = []; E = new Map(); custom = []; damaged = 0; picked.clear(); report = null; $('#paper').textContent = '';
+  if (was) { const safe = ['home', 'door', 'moment', 'call', 'set', 'pages', 'offer', 'added'].includes(view) ? view : 'timeline'; go(safe, arg, true); if (why) say(why); } paintState();
+}
+
+/* ---------- people and phone numbers ---------- */
+const dial = s => 'tel:' + String(s).replace(/[^0-9+*#,]/g, '');
+const link = (href, text, cls = '') => el('a', { class: 'btn ' + cls, href }, text.replace(/(\d)-(?=\d)/g, '$1\u2011')); // keeps a phone number on one line
+function people() {
+  const t = isOpen() ? latest('tues') : null, src = t ? { people: Array.isArray(t.f.people) ? t.f.people : [], place: val(t.f.place) } : front || {}, list = (src.people || []).filter(x => dial(x.phone) !== 'tel:');
+  return el('div', { class: 'stack' }, list.map((x, i) => [i > 0 && el('p', { class: 'soft' }, i === 1 ? 'No answer? Next one:' : 'Still nobody? Next:'), link(dial(x.phone), 'Call ' + (x.name || x.phone), i ? '' : 'go')]), src.place && el('p', {}, el('b', {}, 'Or go: '), src.place),
+    !list.length && el('p', { class: 'soft' }, hasVault && !isOpen() ? 'Your people are locked up with the rest. Unlock to see them, or turn on \u201CShow my people without the PIN\u201D in Settings.' : 'No people on your list yet. My Tuesday Page is where they go.'), link('tel:988', 'Call 988: crisis line'), link('sms:988', 'Text 988'));
+}
+
+/* ---------- screens ---------- */
+let view = 'home', arg = null, draft = null, report = null, find = '', filt = { mod: '', pp: '', from: '', to: '', arch: false }; const picked = new Set();
+const H = (t, ...more) => [el('h1', { tabindex: -1 }, t), ...more], p = (t, c) => el('p', c ? { class: c } : {}, t), card = (...k) => el('div', { class: 'card' }, ...k);
+const needOpen = t => !hasVault ? setup('Set a PIN and your records start here.') : opener(t);
+const V = {
+  home() {
+    return H('What\u2019s going on?', el('div', { class: 'stack' }, btn('Craving now', () => craving(), 'go'), btn('Pain now', () => quick('pain'), 'go')), el('div', { class: 'grid' }, btn('Bad night', () => quick('night')), btn('Something I did', () => quick('win')), btn('Something else', () => go('pages'))),
+      p('One tap is a whole entry. You never have to explain it.', 'soft'), front?.er && btn('Emergency card', () => go('card')), hasVault && btn('Show someone', () => go('someone')), !hasVault && !dead && card(el('h2', {}, 'First time here'), p('Set a PIN so what you write gets kept. Until then it only lasts while this stays open.'), btn('Set my PIN', () => go('timeline'), 'go'), btn('Bring in a backup', () => go('set'))));
+  },
+  moment(id) {
+    return H('Saved. That\u2019s enough by itself.', el('div', { class: 'stack' }, btn('Call someone', () => go('call'), 'go'), btn('Add details', () => go('form', { mod: 'crave', id })), btn('Done', () => go('home')), btn('I used', () => used(id))), ring());
+  },
+  call() { return H('Get a person', p('Call. Call again. Keep going till somebody answers.'), people(), btn('Done', () => go('home'))); },
+  pages() {
+    return H('Pages', p('You can fill any of these out while it\u2019s locked. Reading them back takes the PIN.', 'soft'), Object.entries(G).map(([g, name]) => el('section', {}, el('h2', {}, name), el('div', { class: 'stack' }, Object.entries(M).filter(([, m]) => m.g === g).map(([k, m]) => btn((m.n ? m.n + '. ' : '') + m.t, () => go('mod', k))), g === 'more' && [btn('17. The Red-Flag Door', () => go('door')), btn('18. Overlap Log', () => go('overlap'))]))), btn('Assumptions to look at again', () => go('review')));
+  },
+  mod(k) {
+    const m = M[k], rk = m.same || k, last = latest(rk), top = H(m.t, m.s && p(m.s), k === 'slip' && slipTop(), k === 'crave' && btn('Craving now', () => craving(), 'go'));
+    const act = el('div', { class: 'grid' }, btn(m.sheet && last ? 'Open my page' : 'Fill it out', () => go('form', { mod: k, id: m.sheet && last ? last.id : null }), 'go'), !m.sheet && btn('Just save the time', async () => { const r = entryRow(rk); go('mod', k); done(await save(r)); if (view === 'mod' && isOpen()) go('mod', k); }));
+    if (!isOpen()) return [...top, act, card(p(hasVault ? 'Locked. Unlock to see what\u2019s already here.' : 'Set a PIN to keep what you write.'), btn(hasVault ? 'Unlock' : 'Set my PIN', () => go('timeline')))];
+    const list = of(rk).reverse(), q = find.trim().toLowerCase(), hit = q ? list.filter(e => textOf(e).toLowerCase().includes(q)) : list;
+    return [...top, act, k === 'crave' && patterns(), k === 'side' && unreported(), k === 'tues' && last && people(), list.length > 0 && rangeCard(rk),
+      (k === 'med' || list.length > 8) && el('label', {}, k === 'med' ? 'Did I already try this?' : 'Find', el('input', { id: 'find', value: find, oninput: ev => { find = ev.target.value; clearTimeout(V.t); V.t = setTimeout(() => { if (view !== 'mod') return; go('mod', k, true); const i = $('#find'); i?.focus(); i?.setSelectionRange(find.length, find.length); }, 300); } })),
+      q && p(hit.length + ' of ' + list.length + ' match.', 'soft'), hit.slice(0, 200).map(e => brief(e)), !list.length && p('Nothing here yet. That\u2019s fine.', 'soft')];
+  },
+  form: a => formView(a),
+  entry(id) {
+    if (!isOpen()) return needOpen('Unlock to read it'); const e = E.get(id); if (!e) return H('That one isn\u2019t here');
+    const m = M[e.mod], kids = live().filter(x => x.refs.includes(id));
+    return H(nameOf(e), p(longDay(day(e)) + ', ' + clock(e) + (e.back ? '. Written later: ' + new Date(e.rec).toLocaleString() : '')), e.arch && card(p('Archived. Kept, just out of the way.')), body(e),
+      el('div', { class: 'grid' }, btn('Add or correct', () => go('form', { mod: e.mod, id }), 'go'), e.mod === 'pain' && btn('Rebuild this flare', () => go('form', { mod: 'flare', from: id })), btn('This one pulled another', () => go('pull', id)), btn(e.arch ? 'Bring it back' : 'Remove (archive it)', async () => { const ok = await save(row('arch', { of: id, on: !e.arch })); if (!isOpen()) return; go('entry', id); ok ? say(E.get(id).arch ? 'Archived. Nothing was erased.' : 'It\u2019s back.') : done(ok); })),
+      kids.length > 0 && el('section', {}, el('h2', {}, 'Tied to this'), kids.map(x => brief(x))), e.hist.length > 0 && el('details', { class: 'card' }, el('summary', {}, 'What it said before (' + e.hist.length + ')'), e.hist.map(h => el('div', { class: 'old' }, el('b', {}, h.what + ', changed ' + new Date(h.rec).toLocaleString()), '\n' + h.old))));
+  },
+  pull(id) {
+    if (!isOpen()) return needOpen('Unlock first'); const e = E.get(id), near = live().filter(x => x.id !== id && x.mod !== 'link' && Math.abs(Date.parse(x.at) - Date.parse(e.at)) < 7 * 864e5), note = el('textarea', { rows: 2 });
+    return H('This one pulled that one', p('Your guess, saved as an assumption so you can check it later. The app doesn\u2019t decide.'), card(el('b', {}, 'This one: ' + nameOf(e) + ', ' + clock(e))), el('label', {}, 'Why I think so (optional)', note), el('h2', {}, 'Pulled which one? (within a week)'),
+      near.map(x => btn(nameOf(x) + ', ' + longDay(day(x)) + ', ' + clock(x), async () => { const t = nameOf(e) + ' (' + day(e) + ') pulled ' + nameOf(x) + ' (' + day(x) + ').' + (note.value.trim() ? ' ' + note.value.trim() : ''); const ok = await save(entryRow('link', { pp: [...new Set([...e.pp, ...x.pp])], refs: [id, x.id], lines: [{ id: uuid(), lane: 3, text: t, k: 'note', tag: 'Interpreted' }] })); if (isOpen()) go('entry', id); done(ok); })), !near.length && p('Nothing else logged within a week of it.', 'soft'));
+  },
+  review() {
+    if (!isOpen()) return needOpen('Assumptions'); const all = live().flatMap(e => e.lines.filter(l => l.lane === 3).map(l => ({ e, l }))), open = all.filter(x => x.l.v === 'open'), shut = all.filter(x => x.l.v !== 'open');
+    return H('Assumptions to look at again', p('You decide what each one turned out to be. No rush, no deadline.'), open.map(x => lineCard(x.e, x.l, 'review')), !open.length && p('None open right now.', 'soft'), shut.length > 0 && el('details', { class: 'card' }, el('summary', {}, 'Already settled (' + shut.length + ')'), shut.map(x => lineCard(x.e, x.l, 'review'))));
+  },
+  timeline() {
+    if (!isOpen()) return needOpen('Timeline'); return H('Timeline', p('Everything from every page. Tick what you want to print or send. Nothing leaves unless you tick it.', 'soft'), damaged > 0 && card(p(damaged + (damaged === 1 ? ' entry' : ' entries') + ' couldn\u2019t be read. Left alone, not deleted.')), filters('timeline'), listDays(filtered()));
+  },
+  overlap() {
+    if (!isOpen()) return needOpen('Overlap Log'); const by = {}; for (const e of live()) (by[day(e)] ||= []).push(e); const days = Object.keys(by).sort().reverse();
+    return H('Overlap Log', p('Pain, sleep, mood, cravings and medication changes on one line of time. Same day doesn\u2019t mean one caused the other. A day with nothing written is unknown, not good or bad.'), days.slice(0, 120).map(d => card(el('h3', {}, longDay(d)), el('ul', {}, by[d].map(e => el('li', {}, clock(e) + ' ' + nameOf(e) + (e.pp.length ? ' [' + e.pp.join(', ') + ']' : '') + (e.mood ? '. Mood: ' + e.mood : '')))), new Set(by[d].flatMap(e => e.pp)).size > 1 && p('More than one passport this day.', 'soft'), btn('Open this day', () => { filt = { mod: '', pp: '', from: d, to: d, arch: false }; go('timeline'); }))), !days.length && p('Nothing here yet.', 'soft'));
+  },
+  preview() {
+    if (!isOpen()) return needOpen('Unlock first'); const ids = report?.ids || [...picked], text = report?.text || asText(ids, report?.title); let how = 'text';
+    const out = el('pre', { class: 'card' }, text), get = () => how === 'text' ? text : asJson(ids);
+    return H('This is exactly what leaves', card(p('Once it\u2019s on paper or in a file, the PIN doesn\u2019t cover it anymore. You pick who gets it.')), !report?.text && el('label', {}, 'Which kind', el('select', { onchange: e => { how = e.target.value; out.textContent = get(); } }, el('option', { value: 'text' }, 'Plain words'), el('option', { value: 'json' }, 'Data file (JSON)'))), out, el('div', { class: 'grid' }, btn('Print it', () => { $('#paper').textContent = get(); holdOpen(); N?.print ? N.print('Passport') : window.print(); }, 'go'), btn('Save as a file', () => download(how === 'text' ? 'passport-copy.txt' : 'passport-copy.json', get(), how === 'text' ? 'text/plain' : 'application/json')), btn('Go back', () => back())));
+  },
+  someone() {
+    if (!isOpen()) return front?.er ? V.card() : needOpen('Show someone'); const er = latest('er'), pain = latest('pain'), ap = latest('appt'), parts = [];
+    const add = (t, v) => { if (v) parts.push([t, v]); };
+    if (er) for (const k of ['first', 'tonight', 'base', 'allergy', 'meds', 'cond', 'name', 'dob', 'blood', 'doc', 'contact']) if (has(er.f[k])) add(label('er', k), show1(er, k));
+    if (pain) add('Latest pain entry (' + longDay(day(pain)) + ', ' + clock(pain) + ')', textOf(pain, true)); const run = of('med').filter(e => e.f.state !== 'Ended'); if (run.length) add('Treatments I haven\u2019t marked ended', run.map(e => [val(e.f.what), val(e.f.dose)].filter(Boolean).join(', ')).filter(Boolean).join('\n')); if (ap && has(ap.f.three)) add('What I need answered', show1(ap, 'three'));
+    const on = new Set(parts.slice(0, 5).map(x => x[0])), text = () => 'I\u2019m having trouble talking or concentrating right now. Please read this.\n\n' + parts.filter(x => on.has(x[0])).map(x => x[0] + ':\n' + x[1]).join('\n\n'), big = el('div', { class: 'card huge' }, text());
+    return H('Show someone', big, el('div', { class: 'grid' }, btn('Print or save this', () => { report = { text: text() }; go('preview'); }), btn('Call my people', () => go('call'))), el('details', { class: 'card', open: !parts.length }, el('summary', {}, 'Pick what shows'), parts.map(([t]) => el('label', { class: 'tick' }, el('input', { type: 'checkbox', checked: on.has(t), onchange: e => { e.target.checked ? on.add(t) : on.delete(t); big.textContent = text(); } }), t)), !parts.length && p('Fill out the Emergency / ER Prep Sheet and it shows up here.')));
+  },
+  card() { return H('Emergency card', p('Written by the person whose phone this is.'), (front?.er || []).map(([k, v]) => card(el('p', { class: 'k' }, k), el('p', { class: 'huge' }, v))), front?.people && people(), btn('Done', () => go('home'))); },
+  door() {
+    return H('The Red-Flag Door', el('div', { class: 'stack' }, link('tel:911', 'Call 911', 'go'), link('tel:988', 'Call 988'), link('sms:988', 'Text 988'), link('tel:18004843731', 'Never Use Alone 1-800-484-3731'), link('tel:18776961996', 'Never Use Alone backup 877-696-1996'), link('tel:18006624357', 'SAMHSA 1-800-662-4357')),
+      card(el('h2', {}, 'Opioid overdose signs and what to do'), p('Text pending. The book\u2019s own words go here.')), card(el('h2', {}, 'Emergency alarms by passport (Chapter Nineteen)'), p('Text pending. The book\u2019s own words go here.')), p('These numbers are for the United States. Last checked ' + CHECKED + '. Tapping one opens your phone\u2019s dialer. It never calls by itself. Nothing you wrote is on this page.', 'soft'), btn('Close', () => go('home')));
+  },
+  set: () => settings()
+};
+const slipTop = () => el('div', { class: 'card hot' }, p('After any time off, your body can\u2019t take what it used to. The old amount can kill you.'), btn('Open the Red-Flag Door', () => go('door')), p('Nothing you wrote before this gets changed, hidden or reset.', 'soft'));
+function brief(e) { const t = textOf(e, true).split('\n').filter(Boolean).slice(0, 3).join('\n'); return card(el('label', { class: 'tick' }, el('input', { type: 'checkbox', checked: picked.has(e.id), onchange: v => v.target.checked ? picked.add(e.id) : picked.delete(e.id) }), nameOf(e) + ', ' + longDay(day(e)) + ', ' + clock(e)), t && el('p', { class: 'v' }, t), e.mod === 'pace' && !['later', 'cost'].every(k => has(e.f[k])) && p('Still open: how the days after went.', 'soft'), btn('Open', () => go('entry', e.id))); }
+function body(e) {
+  const ks = [...new Set([...(e.mod === 'pain' ? [...M.track.f, ...M.pain.f] : M[e.mod].f).map(f => f[0])])], vals = ks.filter(k => has(e.f[k])).map(k => [el('p', { class: 'k' }, label(e.mod, k)), k === 'people' && Array.isArray(e.f[k]) ? el('div', { class: 'stack' }, e.f[k].map(x => dial(x.phone) === 'tel:' ? p(x.name) : link(dial(x.phone), 'Call ' + (x.name || x.phone)))) : el('p', { class: 'v' }, show1(e, k))]);
+  const pace = e.mod === 'pace' ? el('div', { class: 'two' }, card(el('h3', {}, 'The activity'), vals.slice(0, ['what', 'same'].filter(k => has(e.f[k])).length)), card(el('h3', {}, 'After'), vals.slice(['what', 'same'].filter(k => has(e.f[k])).length), !has(e.f.later) && p('Still open.', 'soft'))) : null;
+  return [pace || (vals.length > 0 && card(vals)), (e.pp.length > 0 || e.mood || e.end) && card(e.pp.length > 0 && [el('p', { class: 'k' }, 'Passports'), p(e.pp.join(', '))], e.mood && [el('p', { class: 'k' }, 'Mood'), el('p', { class: 'v' }, e.mood)], e.end && [el('p', { class: 'k' }, 'Is it over?'), p(endText(e))]), e.refs.map(id => btn('Tied to: ' + nameOf(E.get(id)), () => go('entry', id))), e.lines.length > 0 && el('h2', {}, 'Truth Gate'), e.lines.map(l => lineCard(e, l, 'entry')), !vals.length && !e.lines.length && p('Just the time. That\u2019s a complete entry.', 'soft')];
+}
+function lineCard(e, l, from) {
+  const again = () => from === 'review' ? go('review') : go('entry', e.id), put = async x => { const ok = await save(row('line', { of: e.id, line: l.id, ...x })); if (isOpen()) again(); done(ok); };
+  return card(el('p', { class: 'k' }, 'Lane ' + ['', 'One', 'Two', 'Three'][l.lane] + ': ' + LANE[l.lane] + (l.tag ? ' [' + l.tag + ']' : '')), el('p', { class: 'v' }, l.text), p('Written ' + new Date(l.rec).toLocaleString() + (l.lane === 3 ? '. ' + VERDICT[l.v] + '.' : ''), 'soft'), l.was.map(w => el('div', { class: 'old soft' }, new Date(w.rec).toLocaleString() + ': ' + w.old)), from === 'review' && btn('Open the entry', () => go('entry', e.id)),
+    l.lane === 3 && el('div', { class: 'grid' }, Object.entries(VERDICT).filter(([v]) => v !== l.v).map(([v, t]) => btn(t, () => put({ v })))), el('details', {}, el('summary', {}, 'Move it or fix the words'), el('div', { class: 'stack' }, [1, 2, 3].filter(n => n !== l.lane).map(n => btn('Move to: ' + LANE[n], () => put({ to: n })))), (() => { const t = el('textarea', { rows: 2, value: l.text }); return [el('label', {}, 'Fix the words (the first version stays)', t), btn('Save the fix', () => t.value.trim() && t.value.trim() !== l.text ? put({ text: t.value.trim() }) : say('Nothing changed.'))]; })()));
+}
+
+/* ---------- filling out a page ---------- */
+function formView({ mod, id = null, from = null }) {
+  const m = M[mod], rk = m.same || mod, e = id && E.get(id), src = from && E.get(from); if (id && !e && isOpen()) return H('That one isn\u2019t here');
+  const get = {}, start = {}, rowsEl = [];
+  for (const f of m.f) {
+    const [k, name, type, opts] = f, now = e ? e.f[k] : undefined; let c, read, set; const un = { on: isUnk(now) };
+    if (type === 'c' || type === 'm') { const sel = new Set(isUnk(now) || !now ? [] : [].concat(now)); const bs = opts.map(o => { const b = btn(o, () => { un.off?.(); if (type === 'c') { const was = sel.has(o); sel.clear(); if (!was) sel.add(o); } else sel.has(o) ? sel.delete(o) : sel.add(o); bs.forEach(x => x.setAttribute('aria-pressed', String(sel.has(x.textContent)))); }); b.setAttribute('aria-pressed', String(sel.has(o))); return b; }); c = el('div', { class: 'chips', role: 'group', 'aria-label': name }, bs); read = () => type === 'c' ? [...sel][0] || '' : opts.filter(o => sel.has(o)); set = () => { sel.clear(); bs.forEach(x => x.setAttribute('aria-pressed', 'false')); }; }
+    else if (type === 'o' || type === 'p') { const items = Array.isArray(now) ? now.map(x => typeof x === 'string' ? x : { ...x }) : []; const wrap = el('div'); const draw = () => wrap.replaceChildren(...items.map((x, i) => el('div', { class: 'row' }, type === 'o' ? el('input', { value: x, 'aria-label': name + ' ' + (i + 1), oninput: ev => items[i] = ev.target.value }) : el('div', { style: 'flex:1' }, el('input', { value: x.name, placeholder: 'Name', 'aria-label': 'Name ' + (i + 1), autocomplete: 'off', oninput: ev => x.name = ev.target.value }), el('input', { type: 'tel', value: x.phone, placeholder: 'Phone', 'aria-label': 'Phone ' + (i + 1), autocomplete: 'off', oninput: ev => x.phone = ev.target.value })), i > 0 && el('button', { type: 'button', 'aria-label': 'Move up ' + (i + 1), onclick: () => { [items[i - 1], items[i]] = [items[i], items[i - 1]]; draw(); } }, '\u2191'), el('button', { type: 'button', 'aria-label': 'Take out ' + (i + 1), onclick: () => { items.splice(i, 1); draw(); } }, '\u00D7'))), btn(type === 'o' ? 'Add one' : items.length ? 'Add the next person' : 'Add a person', () => { un.off?.(); items.push(type === 'o' ? '' : { name: '', phone: '' }); draw(); wrap.querySelectorAll('.row input')[(items.length - 1) * (type === 'p' ? 2 : 1)]?.focus(); })); draw(); c = wrap; read = () => type === 'o' ? items.map(x => x.trim()).filter(Boolean) : items.map(x => ({ name: x.name.trim(), phone: x.phone.trim() })).filter(x => x.name || x.phone); set = () => { items.length = 0; draw(); }; }
+    else if (type === 'r') { c = el('select', { 'aria-label': name }, el('option', { value: '' }, isOpen() ? 'Pick one, or skip it' : 'Unlock to pick from the log'), of('med').map(x => el('option', { value: x.id, selected: now === x.id }, nameOf(x)))); read = () => c.value; set = () => c.value = ''; c.addEventListener('change', () => { un.off?.(); const x = E.get(c.value), w = rowsEl.find(r => r.k === 'what')?.c; if (x && w && !w.value) w.value = [val(x.f.what), val(x.f.dose)].filter(Boolean).join(', '); }); }
+    else { const L = /^L/.test(type), v = L || isUnk(now) ? '' : now || ''; c = type === 't' || L ? el('textarea', { rows: 2, maxlength: 20000, value: v }) : el('input', { type: { d: 'date', dt: 'datetime-local' }[type] || 'text', maxlength: 2000, value: v, autocomplete: 'off' }); read = () => c.value.trim(); set = () => c.value = ''; c.addEventListener('input', () => un.off?.()); }
+    const ub = btn('Don\u2019t know', () => { un.on = !un.on; if (un.on) set(); ub.setAttribute('aria-pressed', String(un.on)); }, 'unk'); ub.setAttribute('aria-pressed', String(un.on)); ub.setAttribute('aria-label', 'Don\u2019t know: ' + name); un.off = () => { un.on = false; ub.setAttribute('aria-pressed', 'false'); };
+    get[k] = () => un.on ? { unk: true } : read(); start[k] = JSON.stringify(get[k]()); const lab = /INPUT|TEXTAREA|SELECT/.test(c.tagName); if (lab) c.id = 'f-' + k;
+    const had = /^L/.test(type) && e ? e.lines.filter(l => l.k === k) : [];
+    rowsEl.push({ k, c, n: el('div', { class: 'f', 'data-k': k }, el('div', { class: 'top' }, el('label', lab ? { for: 'f-' + k } : {}, name), ub), had.length > 0 && p('Already here: ' + had.map(l => l.text).join(' / ') + '. Anything new goes underneath.', 'soft'), c) });
+  }
+  const when = el('input', { type: 'datetime-local', value: stamp(e ? new Date(e.at) : new Date()) }), when0 = when.value, mood = el('textarea', { rows: 1, value: e?.mood || '' }), mood0 = mood.value, pps = new Set(e?.pp || src?.pp || (rk === 'crave' || ['slip', 'group', 'intake', 'tues'].includes(rk) ? ['Recovery'] : rk === 'amp' || rk === 'ampsub' ? ['Amputation'] : [])), pp0 = JSON.stringify([...(e?.pp || [])]);
+  let ppTouched = false; const ppb = [...new Set([...PASSPORTS, ...custom, ...pps])].map(n => { const b = btn(n, () => { ppTouched = true; pps.has(n) ? pps.delete(n) : pps.add(n); b.setAttribute('aria-pressed', String(pps.has(n))); }); b.setAttribute('aria-pressed', String(pps.has(n))); return b; });
+  const endS = el('select', {}, [['', 'Not saying'], ['going', 'Still going'], ['over', 'Over'], ['unknown', 'Don\u2019t know']].map(([v, t]) => el('option', { value: v, selected: (e?.end?.s || '') === v }, t))), endAt = el('input', { type: 'datetime-local', value: e?.end?.at ? stamp(new Date(e.end.at)) : '' }), endKey = () => endS.value + '|' + endAt.value, end0 = endKey();
+  const extraL = [1, 2, 3].map(n => ({ n, t: el('textarea', { rows: 2, maxlength: 20000 }), tag: el('select', {}, el('option', { value: '' }, 'No label'), TAGS.map(t => el('option', { value: t }, t))) }));
+  let gone = false; // once handed over, never handed over twice
+  const take = force => {
+    if (gone) return null; const f = {}, lines = []; let any = false;
+    for (const d of m.f) { const k = d[0], v = get[k](), ch = JSON.stringify(v) !== start[k]; if (!ch) continue; any = true; if (/^L/.test(d[2])) { lines.push({ id: uuid(), lane: +d[2][1], text: isUnk(v) ? 'Unknown' : v, tag: isUnk(v) ? 'Unknown' : '', k }); } else f[k] = v; }
+    for (const x of extraL) if (x.t.value.trim()) { any = true; lines.push({ id: uuid(), lane: x.n, text: x.t.value.trim(), tag: x.tag.value }); }
+    const t = new Date(when.value), tOk = when.value && Number.isFinite(+t) && +t < Date.now() + 60000, end = endKey() !== end0 && endS.value ? { s: endS.value, at: endAt.value ? new Date(endAt.value).toISOString() : null } : null, ppNow = [...pps];
+    if (id) { const ch = { f, lines }; if (e && when.value !== when0 && tOk) { ch.at = t.toISOString(); ch.off = -t.getTimezoneOffset(); any = true; } if (e ? JSON.stringify(ppNow) !== pp0 : ppTouched) { ch.pp = ppNow; any = true; } if (mood.value !== mood0) { ch.mood = mood.value.trim(); any = true; } if (end) { ch.end = end; any = true; } if (!any) return null; gone = true; return row('rev', { of: id, mod: rk, ch }); }
+    if (mood.value.trim() || end || when.value !== when0) any = true; if (!any && !force) return null; gone = true;
+    return entryRow(rk, { at: when.value !== when0 && tOk ? t : undefined, f, lines, pp: ppNow, mood: mood.value.trim(), end, refs: from ? [from] : [] });
+  };
+  draft = { take };
+  const add48 = el('div'); if (mod === 'flare') { const i = rowsEl.find(r => r.k === 'opened').c; if (src && !i.value) i.value = stamp(new Date(src.at)); const paint = () => { const t = Date.parse(i.value); if (!isOpen()) return add48.replaceChildren(p('Unlock to see what you wrote in those 48 hours.', 'soft')); const near = Number.isFinite(t) ? live().filter(x => x.id !== id && Date.parse(x.at) >= t - 1728e5 && Date.parse(x.at) <= t) : []; add48.replaceChildren(el('details', { class: 'card', open: near.length > 0 }, el('summary', {}, 'What I wrote in those 48 hours (' + near.length + ')'), near.map(x => el('div', { class: 'old' }, el('b', {}, longDay(day(x)) + ', ' + clock(x) + ': ' + nameOf(x)), '\n' + textOf(x, true))), !near.length && p('Nothing written in that window. That\u2019s unknown, not \u201Cnothing happened.\u201D', 'soft'))); }; i.addEventListener('input', paint); paint(); }
+  const box_ = k => rowsEl.find(r => r.k === k)?.c, append = (k, t) => { const c = box_(k); c.value = (c.value ? c.value + '\n' : '') + t; };
+  const helper = !isOpen() ? null : mod === 'group' ? el('details', { class: 'card' }, el('summary', {}, 'Pull in this week\u2019s entries'), p('You choose which.', 'soft'), live().filter(x => Date.now() - Date.parse(x.at) < 7 * 864e5 && !['group', 'tues', 'intake', 'er', 'link'].includes(x.mod)).map(x => btn(longDay(day(x)) + ': ' + nameOf(x), ev => { append('concerns', longDay(day(x)) + ', ' + clock(x) + ': ' + nameOf(x) + '. ' + textOf(x, true).replace(/\n/g, ' ')); ev.target.disabled = true; }))) : mod === 'appt' ? (() => { const prev = of('appt').filter(x => x.id !== id).pop(), a = el('input', { type: 'date', value: prev ? day(prev) : stamp(new Date(Date.now() - 30 * 864e5)).slice(0, 10) }); return card(el('h2', {}, 'Count it from my entries'), el('label', {}, 'Since', a), btn('Put the count in the page', () => append('freq', painCount(a.value))), btn('Put my running treatments in', () => append('meds', of('med').filter(x => x.f.state !== 'Ended').map(x => [val(x.f.what), val(x.f.dose)].filter(Boolean).join(', ')).filter(Boolean).join('\n') || 'Nothing in the log is marked running.'))); })() : m.carry && !id && of(rk).length ? btn('Bring over my details from last time', () => { const l = latest(rk); for (const k of m.carry) if (!isUnk(l.f[k]) && l.f[k] && !box_(k).value) box_(k).value = l.f[k]; }) : null;
+  return H(m.t, m.s && p(m.s, 'soft'), mod === 'slip' && slipTop(), id && !e && p('Locked, so you can add to it but not see it. Anything you write here gets saved with it.', 'soft'), e && p('Changes get added. The first version stays in the history.', 'soft'), helper,
+    btn('Save', () => submit(), 'go'), rowsEl.map(r => [mod === 'flare' && r.k === 'h_sleep' && add48, r.n]),
+    el('details', { class: 'card' }, el('summary', {}, 'Passports, mood and time'), el('h3', {}, 'Which passports? As many as fit.'), el('div', { class: 'chips' }, ppb), el('label', {}, 'Mood', mood), (!id || e) && el('label', {}, 'When it happened', when), el('label', {}, 'Is it over?', endS), el('label', {}, 'When it ended', endAt)),
+    mod !== 'truth' && el('details', { class: 'card' }, el('summary', {}, 'Truth Gate'), extraL.map(x => [el('label', {}, 'Lane ' + ['', 'One', 'Two', 'Three'][x.n] + ': ' + LANE[x.n], x.t), el('label', { class: 'soft' }, 'Finer label (optional)', x.tag)])), btn('Save', () => submit(), 'go'));
+  async function submit() {
+    const t = new Date(when.value); if (when.value !== when0 && (!Number.isFinite(+t) || +t > Date.now() + 60000)) return say('That time hasn\u2019t happened yet. Check the date.');
+    const r = take(true); if (!r) return say(gone ? 'Already saved.' : 'Nothing changed.'); const usedNow = r.mod === 'crave' && (r.f || r.ch?.f)?.ended === 'I used'; const ok = await save(r); draft = null; const eid = r.t === 'entry' ? r.id : id;
+    usedNow ? go('offer', eid) : isOpen() ? go('entry', eid) : go('home'); done(ok);
+  }
+}
+V.offer = () => H('Glad you\u2019re here.', p('Nothing got erased. Nothing starts over. Everything you built before today is still in here.'), slipTop(), card(el('h2', {}, 'If you want to'), el('div', { class: 'stack' }, btn('Call someone', () => go('call'), 'go'), btn('Work the case', () => go('form', { mod: 'slip' })), btn('Not now', () => go('home')))));
+
+/* ---------- counting, filtering, sharing ---------- */
+const num = v => { const m = typeof v === 'string' && v.match(/-?\d+(\.\d+)?/); return m ? +m[0] : null; };
+function painCount(from) {
+  const today = stamp(new Date()).slice(0, 10), days = Math.max(1, Math.round((Date.parse(today) - Date.parse(from)) / 864e5) + 1); if (!Number.isFinite(days)) return ''; const inR = live().filter(e => day(e) >= from && day(e) <= today), pain = inR.filter(e => e.mod === 'pain'), any = new Set(inR.map(day)).size, lv = pain.map(e => num(e.f.level)).filter(x => x != null);
+  return 'From my entries, ' + from + ' to ' + today + ' (' + days + ' days): ' + pain.length + ' pain ' + (pain.length === 1 ? 'entry' : 'entries') + ', on ' + new Set(pain.map(day)).size + ' different days. About ' + (pain.length / days * 7).toFixed(1) + ' a week. ' + (lv.length ? 'Levels written as a number: ' + lv.length + ' of ' + pain.length + '. Average ' + (lv.reduce((a, b) => a + b, 0) / lv.length).toFixed(1) + ', worst ' + Math.max(...lv) + ', on my own scale. ' : 'No levels written as numbers. ') + 'Days with no entry of any kind: ' + (days - any) + '. Those are unknown, not pain-free.';
+}
+function patterns() {
+  const c = of('crave'); if (c.length < 3) return null; const all = live(), tally = (list, f) => { const o = {}; for (const x of list) for (const k of [].concat(f(x))) if (k) o[k] = (o[k] || 0) + 1; return Object.entries(o).sort((a, b) => b[1] - a[1]).map(([k, n]) => el('li', {}, k + ': ' + n)); }, hr = e => { const h = local(e).getUTCHours(); return h < 6 ? 'Midnight to 6' : h < 12 ? 'Morning' : h < 18 ? 'Afternoon' : 'Evening'; };
+  const days = [...new Set(c.map(day))], same = m => days.filter(d => all.some(e => e.mod === m && day(e) === d)).length, first = day(all[0]), span = Math.round((Date.parse(stamp(new Date()).slice(0, 10)) - Date.parse(first)) / 864e5) + 1, passed = c.filter(e => e.f.ended === 'Passed');
+  return el('details', { class: 'card' }, el('summary', {}, 'Patterns in what you wrote'), el('h3', {}, 'Time of day'), el('ul', {}, tally(c, hr)), el('h3', {}, 'Day of the week'), el('ul', {}, tally(c, e => longDay(day(e)).split(',')[0])), el('h3', {}, 'Same day as'), el('ul', {}, el('li', {}, 'Pain: ' + same('pain') + ' of ' + days.length + ' days'), el('li', {}, 'A night log: ' + same('night') + ' of ' + days.length + ' days'), el('li', {}, 'A mood written down: ' + days.filter(d => all.some(e => e.mood && day(e) === d)).length + ' of ' + days.length + ' days')), passed.length > 0 && [el('h3', {}, 'Right before, on the ones that passed'), el('ul', {}, tally(passed, e => Array.isArray(e.f.before) ? e.f.before : []))], p('Days with nothing written since ' + first + ': ' + (span - new Set(all.map(day)).size) + ' of ' + span + '. Those are unknown. Counts only. None of this says one thing caused another.', 'soft'));
+}
+function unreported() { const u = of('side').filter(e => !has(e.f.told)); return u.length ? card(el('h2', {}, 'Not reported yet'), el('ul', {}, u.map(e => el('li', {}, [val(e.f.what) || 'Not named', val(e.f.effect)].filter(Boolean).join(': ')))), p('No report date is written down for these.', 'soft')) : null; }
+function rangeCard(k) {
+  const a = el('input', { type: 'date' }), b = el('input', { type: 'date' });
+  return el('details', { class: 'card' }, el('summary', {}, 'Make a report from this page'), p('Leave a date blank to include everything that way.', 'soft'), el('label', {}, 'From', a), el('label', {}, 'To', b), btn('See the report', () => { const ids = of(k).filter(e => (!a.value || day(e) >= a.value) && (!b.value || day(e) <= b.value)).map(e => e.id); if (!ids.length) return say('Nothing written in those dates.'); report = { ids, title: title(k) + (a.value || b.value ? ', ' + (a.value || 'the start') + ' to ' + (b.value || 'now') : '') }; go('preview'); }));
+}
+const filtered = () => (filt.arch ? [...E.values()].filter(e => e.arch).sort((a, b) => Date.parse(a.at) - Date.parse(b.at)) : live()).filter(e => (!filt.mod || e.mod === filt.mod) && (!filt.pp || e.pp.includes(filt.pp)) && (!filt.from || day(e) >= filt.from) && (!filt.to || day(e) <= filt.to));
+function filters(v) {
+  const s = (l, k, o) => el('label', {}, l, el('select', { onchange: e => { filt[k] = e.target.value; go(v, null, true); } }, o.map(([a, t]) => el('option', { value: a, selected: filt[k] === a }, t)))), d = (l, k) => el('label', {}, l, el('input', { type: 'date', value: filt[k], onchange: e => { filt[k] = e.target.value; go(v, null, true); } })), on = filt.mod || filt.pp || filt.from || filt.to || filt.arch;
+  return [el('details', { class: 'card', open: !!on }, el('summary', {}, on ? 'Narrowed down' : 'Narrow it down'), s('Page', 'mod', [['', 'All pages'], ...Object.keys(M).filter(k => !M[k].same).map(k => [k, title(k)])]), s('Passport', 'pp', [['', 'All passports'], ...[...PASSPORTS, ...custom].map(x => [x, x])]), d('From', 'from'), d('To', 'to'), el('label', { class: 'tick' }, el('input', { type: 'checkbox', checked: filt.arch, onchange: e => { filt.arch = e.target.checked; go(v, null, true); } }), 'Show what I archived'), btn('Show everything', () => { filt = { mod: '', pp: '', from: '', to: '', arch: false }; go(v, null, true); })),
+    el('div', { class: 'grid' }, btn('Tick all of these', () => { filtered().forEach(e => picked.add(e.id)); go(v, null, true); }), btn('Untick all', () => { picked.clear(); go(v, null, true); }), btn('Look at what I ticked', () => { report = null; picked.size ? go('preview') : say('Nothing ticked yet.'); }, 'go'))];
+}
+function listDays(list) { const by = {}; for (const e of list) (by[day(e)] ||= []).push(e); const ds = Object.keys(by).sort().reverse(); let n = 0; const some = ds.filter(d => (n += by[d].length) <= 300 || n === by[d].length); return [some.map(d => el('section', {}, el('h2', {}, longDay(d)), by[d].slice().reverse().map(e => brief(e)))), some.length < ds.length && p('Showing the newest ones. Use the dates above to go further back.', 'soft'), !list.length && p('Nothing here yet. That\u2019s fine.', 'soft')]; }
+function textOf(e, short) {
+  const ks = [...new Set((e.mod === 'pain' ? [...M.track.f, ...M.pain.f] : M[e.mod].f).map(f => f[0]))], o = ks.filter(k => has(e.f[k])).map(k => label(e.mod, k) + ': ' + show1(e, k).replace(/\n/g, '\n  '));
+  if (e.pp.length && !short) o.push('Passports: ' + e.pp.join(', ')); if (e.mood) o.push('Mood: ' + e.mood); if (e.end) o.push('Is it over? ' + endText(e));
+  for (const l of e.lines) o.push(LANE[l.lane] + (l.tag ? ' [' + l.tag + ']' : '') + (l.lane === 3 && l.v !== 'open' ? ' (' + VERDICT[l.v] + ')' : '') + ': ' + l.text); return o.join('\n');
+}
+function asText(ids, head) {
+  const out = ['Passport Companion: ' + (head || 'entries I chose to share'), 'Made ' + new Date().toLocaleString(), 'Written by the person it\u2019s about. Not a medical record.', ''];
+  for (const e of [...E.values()].filter(e => ids.includes(e.id)).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))) { out.push(longDay(day(e)) + ', ' + clock(e) + ': ' + nameOf(e) + (e.back ? ' (written later, ' + new Date(e.rec).toLocaleDateString() + ')' : '') + (e.arch ? ' (archived)' : '')); const t = textOf(e); out.push(...(t ? t.split('\n').map(x => '  ' + x) : ['  No details written.'])); if (e.hist.length) out.push('  Corrected after it was first written.'); out.push(''); } return out.join('\n');
+}
+const asJson = ids => JSON.stringify({ kind: 'passport-companion-copy', v: 2, made: new Date().toISOString(), entries: ids.map(i => E.get(i)).filter(Boolean).map(({ seq, ...e }) => e) }, null, 2);
+function download(name, text, type) { if (N?.saveFile) { holdOpen(); return N.saveFile(name, type, b64(enc.encode(text))); } const u = URL.createObjectURL(new Blob([text], { type })), a = el('a', { href: u, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+
+/* ---------- quick taps ---------- */
+const done = ok => say(ok ? 'Saved.' : dead ? 'Not saved. ' + dead : hasVault ? 'Not saved yet. Holding onto it while this stays open.' : 'Not saved yet. Set your PIN to keep it.');
+const last = {}, twice = k => { const t = Date.now(), d = t - (last[k] || 0) < 1500; if (!d) last[k] = t; return d; };
+async function craving() { if (twice('crave')) return; const r = entryRow('crave', { pp: ['Recovery'] }); go('moment', r.id); done(await save(r)); }
+async function quick(mod) { if (twice(mod)) return; const r = entryRow(mod), ok = await save(r); go('added', { mod, id: r.id }); done(ok); }
+V.added = a => H('Saved. That\u2019s enough by itself.', el('div', { class: 'stack' }, btn('Add details', () => go('form', a)), btn('Done', () => go('home'), 'go')));
+async function used(id) { if (twice('used')) return; go('offer', id); done(await save(row('rev', { of: id, mod: 'crave', ch: { f: { ended: 'I used' } } }))); }
+const ring = () => look.motion === 'off' ? null : card(el('h2', {}, 'Or just breathe with this'), p('In while it grows. Out while it shrinks.', 'soft'), el('div', { id: 'ring', 'aria-hidden': 'true' }), el('div', { class: 'grid' }, btn(look.motion === 'paused' ? 'Start it' : 'Pause it', ev => { look.motion = look.motion === 'paused' ? 'on' : 'paused'; ev.target.textContent = look.motion === 'paused' ? 'Start it' : 'Pause it'; applyLook(); }), btn('Turn it off', ev => { look.motion = 'off'; applyLook(); ev.target.closest('.card').remove(); say('Off. It comes back from Settings.'); })));
+
+/* ---------- PIN, backup, settings ---------- */
+const passIn = (l, auto) => { const i = el('input', { type: 'password', autocomplete: auto, maxlength: 200 }); return [el('label', {}, l, i), i]; };
+function form(kids, run, name) { const err = el('p', { role: 'alert' }), b = el('button', { type: 'submit', class: 'go' }, name); return el('form', { onsubmit: async ev => { ev.preventDefault(); if (b.disabled) return; b.disabled = true; b.textContent = 'Working\u2026'; err.textContent = ''; try { await run(); } catch (e) { err.textContent = e.message; } b.disabled = false; b.textContent = name; } }, kids, err, b); }
+const MIN = 6, short = s => s.length < MIN ? 'At least ' + MIN + ' numbers or letters.' : '';
+function setup(why) {
+  if (dead) return H('Can\u2019t save here', p(dead), p('The Red-Flag Door and the call buttons still work.')); const [a, i] = passIn('Pick a PIN or passphrase', 'new-password'), [b, j] = passIn('Same one again', 'new-password');
+  return H('Set your PIN', p(why), el('p', { class: 'card hot' }, 'If you forget this, nobody can get you back in. Not me, not anybody. Make a backup once you\u2019re set up.'), form([a, b, p(N?.wrap ? 'It\u2019s also tied to this phone, so a copy of the storage is no good anywhere else.' : 'In a browser, a short PIN can be guessed fast by someone who copies this device\u2019s storage. Three or four random words is a lot stronger.', 'soft')], async () => {
+    if (short(i.value)) throw new Error(short(i.value)); if (i.value !== j.value) throw new Error('Those two don\u2019t match.'); const s = i.value;
+    try { await makeVault(s); } catch { hasVault = !!await getMeta('vault').catch(() => null); throw new Error(hasVault ? 'There\u2019s already a PIN on this device. Go back and unlock it.' : 'This wouldn\u2019t save. Try again, or free up some space.'); }
+    const to = [view, arg]; await flush(); await unlock(s); go(...to); say('Locked down. It\u2019s yours.');
+  }, 'Set my PIN'));
+}
+function opener(t) { const [a, i] = passIn('PIN or passphrase', 'current-password'); return H(t, p('Locked. You can still log things without opening it.'), form([a], async () => { const s = i.value; i.value = ''; await unlock(s); if (isOpen()) { held ? go('set') : go(view, arg); if (held) say('Your backup file is ready. Type its passphrase.'); } }, 'Unlock')); }
+let held = null; // a backup file, kept across an auto-lock so the file picker can't lose it
+function settings() {
+  const size = el('input', { type: 'range', min: 16, max: 40, step: 1, value: look.size, oninput: e => { look.size = +e.target.value; applyLook(); } }), sel = (l, key, o) => el('label', {}, l, el('select', { onchange: e => { look[key] = e.target.value; applyLook(); armIdle(); } }, o.map(([v, t]) => el('option', { value: v, selected: String(look[key]) === v }, t))));
+  const top = H('Settings', sel('Colors', 'theme', [['nuclear', 'Nuclear yellow'], ['toxic', 'Toxic green'], ['biohazard', 'Biohazard orange'], ['migraine', 'Dim amber'], ['paper', 'Daylight paper'], ['contrast', 'Plain black and white']]), sel('Eyes', 'eye', [['standard', 'Standard'], ['migraine', 'Migraine comfort: dimmer, softer'], ['glare', 'Less glare'], ['bold', 'Bolder and spaced out']]), el('label', {}, 'Text size', size), sel('Movement', 'motion', [['on', 'On'], ['paused', 'Paused'], ['off', 'Off']]), sel('Movement speed', 'speed', [['14', 'Slow'], ['10', 'Medium'], ['7', 'Faster']]), sel('Lock by itself after', 'idle', [['1', '1 minute'], ['2', '2 minutes'], ['5', '5 minutes'], ['10', '10 minutes']]), p('It always locks when you leave the app.', 'soft'));
+  const talk = card(el('h2', {}, 'Straight talk'), el('ul', {}, ['This is a notebook, not a doctor. It doesn\u2019t diagnose, dose or treat.', 'It never goes online. No account, no tracking, nobody watching.', 'It won\u2019t count your days or start you over at zero.', 'Somebody with your open phone and your PIN can read all of it.', 'Locked doesn\u2019t mean a court can\u2019t ask for it. If you have a case, ask your lawyer what to keep in here.', 'Deleting the app or clearing its storage deletes your records. Make a backup first.'].map(t => el('li', {}, t))));
+  if (dead) return [...top, card(p(dead)), talk]; if (!isOpen()) return [...top, card(el('h2', {}, 'PIN, backup and passports'), p(hasVault ? 'Unlock to change these.' : 'Set a PIN first. If you have a backup, you bring it in right after.'), btn(hasVault ? 'Unlock' : 'Set my PIN', () => go('timeline'))), talk];
+  const [a, i] = passIn('PIN now', 'current-password'), [b, j] = passIn('New one', 'new-password'), [b2, j2] = passIn('New one again', 'new-password'), [c, k] = passIn('Passphrase for the backup file (12 or more)', 'new-password'), [c2, k2] = passIn('Same one again', 'new-password'), [r, m] = passIn('Passphrase for that backup', 'off'), pn = el('input', { maxlength: 60 });
+  const file = el('input', { type: 'file', accept: '.json,application/json', onclick: () => holdOpen(), onchange: async ev => { const f = ev.target.files[0]; if (!f) return; if (f.size > 2e8) return say('That file is too big to be one of ours.'); try { const t = JSON.parse(await f.text()); if (!['passport-companion-backup', 'passport-recovery-backup'].includes(t.kind)) throw 0; held = { box: t.box, old: t.kind === 'passport-recovery-backup' }; go('set', null, true); say(isOpen() ? 'Got the file. Type its passphrase.' : 'Got the file. Unlock, then type its passphrase.'); } catch { say('That doesn\u2019t look like a Passport backup.'); } } });
+  const er = latest('er'), tick = (t, on, f) => el('label', { class: 'tick' }, el('input', { type: 'checkbox', checked: on, onchange: async e => { try { await f(e.target.checked); say('Saved.'); } catch { say('That didn\u2019t save.'); } } }), t);
+  return [...top, card(el('h2', {}, 'My passports'), p(custom.length ? 'Added: ' + custom.join(', ') : 'All eighteen from the book are already in here.'), form([el('label', {}, 'Add one of my own', pn)], async () => { const n = pn.value.trim(); if (!n) throw new Error('Give it a name.'); if ([...PASSPORTS, ...custom].some(x => x.toLowerCase() === n.toLowerCase())) throw new Error('That one\u2019s already here.'); const ok = await save(row('pass', { name: n })); go('set', null, true); done(ok); }, 'Add it')),
+    el('div', { class: 'card hot' }, el('h2', {}, 'Show without the PIN'), p('Anyone holding this phone can read whatever you turn on here, and it\u2019s kept outside the locked part. Everything is off until you turn it on.'), er ? M.er.f.map(([key, t]) => tick(t, frontPick.er.includes(key), on => setPick({ ...frontPick, er: M.er.f.map(f => f[0]).filter(x => x === key ? on : frontPick.er.includes(x)) }))) : p('Fill out the Emergency / ER Prep Sheet to pick parts of it.', 'soft'), tick('Show my people without the PIN', frontPick.people, on => setPick({ ...frontPick, people: on }))),
+    card(el('h2', {}, 'Make a backup'), p('One locked file with everything in it. You put it where you want. It never uploads itself.'), form([c, c2], async () => { if (k.value.length < 12) throw new Error('Make this one 12 or longer. The file leaves your phone.'); if (k.value !== k2.value) throw new Error('Those two don\u2019t match.'); const bx = await box(k.value, enc.encode(JSON.stringify({ v: 2, made: new Date().toISOString(), rows })), {}); download('passport-backup.json', JSON.stringify({ kind: 'passport-companion-backup', box: bx }), 'application/json'); k.value = k2.value = ''; say('Backup made.' + (damaged ? ' Unreadable entries aren\u2019t in it.' : '')); }, 'Make backup')),
+    card(el('h2', {}, 'Bring a backup in'), p('Adds what\u2019s missing. Never replaces what\u2019s here. Backups from the older craving tracker work too.'), held ? form([r], () => restore(m.value), 'Bring it in') : el('label', {}, 'Backup file', file)),
+    card(el('h2', {}, 'Change PIN'), form([a, b, b2], async () => { if (short(j.value)) throw new Error(short(j.value)); if (j.value !== j2.value) throw new Error('Those two don\u2019t match.'); const v = await vaultOf(); let raw; try { raw = await unbox(i.value, v); } catch { throw new Error('The first one didn\u2019t match.'); } const nv = await box(j.value, raw, { vid: v.head.vid, pub: v.head.pub }); await tx(['meta'], 'readwrite', t => { t.objectStore('meta').put(wrapped(nv), 'vault'); }); i.value = j.value = j2.value = ''; say('Changed.'); }, 'Change it')), talk];
+}
+// The older craving tracker's entries, turned into this app's rows. Same IDs, so bringing it in twice adds nothing.
+function fromOld(ev) {
+  const word = { craving: 'crave', used: 'crave', pain: 'pain', sleep: 'night', group: 'truth', win: 'win', missed: 'truth', detail: 'truth', check: 'truth' }, say_ = { group: 'Went to group', missed: 'Missed a dose', detail: 'More about it', check: 'Checked back' }, out = { t: 'entry', mod: word[ev.kind], rec: ev.rec, seq: Date.parse(ev.rec), at: ev.at, off: ev.off, tz: ev.tz, back: ev.evidence === 'Looking back', pp: ['craving', 'used'].includes(ev.kind) ? ['Recovery'] : [], f: ev.kind === 'used' ? { ended: 'I used' } : ev.kind === 'win' ? { what: ev.note } : {}, refs: ev.ref ? [ev.ref] : [], lines: [] };
+  const t = [say_[ev.kind], { passed: 'It passed', here: 'Still here' }[ev.ended], ev.loud, ev.around?.length && 'Around it: ' + ev.around.join(', '), ev.kind !== 'win' && ev.note].filter(Boolean).join('. '); if (t) out.lines.push({ id: ev.id, lane: 1, text: t }); return out;
+}
+async function restore(pass) {
+  let data; try { data = JSON.parse(dec.decode(await unbox(pass, held.box))); } catch { throw new Error('That didn\u2019t open the backup. Check the passphrase.'); } const old = held.old, vault = await vaultOf(), have = new Set(await tx(['sealed'], 'readonly', t => t.objectStore('sealed').getAllKeys())); let bad = 0; const add = [];
+  for (const x of (old ? data.events : data.rows) || []) { try { const r = clean(old ? fromOld(x) : x, x?.id); if (!have.has(r.id)) { have.add(r.id); add.push(await seal(vault, r.id, r)); } } catch { bad++; } }
+  await commit(vault, add); if (old && data.plan && !latest('tues')) { const q = data.plan; await save(entryRow('tues', { f: { people: q.people, place: q.place, safer: q.safer, next: q.next, going: q.going } })); }
+  held = null; await reload(); tell(); if (!isOpen()) return; go('timeline'); say('Brought in ' + add.length + '.' + (bad ? ' ' + bad + ' couldn\u2019t be read.' : ''));
+}
+
+/* ---------- look, locking, wiring ---------- */
+const look = { theme: 'nuclear', eye: 'standard', size: 20, motion: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on', speed: '10', idle: '2' };
+try { const s = JSON.parse(localStorage.getItem('passport.companion.look') || '{}'), ok = { theme: ['nuclear', 'toxic', 'biohazard', 'migraine', 'paper', 'contrast'], eye: ['standard', 'migraine', 'glare', 'bold'], motion: ['on', 'paused', 'off'], speed: ['14', '10', '7'], idle: ['1', '2', '5', '10'] }; for (const k in ok) if (ok[k].includes(s[k])) look[k] = s[k]; if (s.size >= 16 && s.size <= 40) look.size = s.size; } catch { }
+function applyLook() { const r = document.documentElement; r.dataset.theme = look.theme; r.dataset.eye = look.eye; r.dataset.motion = look.motion; r.style.setProperty('--size', look.size + 'px'); r.style.setProperty('--breath', look.speed + 's'); try { localStorage.setItem('passport.companion.look', JSON.stringify(look)); } catch { } }
+let idle, hold = 0; const holdOpen = () => { hold = Date.now() + 120000; };
+function armIdle() { clearTimeout(idle); if (isOpen()) idle = setTimeout(() => lock('Locked itself. What you were writing got saved.'), look.idle * 60000); }
+function stash() { const d = draft; draft = null; const r = d?.take(); if (r) save(r); } // half-written words get saved, not lost
+function paintState() {
+  $('#lockword').textContent = dead ? 'Can\u2019t save here' : waiting.length ? waiting.length + ' not saved yet' : !hasVault ? 'No PIN set yet' : isOpen() ? 'Open' : 'Locked. You can still log.';
+  const b = $('#lockbtn'); b.hidden = !!dead || (!waiting.length && !hasVault) || (!isOpen() && !!main.querySelector('form')); b.textContent = isOpen() ? 'Lock' : hasVault ? (waiting.length ? 'Try again' : 'Unlock') : 'Keep it';
+  b.onclick = async () => { if (isOpen()) lock('Locked.'); else if (hasVault && waiting.length) { await flush(); done(!waiting.length); } else go('timeline'); }; armIdle();
+}
+const trail = [];
+function go(v, a = null, same = false) {
+  stash(); if (!same && (v !== view || JSON.stringify(a) !== JSON.stringify(arg)) && !(v === 'preview' && view === 'preview')) { trail.push([view, arg]); if (trail.length > 40) trail.shift(); } if (v !== 'mod' || a !== arg) find = ''; view = v; arg = a; const y = scrollY;
+  main.replaceChildren(...[V[v](a)].flat(9).filter(Boolean)); if (v === 'home') main.querySelector('.go').id = 'big'; const tab = { home: 'home', moment: 'home', call: 'home', pages: 'pages', mod: 'pages', form: 'pages', review: 'pages', overlap: 'pages', timeline: 'timeline', entry: 'timeline', preview: 'timeline', set: 'set' }[v];
+  document.querySelectorAll('nav button').forEach(b => b.dataset.go === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); $('#door').hidden = v === 'door'; $('#back').hidden = v === 'home'; scrollTo(0, same ? y : 0); if (!same) main.querySelector('h1')?.focus({ preventScroll: true }); paintState();
+}
+function back() { const t = trail.pop(); if (!t) { if (view === 'home') return false; go('home', null, true); return true; } go(t[0], t[1], true); return true; }
+window.passportBack = back; // the phone's back button calls this; false means "leave the app"
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.go)); $('#door').onclick = () => go('door'); $('#back').onclick = () => back();
+document.addEventListener('visibilitychange', () => { if (document.hidden) { if (!hold) lock('Locked while you were gone.'); } else if (hold) { if (Date.now() > hold) lock('Locked while you were gone.'); hold = 0; } });
+addEventListener('beforeunload', e => { if (waiting.length) e.preventDefault(); }); addEventListener('pagehide', () => lock()); addEventListener('afterprint', () => { $('#paper').textContent = ''; hold = 0; });
+for (const t of ['pointerdown', 'keydown', 'input']) addEventListener(t, armIdle, { passive: true });
+for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { hold = 0; }, { capture: true, passive: true }); // touching the app again means the file or print screen is done
+let chan = null; try { chan = new BroadcastChannel('passport-companion'); chan.onmessage = async () => { hasVault = !!await getMeta('vault').catch(() => null); frontPick = await getMeta('pick').catch(() => null) || frontPick; await reload(); if (['timeline', 'overlap', 'review'].includes(view)) go(view, arg, true); paintState(); }; } catch { }
+const tell = () => { try { chan?.postMessage(1); } catch { } };
+(async () => {
+  applyLook();
+  if (!window.isSecureContext || !crypto.subtle) dead = 'This page has to be opened from a secure address (https) or as the installed app before it can lock anything. Use the paper pages until then.';
+  else try { db = await openDb(); hasVault = !!await getMeta('vault'); const q = await getMeta('pick'); if (q) frontPick = { er: Array.isArray(q.er) ? q.er : [], people: q.people === true }; try { front = unwrapped(await getMeta('front')) || null; } catch { front = null; } } catch { db = null; dead = 'This browser won\u2019t let the page keep anything, which can happen in private tabs or when it\u2019s opened as a loose file. Use the paper pages until then.'; }
+  const q = decodeURIComponent(location.hash.slice(1)); if (Object.hasOwn(M, q) && !M[q].hide) go('mod', q, true); else if (['door', 'overlap'].includes(q)) go(q, null, true); else go('home', null, true);
+  if (!N && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker?.register('sw.js').catch(() => { });
+})();
+</script>
+</body>
+</html>

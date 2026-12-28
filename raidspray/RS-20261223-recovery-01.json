@@ -1,0 +1,191 @@
+{
+ "run_id": "RS-20261223-recovery-01",
+ "at": "2026-12-24T01:54:11+00:00",
+ "mode": "full",
+ "source_access": {
+  "decision": "granted"
+ },
+ "scope": {
+  "included": [
+   "recovery.html",
+   "recovery-sw.js",
+   "recovery.webmanifest",
+   "tests/recovery.test.mjs"
+  ],
+  "excluded": [
+   {
+    "surface": "real Android phone",
+    "reason": "no device here"
+   },
+   {
+    "surface": "live hosting",
+    "reason": "not deployed"
+   },
+   {
+    "surface": "clinical wording",
+    "reason": "needs a clinician"
+   },
+   {
+    "surface": "index.html",
+    "reason": "unchanged"
+   }
+  ]
+ },
+ "phases": [
+  {
+   "n": 1,
+   "name": "Scope lock",
+   "status": "done"
+  },
+  {
+   "n": 2,
+   "name": "Source-access gate",
+   "status": "done"
+  },
+  {
+   "n": 3,
+   "name": "Recover build intent",
+   "status": "done"
+  },
+  {
+   "n": 4,
+   "name": "Implementation inventory",
+   "status": "done"
+  },
+  {
+   "n": 5,
+   "name": "Requirement-to-implementation diff",
+   "status": "done"
+  },
+  {
+   "n": 6,
+   "name": "Static inspection",
+   "status": "done"
+  },
+  {
+   "n": 7,
+   "name": "First-path verification",
+   "status": "done"
+  },
+  {
+   "n": 8,
+   "name": "Independent second path",
+   "status": "done",
+   "note": "Vault contents read back from disk after a cold restart by separate Node code. Screens have no equally independent second path in this environment."
+  },
+  {
+   "n": 9,
+   "name": "Negative testing",
+   "status": "done"
+  },
+  {
+   "n": 10,
+   "name": "Boundary testing",
+   "status": "done"
+  },
+  {
+   "n": 11,
+   "name": "Safe failure injection",
+   "status": "done",
+   "note": "Storage refused, write aborted midway, damaged entry, second tab, offline."
+  },
+  {
+   "n": 12,
+   "name": "Bug classification",
+   "status": "done"
+  },
+  {
+   "n": 13,
+   "name": "Bug-hop",
+   "status": "done"
+  },
+  {
+   "n": 14,
+   "name": "Fix",
+   "status": "done"
+  },
+  {
+   "n": 15,
+   "name": "Original-failure retest",
+   "status": "done"
+  },
+  {
+   "n": 16,
+   "name": "Adjacent-failure retest",
+   "status": "done"
+  },
+  {
+   "n": 17,
+   "name": "Regression test",
+   "status": "done"
+  },
+  {
+   "n": 18,
+   "name": "Update raidtraps",
+   "status": "done"
+  },
+  {
+   "n": 19,
+   "name": "Completion gate",
+   "status": "done",
+   "note": "HOLD_UNTESTABLE"
+  },
+  {
+   "n": 20,
+   "name": "Execution receipt",
+   "status": "done"
+  }
+ ],
+ "findings": [
+  "TRAP-0001",
+  "TRAP-0002",
+  "TRAP-0003",
+  "TRAP-0004",
+  "TRAP-0005",
+  "TRAP-0006",
+  "TRAP-0007"
+ ],
+ "open_bugs": [],
+ "tests": {
+  "result": "24 of 24",
+  "log": [
+   "PASS one tap is a whole entry; separate code reads it back off disk after a cold restart",
+   "PASS locked phone can log but cannot read",
+   "PASS logging a use erases nothing, resets nothing, and the wins are still there",
+   "PASS no shame, no streaks, no courtroom, on any screen",
+   "PASS leaving the app locks it and saves half-written words",
+   "PASS locking takes private names off every screen",
+   "PASS people on the front only when chosen; phone links are clean",
+   "PASS wrong passphrase slows down, wipes nothing, and a clock change never locks you out",
+   "PASS a backup or a copy does not hold the door open",
+   "PASS backup goes to a new phone, twice, without doubling, even when the file picker locks the app",
+   "PASS damaged entry is reported, not deleted, and the rest still opens",
+   "PASS nothing leaves unticked; preview matches the file exactly",
+   "PASS before a lock exists it says not saved, then keeps it",
+   "PASS change passphrase: new opens, old does not, history intact",
+   "PASS erase needs the word, and a second tab cannot save into a dead vault",
+   "PASS double tap makes one entry",
+   "PASS storage refused: says so, never says saved",
+   "PASS a write that dies midway is held and retried",
+   "PASS works offline and talks to nobody",
+   "PASS from-earlier words are hidden and kept when it locks, once",
+   "PASS printing survives the phone switching screens, then clears",
+   "PASS big text, small phone, every theme: readable, tappable, nothing cut",
+   "PASS settings stick; motion pauses, stops and obeys the phone",
+   "PASS locks itself when idle",
+   "24 of 24"
+  ]
+ },
+ "evidence_sha256": {
+  "recovery.html": "6c094e7e54cd40a16664fd6fa0a2966650f44626add87bd2886b3533e1f56a54",
+  "recovery-sw.js": "2c85b95d8bf0af72c7c4bf98c19311126eece31b5bdf0442e5138a040ecc3e62",
+  "recovery.webmanifest": "76f44dae6c3244824ea114799762f32c68c8acc26f6b272174246f7d3973c52a",
+  "tests/recovery.test.mjs": "bc3247b21004e0c1c9abb88b5d63e7a5335f3ea9af05969ac1c5d50f068f2a6f"
+ },
+ "completion_gate": {
+  "terminal_state": "HOLD_UNTESTABLE",
+  "reason": "Works in desktop Chrome at phone size. Not yet run on a real phone, so PASS is not claimed.",
+  "next_required_action": "Open it from https on the phone and walk through docs/CRAVING_TRACKER.md"
+ },
+ "receipt_hash": "f259879f68c0bd3e5b6a67d5685a8e525ac72834de7563ea5cb033e5973c4594"
+}

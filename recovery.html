@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en" data-theme="nuclear">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b0b05">
+<link rel="manifest" href="recovery.webmanifest">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f4ff00'/%3E%3Cpath d='M9 6h11a3 3 0 0 1 3 3v17H9z'/%3E%3C/svg%3E">
+<title>Passport</title>
+<style>
+:root{--size:20px;--breath:10s}
+[data-theme=nuclear]{--bg:#0b0b05;--fg:#fffbd1;--card:#1a1a0c;--line:#8c9100;--a:#f4ff00;--ink:#0b0b05;--b:#39ff14;--c:#ff8a1f}
+[data-theme=toxic]{--bg:#040d03;--fg:#e4ffdc;--card:#0d1f0a;--line:#3f9a2c;--a:#39ff14;--ink:#040d03;--b:#f4ff00;--c:#ff8a1f}
+[data-theme=biohazard]{--bg:#0d0702;--fg:#ffe9d3;--card:#221205;--line:#b3601a;--a:#ff8a1f;--ink:#0d0702;--b:#f4ff00;--c:#39ff14}
+[data-theme=migraine]{--bg:#17130d;--fg:#c9b48f;--card:#211b12;--line:#7a6846;--a:#b08a52;--ink:#17130d;--b:#a99a72;--c:#c08a5a}
+[data-theme=paper]{--bg:#fbf7e6;--fg:#1c1a10;--card:#fffef8;--line:#77704a;--a:#1c1a10;--ink:#f4ff00;--b:#2a5d1c;--c:#8f3f00}
+[data-theme=contrast]{--bg:#000;--fg:#fff;--card:#000;--line:#fff;--a:#fff;--ink:#000;--b:#fff;--c:#fff}
+*{box-sizing:border-box}
+html{font-size:var(--size);background:var(--bg)}
+body{margin:0 auto;max-width:44rem;padding:.8rem .8rem 7rem;font:1rem/1.45 system-ui,sans-serif;color:var(--fg);background:var(--bg);overflow-wrap:anywhere}
+h1,h2,h3{line-height:1.15;margin:1.1rem 0 .5rem}h1{font-size:1.5rem;font-weight:900}h2{font-size:1.2rem;color:var(--b)}h3{font-size:1rem}
+h1:focus{outline:none}p{margin:.5rem 0}.soft{opacity:.86;font-size:.9rem}
+button,.btn,input,textarea,select{font:inherit;color:var(--fg);background:var(--card);border:2px solid var(--line);border-radius:.6rem;min-height:max(48px,2.6rem);padding:.5rem .8rem;max-width:100%}
+button,.btn{font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+input:not([type=checkbox]):not([type=range]),textarea,select{width:100%}input[type=range]{width:100%;accent-color:var(--a);padding:0}
+input[type=checkbox]{width:28px;height:28px;min-height:0;accent-color:var(--a);flex:none}
+label{display:block;margin:.8rem 0;font-weight:600}label.tick{display:flex;gap:.7rem;align-items:center;min-height:48px}
+:focus-visible{outline:4px solid var(--b);outline-offset:3px}
+.go{background:var(--a);color:var(--ink);border-color:var(--a)}
+#big{width:100%;margin:.8rem 0;min-height:34vh;font-size:2rem;font-weight:900;border:0;border-radius:1rem;box-shadow:0 0 0 .3rem var(--bg),0 0 0 .55rem var(--a)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,7.6rem),1fr));gap:.6rem;margin:.8rem 0}.stack{display:grid;gap:.6rem;margin:.8rem 0}
+.card{border:2px solid var(--line);border-radius:.8rem;background:var(--card);padding:.8rem;margin:.8rem 0}.card.hot{border-color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}button[aria-pressed=true]{background:var(--b);color:var(--bg);border-color:var(--b)}
+#state{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-bottom:2px solid var(--line);padding-bottom:.5rem}
+#say{position:sticky;top:0;z-index:2;background:var(--b);color:var(--bg);font-weight:700;padding:.6rem .8rem;border-radius:.6rem;margin:.5rem 0}#say:empty{display:none}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;gap:.3rem;padding:.4rem .4rem calc(.4rem + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:11rem;padding:.3rem;font-size:min(.85rem,20px)}nav button[aria-current=page]{background:var(--a);color:var(--ink);border-color:var(--a)}
+#ring{width:min(9rem,55vw);aspect-ratio:1;margin:1.5rem auto;border-radius:50%;border:.5rem solid var(--b);transform:scale(.8);animation:breathe var(--breath) ease-in-out infinite}
+[data-motion=paused] #ring{animation-play-state:paused}[data-motion=off] #ring{animation:none;transform:none}
+@keyframes breathe{0%,100%{transform:scale(.6)}40%{transform:scale(1)}}
+ul{padding-left:1.2rem}pre{white-space:pre-wrap;font:inherit}
+.nb{display:block}
+[hidden]{display:none!important}
+#paper{display:none}
+@media print{body>*{display:none!important}#paper{display:block!important;white-space:pre-wrap;color:#000;font:12pt/1.5 Georgia,serif}html,body{background:#fff;padding:0}}
+</style>
+</head>
+<body>
+<div id="state"><b id="lockword">Starting…</b><button id="lockbtn" hidden></button></div>
+<div id="say" role="status" aria-live="polite"></div>
+<main id="main"></main>
+<nav aria-label="Main"><button data-go="home">Now</button><button data-go="plan">My Tuesday</button><button data-go="log">History</button><button data-go="set">Settings</button></nav>
+<div id="paper"></div>
+<noscript>This page needs JavaScript. In an emergency call 911. For a crisis call or text 988.</noscript>
+<script>
+'use strict';
+/* Passport: recovery log. No network calls. See docs/CRAVING_TRACKER.md for the contract. */
+const $ = s => document.querySelector(s), main = $('#main');
+const el = (tag, props = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) n[k] = v; else if (k === 'value' || k === 'checked') n[k] = v;
+    else n.setAttribute(k, v === true ? '' : v);
+  }
+  n.append(...kids.flat(9).filter(x => x != null && x !== false)); return n;
+};
+const btn = (label, onclick, cls = '') => el('button', { type: 'button', class: cls || null, onclick }, label);
+let sayTimer; const say = t => { $('#say').textContent = t; clearTimeout(sayTimer); sayTimer = setTimeout(() => $('#say').textContent = '', 9000); };
+
+/* ---------- bytes ---------- */
+const enc = new TextEncoder(), dec = new TextDecoder();
+const b64 = buf => { let s = ''; for (const c of new Uint8Array(buf)) s += String.fromCharCode(c); return btoa(s); };
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const rnd = n => crypto.getRandomValues(new Uint8Array(n));
+const uuid = () => { const b = rnd(16); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128; const h = [...b].map(x => x.toString(16).padStart(2, '0')).join(''); return h.replace(/^(.{8})(.{4})(.{4})(.{4})/, '$1-$2-$3-$4-'); };
+
+/* ---------- storage: ciphertext only, plus the public key and the call card if you choose to show it ---------- */
+let db = null, dead = '';
+const openDb = () => new Promise((ok, no) => {
+  const r = indexedDB.open('passport-recovery', 1);
+  r.onupgradeneeded = () => { r.result.createObjectStore('meta'); r.result.createObjectStore('sealed', { keyPath: 'id' }); };
+  r.onsuccess = () => { r.result.onversionchange = () => r.result.close(); ok(r.result); }; r.onerror = () => no(r.error); r.onblocked = () => no(new Error('blocked'));
+});
+// Resolves only after the transaction has committed, so "Saved" means saved.
+const tx = (stores, mode, fn) => new Promise((ok, no) => {
+  const t = db.transaction(stores, mode, { durability: 'strict' }); let out;
+  t.oncomplete = () => ok(out && 'result' in out ? out.result : out); t.onabort = t.onerror = () => no(t.error || new Error('storage stopped'));
+  try { out = fn(t); } catch (e) { t.abort(); no(e); }
+});
+const getMeta = k => tx(['meta'], 'readonly', t => t.objectStore('meta').get(k));
+
+/* ---------- vault: locked means "can add, cannot read" ---------- */
+const ITER = 600000, EC = { name: 'ECDH', namedCurve: 'P-256' };
+let priv = null, epoch = 0, events = [], damaged = 0, plan = null, hasVault = false;
+const isOpen = () => !!priv;
+const passKey = async (pass, salt, iter) => crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter },
+  await crypto.subtle.importKey('raw', enc.encode(pass.normalize('NFKC')), 'PBKDF2', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+const box = async (pass, bytes, extra) => {
+  const head = { v: 1, kdf: 'PBKDF2-SHA256', iter: ITER, salt: b64(rnd(16)), iv: b64(rnd(12)), ...extra };
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: unb64(head.iv), additionalData: enc.encode(JSON.stringify(head)) }, await passKey(pass, unb64(head.salt), ITER), bytes);
+  return { head, ct: b64(ct) };
+};
+const unbox = async (pass, b) => {
+  if (!b || !b.head || b.head.v !== 1 || !(b.head.iter >= 100000 && b.head.iter <= 5000000)) throw new Error('format');
+  return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(b.head.iv), additionalData: enc.encode(JSON.stringify(b.head)) }, await passKey(pass, unb64(b.head.salt), b.head.iter), unb64(b.ct));
+};
+const recKey = async (mine, theirs, use) => {
+  const bits = await crypto.subtle.deriveBits({ name: 'ECDH', public: theirs }, mine, 256);
+  return crypto.subtle.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(32), info: enc.encode('passport-recovery/1') },
+    await crypto.subtle.importKey('raw', bits, 'HKDF', false, ['deriveKey']), { name: 'AES-GCM', length: 256 }, false, [use]);
+};
+const aad = (vid, id) => enc.encode('1|' + vid + '|' + id);
+const seal = async (vault, id, obj) => {
+  const { vid, pub } = vault.head, eph = await crypto.subtle.generateKey(EC, false, ['deriveBits']);
+  const key = await recKey(eph.privateKey, await crypto.subtle.importKey('raw', unb64(pub), EC, false, []), 'encrypt');
+  const raw = enc.encode(JSON.stringify(obj)), padded = new Uint8Array(Math.ceil((raw.length + 1) / 1024) * 1024).fill(32); padded.set(raw); // size gives nothing away
+  const iv = rnd(12);
+  return { id, vid, epk: b64(await crypto.subtle.exportKey('raw', eph.publicKey)), iv: b64(iv), ct: b64(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: aad(vid, id) }, key, padded)) };
+};
+const unseal = async (r, key = priv) => {
+  const k = await recKey(key, await crypto.subtle.importKey('raw', unb64(r.epk), EC, false, []), 'decrypt');
+  return JSON.parse(dec.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(r.iv), additionalData: aad(r.vid, r.id) }, k, unb64(r.ct))));
+};
+async function makeVault(pass) {
+  const pair = await crypto.subtle.generateKey(EC, true, ['deriveBits']);
+  const pub = b64(await crypto.subtle.exportKey('raw', pair.publicKey));
+  const vault = await box(pass, await crypto.subtle.exportKey('pkcs8', pair.privateKey), { vid: uuid(), pub });
+  await tx(['meta'], 'readwrite', t => { t.objectStore('meta').add(vault, 'vault'); }); // add, never overwrite
+  hasVault = true; navigator.storage?.persist?.().catch(() => {});
+}
+// Commits only if the vault it was sealed for is still the vault on this device.
+const commit = (vault, sealed) => tx(['meta', 'sealed'], 'readwrite', t => {
+  const q = t.objectStore('meta').get('vault');
+  q.onsuccess = () => { if (q.result?.head.vid !== vault.head.vid) return t.abort(); for (const s of sealed) s.id === 'plan' ? t.objectStore('meta').put(s, 'plan') : t.objectStore('sealed').put(s); };
+});
+async function unlock(pass) {
+  const mine = ++epoch, gate = await getMeta('gate') || { fails: 0, until: 0 };
+  const wait = gate.until - Date.now();
+  if (wait > 0 && wait <= 900000) // longer than the longest wait means the clock moved, not that you guessed more
+    throw new Error('Too many tries. Give it ' + Math.ceil(wait / 1000) + ' seconds. Nothing gets wiped.');
+  const vault = await getMeta('vault'); let key;
+  try { key = await crypto.subtle.importKey('pkcs8', await unbox(pass, vault), EC, false, ['deriveBits']); }
+  catch {
+    const fails = gate.fails + 1; await tx(['meta'], 'readwrite', t => { t.objectStore('meta').put({ fails, until: fails < 5 ? 0 : Date.now() + Math.min(900000, 30000 * 2 ** (fails - 5)) }, 'gate'); });
+    throw new Error('That one didn\u2019t open it. Try again.');
+  }
+  await tx(['meta'], 'readwrite', t => { t.objectStore('meta').delete('gate'); });
+  if (mine !== epoch) return; // locked again while this was working
+  priv = key; await reload(mine);
+}
+async function reload(mine = epoch) {
+  if (!priv) return;
+  const key = priv, rows = await tx(['sealed'], 'readonly', t => t.objectStore('sealed').getAll()), sp = await getMeta('plan'); const list = []; let bad = 0;
+  for (const r of rows) { try { list.push(clean(await unseal(r, key), r.id)); } catch { bad++; } if (mine !== epoch) return; }
+  let p = null; if (sp) try { p = cleanPlan(await unseal(sp, key)); } catch { bad++; }
+  if (mine !== epoch) return;
+  events = list.sort((a, b) => Date.parse(a.at) - Date.parse(b.at)); damaged = bad; plan = p; paintState();
+}
+function lock(why) {
+  epoch++; const was = isOpen(); priv = null; events = []; plan = null; damaged = 0; picked.clear(); $('#paper').textContent = '';
+  if (was) { if (view !== 'home') { main.replaceChildren(); show(view === 'preview' || view === 'add' ? 'log' : view); } if (why) say(why); }
+  paintState();
+}
+
+/* ---------- entries ---------- */
+const KIND = { craving: 'Craving', check: 'Check-back', used: 'Used', detail: 'More about it', win: 'Something I did', pain: 'Bad pain', sleep: 'Slept bad', missed: 'Missed a dose', group: 'Went to group' };
+const AROUND = ['Nothing. It was a Tuesday.', 'Pain', 'No sleep', 'Missed dose', 'Bored', 'Lonely', 'Money', 'A person', 'A place or smell', 'Bad news', 'Good news', 'Don\u2019t know'];
+const LOUD = ['Background noise', 'Loud', 'Loud as hell', 'Don\u2019t know'];
+const ENDED = { passed: 'It passed', here: 'Still here' };
+const EVID = ['As it happened', 'Looking back'];
+const str = (x, n) => typeof x === 'string' ? x.slice(0, n) : '';
+// Every entry, from this app or from a backup file, goes through here before it is shown or stored.
+function clean(e, id) {
+  if (!e || typeof e !== 'object' || !Object.hasOwn(KIND, e.kind) || !Number.isFinite(Date.parse(e.at)) || !/^[0-9a-f-]{36}$/.test(id || '')) throw new Error('entry');
+  return { v: 1, id, kind: e.kind, at: new Date(e.at).toISOString(), off: Number.isInteger(e.off) && Math.abs(e.off) <= 900 ? e.off : 0, tz: str(e.tz, 60), rec: Number.isFinite(Date.parse(e.rec)) ? new Date(e.rec).toISOString() : new Date(e.at).toISOString(),
+    evidence: EVID.includes(e.evidence) ? e.evidence : EVID[0], ref: /^[0-9a-f-]{36}$/.test(e.ref || '') ? e.ref : null, loud: LOUD.includes(e.loud) ? e.loud : null,
+    around: Array.isArray(e.around) ? AROUND.filter(a => e.around.includes(a)) : [], ended: Object.hasOwn(ENDED, e.ended || '') ? e.ended : null, note: str(e.note, 20000) };
+}
+const make = (kind, more = {}) => { const d = more.at ? new Date(more.at) : new Date(); return clean({ kind, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, rec: new Date().toISOString(), ...more, at: d.toISOString(), off: -d.getTimezoneOffset() }, uuid()); };
+const waiting = []; // logged before there was a vault, or while storage refused
+async function save(e) {
+  const vault = dead ? null : await getMeta('vault').catch(() => null);
+  if (!vault) { waiting.push(e); paintState(); return false; }
+  try { await commit(vault, [await seal(vault, e.id, e)]); } catch { waiting.push(e); paintState(); return false; }
+  if (isOpen()) { events.push(e); events.sort((a, b) => Date.parse(a.at) - Date.parse(b.at)); } tell(); return true;
+}
+async function flush() { for (const e of waiting.splice(0)) await save(e); paintState(); }
+const local = e => new Date(Date.parse(e.at) + e.off * 60000), day = e => local(e).toISOString().slice(0, 10);
+const clock = e => local(e).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' });
+const longDay = d => new Date(d + 'T12:00:00Z').toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+/* ---------- plan (the My Tuesday page) ---------- */
+const PLAN = { place: 'Where I can go for support', safer: 'What I can do to reduce risk and make my environment safer', next: 'My next appointment, refill or group meeting', going: 'What helps me keep going; what I want others to know' };
+const cleanPlan = p => ({ people: (Array.isArray(p?.people) ? p.people : []).slice(0, 4).map(x => ({ name: str(x?.name, 80), phone: str(x?.phone, 40) })), ...Object.fromEntries(Object.keys(PLAN).map(k => [k, str(p?.[k], 5000)])), front: p?.front === true });
+const dial = s => 'tel:' + s.replace(/[^0-9+*#,]/g, '');
+let card = null;
+const calls = () => {
+  const p = plan || card, list = (p?.people || []).filter(x => dial(x.phone) !== 'tel:');
+  return el('div', { class: 'stack' }, list.map((x, i) => el('a', { class: 'btn' + (i ? '' : ' go'), href: dial(x.phone) }, 'Call ' + (x.name || x.phone))),
+    p?.place && el('p', {}, el('b', {}, 'Or go: '), p.place),
+    !list.length && el('p', { class: 'soft' }, hasVault && !isOpen() ? 'Your people are locked up with the rest. Unlock to see them, or put them on the front from My Tuesday.' : 'No people on your list yet. My Tuesday is where they go.'),
+    el('a', { class: 'btn', href: 'tel:988' }, 'Call 988: crisis line'), el('a', { class: 'btn', href: 'sms:988' }, 'Text 988'), el('a', { class: 'btn', href: 'tel:18004843731' }, el('span', {}, 'Never Use Alone ', el('span', { class: 'nb' }, '1-800-484-3731'))));
+};
+const safety = () => el('div', { class: 'card hot' }, el('h2', {}, 'Right now, this part matters'), el('a', { class: 'btn go', href: 'tel:911' }, 'Call 911'),
+  el('p', {}, el('b', {}, 'Won\u2019t wake up, breathing slow or stopped, gurgling, blue or gray lips: '), 'call 911 and give naloxone if you have it. Do what the dispatcher says. Second dose after 2\u20133 minutes if nothing changes. Stay with them.'),
+  el('p', {}, 'After any time off, your body can\u2019t take what it used to. The old amount can kill you.'),
+  el('p', {}, 'If you\u2019re going to use again, don\u2019t do it alone. Never Use Alone stays on the line and sends help if you stop answering.'),
+  el('p', { class: 'soft' }, 'United States numbers.'));
+
+/* ---------- screens ---------- */
+let view = 'home', current = null, draft = null, nudge; const picked = new Set();
+const VIEWS = {
+  home() {
+    return [el('h1', { tabindex: -1 }, 'What\u2019s going on?'),
+      btn('Craving right now', () => craving(), 'go'),
+      el('div', { class: 'grid' }, btn('I used', () => used()), btn('Something I did', () => quick('win')), btn('Bad pain', () => quick('pain')), btn('Slept bad', () => quick('sleep')), btn('Missed a dose', () => quick('missed')), btn('Went to group', () => quick('group'))),
+      el('p', { class: 'soft' }, 'One tap is a whole entry. You never have to explain it.'), btn('Log one from earlier', () => show('earlier'))];
+  },
+  moment() {
+    return [el('h1', { tabindex: -1 }, 'Okay. You\u2019re not in trouble.'), el('p', {}, 'A craving is a thing that happened to you, not a thing you did.'),
+      el('div', { class: 'card' }, el('h2', {}, 'Get a person'), el('p', {}, 'Call. Call again. Keep calling until somebody answers.'), calls()),
+      el('div', { class: 'card' }, el('h2', {}, 'How\u2019d it go?'), el('div', { class: 'grid' }, btn('It passed', () => ended('passed')), btn('Still here', () => ended('here')), btn('I used', () => used(current)))),
+      ring(), more('Add more, if you feel like it')];
+  },
+  used() {
+    return [el('h1', { tabindex: -1 }, 'Glad you\u2019re here.'), el('p', {}, 'Nothing got erased. Nothing starts over. ', isOpen() ? tally() : 'Everything you built before today is still in here, right where you left it.'),
+      safety(), el('div', { class: 'card' }, el('h2', {}, 'Tell one person today'), calls()), more('Add more, if you feel like it')];
+  },
+  earlier() {
+    const kind = el('select', {}, Object.entries(KIND).filter(([k]) => !['check', 'detail'].includes(k)).map(([k, v]) => el('option', { value: k }, v)));
+    const when = el('input', { type: 'datetime-local', value: stamp(new Date()), max: stamp(new Date()) }), note = el('textarea', { rows: 3, maxlength: 20000 });
+    draft = { take() { if (!note.value.trim()) return null; const t = new Date(when.value), whole = make(kind.value, { at: +t <= Date.now() ? t : new Date(), note: note.value, evidence: EVID[1] }); note.value = ''; return { whole }; } };
+    return [el('h1', { tabindex: -1 }, 'From earlier'), el('p', {}, 'It gets marked as looking back, so the record stays straight. Close enough is fine.'), el('label', {}, 'What was it?', kind), el('label', {}, 'About when?', when), el('label', {}, 'Anything to add? (optional)', note),
+      btn('Save it', async ev => {
+        const t = new Date(when.value); if (!Number.isFinite(+t)) return say('Pick a day and time. A guess is fine.'); if (+t > Date.now() + 60000) return say('That time hasn\u2019t happened yet. Check the date.');
+        ev.target.disabled = true; const e = make(kind.value, { at: t, note: note.value, evidence: EVID[1] }); note.value = ''; const ok = await save(e); show('home'); done(ok);
+      }, 'go')];
+  },
+  plan() {
+    if (!hasVault) return setup('Your people go in here. First, a lock for it.'); if (!isOpen()) return opener('My Tuesday');
+    const p = plan || cleanPlan({}), rows = [0, 1, 2, 3].map(i => ({ name: el('input', { value: p.people[i]?.name || '', maxlength: 80, autocomplete: 'off' }), phone: el('input', { type: 'tel', value: p.people[i]?.phone || '', maxlength: 40, autocomplete: 'off' }) }));
+    const text = Object.fromEntries(Object.keys(PLAN).map(k => [k, el('textarea', { rows: 2, value: p[k], maxlength: 5000 })])), front = el('input', { type: 'checkbox', checked: p.front });
+    return [el('h1', { tabindex: -1 }, 'My Tuesday'), el('p', {}, 'Written before you need it, for the day nothing happens. Same page as the back of the book.'),
+      rows.map((r, i) => el('div', { class: 'card' }, el('h3', {}, ['Who I call first', 'Who I call if they do not answer', 'Then who', 'Then who'][i]), el('label', {}, 'Name', r.name), el('label', {}, 'Phone', r.phone))),
+      Object.entries(PLAN).map(([k, l]) => el('label', {}, l, text[k])),
+      el('label', { class: 'tick' }, front, 'Show my people without unlocking'), el('p', { class: 'soft' }, 'On: one less step on a bad night, but anyone holding your phone can read those names, numbers and the place. Off: they stay locked.'),
+      btn('Save my page', async ev => {
+        ev.target.disabled = true; const next = cleanPlan({ people: rows.map(r => ({ name: r.name.value.trim(), phone: r.phone.value.trim() })), ...Object.fromEntries(Object.keys(PLAN).map(k => [k, text[k].value])), front: front.checked });
+        try { await savePlan(next); say('Saved.'); } catch { say('That didn\u2019t save. Your words are still on the screen. Try again.'); } ev.target.disabled = false;
+      }, 'go')];
+  },
+  log() {
+    if (!hasVault) return setup('Nothing saved yet. Set a lock and your history starts here.'); if (!isOpen()) return opener('History');
+    const kids = {}, ids = new Set(events.map(e => e.id)), tops = [];
+    for (const e of events) e.ref && ids.has(e.ref) ? (kids[e.ref] ||= []).push(e) : tops.push(e);
+    const days = {}; for (const e of tops) (days[day(e)] ||= []).push(e);
+    return [el('h1', { tabindex: -1 }, 'History'), el('p', {}, tally()), damaged > 0 && el('p', { class: 'card hot' }, damaged + (damaged === 1 ? ' entry' : ' entries') + ' couldn\u2019t be read. Left alone, not deleted.'), overlap(), events.length > 0 && el('p', { class: 'soft' }, 'Tick what you want to print or save a copy of. Nothing leaves unless you tick it.'), events.length > 0 && btn('Look at what I ticked', () => picked.size ? show('preview') : say('Nothing ticked yet.')),
+      Object.keys(days).sort().reverse().map(d => el('section', {}, el('h2', {}, longDay(d)), days[d].slice().reverse().map(e => entry(e, kids[e.id] || []))))];
+  },
+  preview() {
+    if (!isOpen()) return opener('History'); const text = asText([...picked]);
+    return [el('h1', { tabindex: -1 }, 'This is exactly what leaves'), el('p', { class: 'card hot' }, 'Once it\u2019s on paper or in a file, the lock doesn\u2019t cover it anymore. You pick who gets it.'), el('pre', { class: 'card' }, text),
+      el('div', { class: 'grid' }, btn('Print it', () => { $('#paper').textContent = text; holdOpen(); window.print(); }, 'go'), btn('Save as a file', () => download('passport-copy.txt', text, 'text/plain')), btn('Go back', () => show('log')))];
+  },
+  set() {
+    const size = el('input', { type: 'range', min: 16, max: 36, step: 1, value: look.size, oninput: e => { look.size = +e.target.value; applyLook(); } });
+    const sel = (l, key, opts) => el('label', {}, l, el('select', { onchange: e => { look[key] = e.target.value; applyLook(); armIdle(); } }, opts.map(([v, t]) => el('option', { value: v, selected: String(look[key]) === v }, t))));
+    return [el('h1', { tabindex: -1 }, 'Settings'), sel('Colors', 'theme', [['nuclear', 'Nuclear yellow'], ['toxic', 'Toxic green'], ['biohazard', 'Biohazard orange'], ['migraine', 'Migraine: dim and quiet'], ['paper', 'Daylight paper'], ['contrast', 'Plain black and white']]),
+      el('label', {}, 'Text size', size), sel('Breathing circle', 'motion', [['on', 'Moving'], ['paused', 'Paused'], ['off', 'Off']]), sel('Circle speed', 'speed', [['14', 'Slow'], ['10', 'Medium'], ['7', 'Faster']]),
+      sel('Lock by itself after', 'idle', [['1', '1 minute'], ['2', '2 minutes'], ['5', '5 minutes'], ['10', '10 minutes']]), el('p', { class: 'soft' }, 'It always locks when you leave the app.'),
+      hasVault ? keep() : btn('Set up my lock', () => show('log'), 'go'),
+      el('div', { class: 'card' }, el('h2', {}, 'Straight talk'), el('ul', {}, ['This is a notebook, not a doctor. It doesn\u2019t diagnose, dose or treat.', 'It never goes online. No account, no tracking, nobody watching.', 'It won\u2019t count your days or start you over at zero.', 'It can\u2019t buzz you once it\u2019s closed. That takes the Android app.', 'Locked doesn\u2019t mean a court can\u2019t ask for it. If you have a case, ask your lawyer what to keep in here.', 'Somebody with your unlocked phone and your passphrase can read all of it.'].map(t => el('li', {}, t))))];
+  }
+};
+const stamp = d => new Date(+d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+function tally() { const n = events.length, w = events.filter(e => e.kind === 'win').length; return n ? n + (n === 1 ? ' entry' : ' entries') + ' on file' + (w ? ', ' + w + ' of them ' + (w === 1 ? 'a thing' : 'things') + ' you did. ' : '. ') + 'All of it still counts.' : 'Nothing logged yet. That\u2019s fine.'; }
+function overlap() {
+  const by = {}; for (const e of events) (by[day(e)] ||= new Set()).add(e.kind);
+  const c = Object.values(by).filter(s => s.has('craving')); if (c.length < 3) return null;
+  return el('div', { class: 'card' }, el('h2', {}, 'What shows up together'), el('p', {}, 'Days with a craving logged: ' + c.length + '.'), el('ul', {}, ['pain', 'sleep', 'missed'].map(k => el('li', {}, KIND[k] + ' logged the same day: ' + c.filter(s => s.has(k)).length + ' of ' + c.length))), el('p', { class: 'soft' }, 'Same day doesn\u2019t mean one caused the other. A day with nothing logged is unknown, not good or bad.'));
+}
+function lines(e) { return [e.loud, e.around.length ? 'Around it: ' + e.around.join(', ') : '', e.note].filter(Boolean); }
+function entry(e, kids) {
+  const name = KIND[e.kind] + ', ' + clock(e);
+  return el('div', { class: 'card' }, el('label', { class: 'tick' }, el('input', { type: 'checkbox', checked: picked.has(e.id), onchange: v => v.target.checked ? picked.add(e.id) : picked.delete(e.id) }), name), e.evidence === EVID[1] && el('p', { class: 'soft' }, 'Looking back. Written ' + new Date(e.rec).toLocaleString()), lines(e).map(t => el('p', {}, t)),
+    kids.map(k => el('p', {}, el('b', {}, clock(k) + ' ' + (k.ended ? ENDED[k.ended] : KIND[k.kind]) + (lines(k).length ? ': ' : '')), lines(k).join('. '))),
+    el('div', { class: 'chips' }, btn('Add to this', () => { current = e.id; show('add'); }), btn('Remove', async ev => {
+      if (ev.target.dataset.sure !== '1') { ev.target.dataset.sure = '1'; ev.target.textContent = 'Remove it for good?'; return; }
+      const gone = [e.id, ...kids.map(k => k.id)];
+      try { await tx(['sealed'], 'readwrite', t => { for (const id of gone) t.objectStore('sealed').delete(id); }); } catch { return say('That didn\u2019t work. It\u2019s still there.'); }
+      events = events.filter(x => !gone.includes(x.id)); gone.forEach(id => picked.delete(id)); tell(); show('log'); say('Removed.');
+    })));
+}
+VIEWS.add = () => isOpen() ? [el('h1', { tabindex: -1 }, 'Add to it'), el('p', {}, 'The first entry stays how you wrote it. This goes underneath.'), more('What do you want to add?')] : opener('History');
+function asText(ids) {
+  const out = ['Passport: recovery entries I chose to share', 'Made ' + new Date().toLocaleString(), 'Written by the person it\u2019s about. Not a medical record.', ''];
+  for (const e of events.filter(e => ids.includes(e.id))) { out.push(longDay(day(e)) + ', ' + clock(e) + ': ' + KIND[e.kind] + (e.evidence === EVID[1] ? ' (looking back)' : '')); for (const t of lines(e)) out.push('  ' + t); for (const k of events.filter(k => k.ref === e.id && k.id !== e.id)) out.push('  ' + clock(k) + ' ' + (k.ended ? ENDED[k.ended] : KIND[k.kind]) + (lines(k).length ? ': ' + lines(k).join('. ') : '')); out.push(''); }
+  return out.join('\n');
+}
+function more(title) {
+  const loud = { v: null }, around = new Set(), note = el('textarea', { rows: 3, maxlength: 20000 }), ref = current;
+  const chip = (t, on) => { const b = btn(t, () => on(b)); b.setAttribute('aria-pressed', 'false'); return b; };
+  const l = LOUD.map(t => chip(t, b => { loud.v = loud.v === t ? null : t; l.forEach(x => x.setAttribute('aria-pressed', String(x.textContent === loud.v))); }));
+  const a = AROUND.map(t => chip(t, b => { around.has(t) ? around.delete(t) : around.add(t); b.setAttribute('aria-pressed', String(around.has(t))); }));
+  const mine = draft = { ref, take: () => { const got = { ref, loud: loud.v, around: [...around], note: note.value.trim() }; if (!got.loud && !got.around.length && !got.note) return null; loud.v = null; around.clear(); note.value = ''; [...l, ...a].forEach(x => x.setAttribute('aria-pressed', 'false')); return got; } };
+  return el('div', { class: 'card' }, el('h2', {}, title), el('h3', {}, 'How loud?'), el('div', { class: 'chips' }, l), el('h3', {}, 'What was around it? A guess is fine.'), el('div', { class: 'chips' }, a), el('label', {}, 'In your own words', note),
+    btn('Save this', async () => { const got = mine.take(); if (!got) return say('Nothing to save yet. That\u2019s fine too.'); done(await save(make('detail', got))); if (view === 'add') show('log'); }, 'go'));
+}
+const ring = () => look.motion === 'off' ? null : el('div', { class: 'card' }, el('h2', {}, 'Or just breathe with this'), el('p', { class: 'soft' }, 'In while it grows. Out while it shrinks.'), el('div', { id: 'ring', 'aria-hidden': 'true' }), el('div', { class: 'grid' }, btn(look.motion === 'paused' ? 'Start it' : 'Pause it', ev => { look.motion = look.motion === 'paused' ? 'on' : 'paused'; ev.target.textContent = look.motion === 'paused' ? 'Start it' : 'Pause it'; applyLook(); }), btn('Turn it off', ev => { look.motion = 'off'; applyLook(); ev.target.closest('.card').remove(); say('Off. It comes back from Settings.'); })));
+const done = ok => say(ok ? 'Saved.' : dead ? 'Not saved. ' + dead : hasVault ? 'Not saved yet. Holding onto it while this stays open.' : 'Not saved yet. Set up your lock to keep it.');
+
+/* ---------- actions ---------- */
+async function craving() { const e = make('craving'); current = e.id; show('moment'); clearTimeout(nudge); nudge = setTimeout(() => say('Whenever you\u2019re ready: how\u2019d it go?'), 1200000); done(await save(e)); }
+async function used(ref) { const e = make('used', { ref }); current = ref || e.id; clearTimeout(nudge); show('used'); done(await save(e)); if (view === 'used' && isOpen()) { const p = main.querySelector('h1 + p'); if (p) p.textContent = 'Nothing got erased. Nothing starts over. ' + tally(); } }
+async function ended(how) { if (how === 'passed') clearTimeout(nudge); const ok = await save(make('check', { ref: current, ended: how })); ok ? say(how === 'passed' ? 'Saved. You were here for all of it.' : 'Saved. Try the next person on the list.') : done(ok); }
+let last = {}; async function quick(kind) { const t = Date.now(); if (t - (last[kind] || 0) < 1500) return; last[kind] = t; stash(); const e = make(kind); const ok = await save(e); current = e.id; if (ok) say('Saved: ' + KIND[kind] + '.'); else done(ok); if (kind === 'win' && view === 'home') { const at = main.querySelector('.extra'); at?.remove(); const c = more('What was it? Only if you want.'); c.classList.add('extra'); main.append(c); } }
+async function savePlan(p) {
+  const vault = await getMeta('vault'), s = await seal(vault, 'plan', p); await commit(vault, [s]);
+  const front = p.front ? { people: p.people, place: p.place } : null;
+  await tx(['meta'], 'readwrite', t => { front ? t.objectStore('meta').put(front, 'card') : t.objectStore('meta').delete('card'); }); if (isOpen()) plan = p; card = front; tell();
+}
+const passIn = (l, auto) => { const i = el('input', { type: 'password', autocomplete: auto, maxlength: 200 }); return [el('label', {}, l, i), i]; };
+function form(kids, go, label) { const err = el('p', { role: 'alert' }), b = el('button', { type: 'submit', class: 'go' }, label); return el('form', { onsubmit: async ev => { ev.preventDefault(); if (b.disabled) return; b.disabled = true; b.textContent = 'Working\u2026'; err.textContent = ''; try { await go(); } catch (e) { err.textContent = e.message; } b.disabled = false; b.textContent = label; } }, kids, err, b); }
+const weak = p => p.length < 8 ? 'At least 8 characters. A few words in a row works great.' : '';
+function setup(why) {
+  if (dead) return [el('h1', { tabindex: -1 }, 'Can\u2019t save here'), el('p', {}, dead), el('p', {}, 'The call buttons and the breathing circle still work.')];
+  const [a, i] = passIn('Pick a passphrase', 'new-password'), [b, j] = passIn('Same one again', 'new-password');
+  return [el('h1', { tabindex: -1 }, 'Put a lock on it'), el('p', {}, why), el('p', { class: 'card hot' }, 'If you forget this, nobody can get you back in. Not me, not anybody. Make a backup once you\u2019re set up.'), form([a, b, el('p', { class: 'soft' }, 'Three or four random words beat a short PIN. Someone who copies this phone\u2019s storage can guess short ones fast.')], async () => {
+    if (weak(i.value)) throw new Error(weak(i.value)); if (i.value !== j.value) throw new Error('Those two don\u2019t match.');
+    const p = i.value; try { await makeVault(p); } catch (e) { hasVault = !!await getMeta('vault').catch(() => null); throw new Error(hasVault ? 'There\u2019s already a lock on this device. Go back and unlock it.' : 'This browser wouldn\u2019t save it. Try again, or free up some space.'); }
+    const to = view; await flush(); await unlock(p); show(to); say('Locked down. It\u2019s yours.');
+  }, 'Set my lock')];
+}
+function opener(title) { const [a, i] = passIn('Passphrase', 'current-password'); return [el('h1', { tabindex: -1 }, title), el('p', {}, 'Locked. You can still log things from Now without opening it.'), form([a], async () => { const p = i.value; i.value = ''; await unlock(p); if (isOpen()) { show(held ? 'set' : view); if (held) say('Your backup file is ready. Type its passphrase.'); } }, 'Unlock')]; }
+function keep() {
+  if (!isOpen()) return el('div', { class: 'card' }, el('h2', {}, 'Lock and backup'), el('p', {}, 'Unlock to change your passphrase, back up or restore.'), btn('Unlock', () => show('log')));
+  const [a, i] = passIn('Passphrase now', 'current-password'), [b, j] = passIn('New one', 'new-password'), [b2, j2] = passIn('New one again', 'new-password'), [c, k] = passIn('Passphrase for the backup file (12 or more)', 'new-password'), [c2, k2] = passIn('Same one again', 'new-password');
+  const file = el('input', { type: 'file', accept: '.json,application/json', onchange: async ev => { const f = ev.target.files[0]; if (!f) return; if (f.size > 5e7) return say('That file is too big to be one of ours.'); try { const t = JSON.parse(await f.text()); if (t.kind !== 'passport-recovery-backup') throw 0; held = { box: t.box, pass: null }; show('set'); say(isOpen() ? 'Got the file. Type its passphrase.' : 'Got the file. Unlock, then type its passphrase.'); } catch { say('That doesn\u2019t look like a Passport backup.'); } } });
+  const [r, m] = passIn('Passphrase for that backup', 'off'), word = el('input', { autocomplete: 'off' });
+  return [el('div', { class: 'card' }, el('h2', {}, 'Make a backup'), el('p', {}, 'One locked file with everything in it. You put it where you want. It never uploads itself.'), form([c, c2], async () => { if (k.value.length < 12) throw new Error('Make this one 12 or longer. The file leaves your phone.'); if (k.value !== k2.value) throw new Error('Those two don\u2019t match.'); const bx = await box(k.value, enc.encode(JSON.stringify({ v: 1, made: new Date().toISOString(), events, plan })), {}); download('passport-backup.json', JSON.stringify({ kind: 'passport-recovery-backup', box: bx }), 'application/json'); k.value = k2.value = ''; say('Backup made. Check your downloads.' + (damaged ? ' Unreadable entries aren\u2019t in it.' : '')); }, 'Make backup')),
+    el('div', { class: 'card' }, el('h2', {}, 'Bring a backup in'), el('p', {}, 'Adds what\u2019s missing. Never replaces what\u2019s here.'), held ? form([r], async () => { held.pass = m.value; await restore(); }, 'Bring it in') : el('label', {}, 'Backup file', file)),
+    el('div', { class: 'card' }, el('h2', {}, 'Change passphrase'), form([a, b, b2], async () => {
+      if (weak(j.value)) throw new Error(weak(j.value)); if (j.value !== j2.value) throw new Error('Those two don\u2019t match.'); const v = await getMeta('vault'); let raw; try { raw = await unbox(i.value, v); } catch { throw new Error('The first one didn\u2019t match.'); }
+      const nv = await box(j.value, raw, { vid: v.head.vid, pub: v.head.pub }); await tx(['meta'], 'readwrite', t => { t.objectStore('meta').put(nv, 'vault'); }); i.value = j.value = j2.value = ''; say('Changed.');
+    }, 'Change it')),
+    el('div', { class: 'card' }, el('h2', {}, 'Erase everything'), el('p', {}, 'Only you can do this, only from here, and it can\u2019t be undone. The app will never do it for you.'), form([el('label', {}, 'Type ERASE', word)], async () => { if (word.value.trim() !== 'ERASE') throw new Error('Type ERASE to go ahead.'); await tx(['meta', 'sealed'], 'readwrite', t => { t.objectStore('meta').clear(); t.objectStore('sealed').clear(); }); hasVault = false; card = null; lock(); tell(); show('home'); say('Gone. All of it.'); }, 'Erase it'))];
+}
+let held = null; // a backup file's ciphertext, kept across an auto-lock so the file picker can't lose it
+async function restore() {
+  if (!held?.pass) return; let data; try { data = JSON.parse(dec.decode(await unbox(held.pass, held.box))); } catch { held.pass = null; throw new Error('That didn\u2019t open the backup. Check the passphrase.'); }
+  const vault = await getMeta('vault'), have = new Set((await tx(['sealed'], 'readonly', t => t.objectStore('sealed').getAllKeys()))); let bad = 0; const add = [];
+  for (const e of Array.isArray(data.events) ? data.events : []) { try { const c = clean(e, e?.id); if (!have.has(c.id)) { have.add(c.id); add.push(await seal(vault, c.id, c)); } } catch { bad++; } }
+  await commit(vault, add); if (!plan && data.plan) await savePlan({ ...cleanPlan(data.plan), front: false }); held = null; await reload(); tell(); show('log'); say('Brought in ' + add.length + '.' + (bad ? ' ' + bad + ' couldn\u2019t be read.' : ''));
+}
+function download(name, text, type) { const u = URL.createObjectURL(new Blob([text], { type })), a = el('a', { href: u, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+
+/* ---------- look, locking, wiring ---------- */
+const look = { theme: 'nuclear', size: 20, motion: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'on', speed: '10', idle: '2' };
+try { const s = JSON.parse(localStorage.getItem('passport.look') || '{}'), ok = { theme: ['nuclear', 'toxic', 'biohazard', 'migraine', 'paper', 'contrast'], motion: ['on', 'paused', 'off'], speed: ['14', '10', '7'], idle: ['1', '2', '5', '10'] }; for (const k in ok) if (ok[k].includes(s[k])) look[k] = s[k]; if (s.size >= 16 && s.size <= 36) look.size = s.size; } catch { }
+function applyLook() { const r = document.documentElement; r.dataset.theme = look.theme; r.dataset.motion = look.motion; r.style.setProperty('--size', look.size + 'px'); r.style.setProperty('--breath', look.speed + 's'); try { localStorage.setItem('passport.look', JSON.stringify(look)); } catch { } }
+let idle, hold = 0; const holdOpen = () => { hold = Date.now() + 60000; };
+function armIdle() { clearTimeout(idle); if (isOpen()) idle = setTimeout(() => { stash(); lock('Locked itself. Unlock when you want back in.'); }, look.idle * 60000); }
+function stash() { const got = draft?.take(); if (got) save(got.whole || make('detail', got)); } // half-written words get saved, not lost
+function paintState() { /* one Unlock at a time: the header button hides while the form is up */
+  $('#lockword').textContent = dead ? 'Can\u2019t save here' : waiting.length ? waiting.length + ' not saved yet' : !hasVault ? 'No lock set yet' : isOpen() ? 'Open' : 'Locked. You can still log.';
+  const b = $('#lockbtn'); b.hidden = !!dead || (!waiting.length && !hasVault) || (!isOpen() && !!main.querySelector('form')); b.textContent = isOpen() ? 'Lock' : hasVault ? (waiting.length ? 'Try again' : 'Unlock') : 'Keep it'; b.onclick = async () => { if (isOpen()) { stash(); lock('Locked.'); } else if (hasVault && waiting.length) { await flush(); done(!waiting.length); } else show('log'); }; armIdle();
+}
+function show(v) { if (view !== v || v === 'add') stash(); draft = null; view = v; main.replaceChildren(...[VIEWS[v]()].flat(9).filter(Boolean)); if (v === 'home') main.querySelector('.go').id = 'big'; document.querySelectorAll('nav button').forEach(b => b.dataset.go === v ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current')); scrollTo(0, 0); main.querySelector('h1')?.focus({ preventScroll: true }); paintState(); }
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { if (b.dataset.go === 'home') current = null; show(b.dataset.go); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { stash(); if (Date.now() > hold) lock('Locked while you were gone.'); } else if (hold) { hold = 0; } });
+addEventListener('beforeunload', e => { if (waiting.length) e.preventDefault(); }); addEventListener('pagehide', () => { stash(); lock(); }); addEventListener('afterprint', () => { $('#paper').textContent = ''; hold = 0; });
+for (const t of ['pointerdown', 'keydown', 'input']) addEventListener(t, armIdle, { passive: true });
+let chan = null; try { chan = new BroadcastChannel('passport-recovery'); chan.onmessage = async () => { hasVault = !!await getMeta('vault').catch(() => null); card = await getMeta('card').catch(() => null); if (!hasVault && isOpen()) return lock('Erased from another tab.'); await reload(); if (view === 'log') show('log'); paintState(); }; } catch { }
+const tell = () => { try { chan?.postMessage(1); } catch { } };
+(async () => {
+  applyLook();
+  if (!window.isSecureContext || !crypto.subtle) dead = 'This page has to be opened from a secure address (https) or installed before it can lock anything. Use the paper pages until then.';
+  else try { db = await openDb(); hasVault = !!await getMeta('vault'); card = await getMeta('card') || null; } catch { db = null; dead = 'This browser won\u2019t let the page keep anything, which can happen in private tabs or when it\u2019s opened as a loose file. Use the paper pages until then.'; }
+  show('home');
+  if (location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker?.register('recovery-sw.js').catch(() => {});
+})();
+</script>
+</body>
+</html>

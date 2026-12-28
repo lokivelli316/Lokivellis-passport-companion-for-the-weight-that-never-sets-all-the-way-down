@@ -1,0 +1,72 @@
+{
+ "trap_id": "TRAP-0013",
+ "title": "A check passed or failed for the wrong reason",
+ "bug_family": "test",
+ "trap_type": "placeholder_mock_silent_fallback",
+ "root_cause": "Tests did not prove there was something to look for, or matched random letters",
+ "affected_components": [
+  "tests/emulator.mjs",
+  "tests/companion.test.mjs"
+ ],
+ "severity": "medium",
+ "impact": "\"Nothing readable on disk\" passed when nothing had been saved; another run called sealed random letters plaintext",
+ "origin": "found before release",
+ "reproduction": "Run the disk check after a failed save",
+ "expected": "Fails unless a record was saved",
+ "observed": "\"Nothing readable on disk\" passed when nothing had been saved; another run called sealed random letters plaintext",
+ "evidence": [
+  {
+   "kind": "run 52373937660 and run 52371148255",
+   "provenance": "OBSERVED"
+  },
+  {
+   "kind": "the random-letter match; the matched text was not logged. Chance is roughly 1 in 300 per run",
+   "provenance": "INFERRED"
+  }
+ ],
+ "source_locations": [
+  {
+   "file": "tests/emulator.mjs",
+   "symbol": "saved"
+  },
+  {
+   "file": "tests/companion.test.mjs",
+   "symbol": "nothing readable on disk"
+  }
+ ],
+ "shared_mechanism": "Search with no proof of its input",
+ "likely_sibling_locations": [
+  "disk checks in both suites"
+ ],
+ "bug_hop_search_history": [
+  {
+   "run_id": "RS-20261228-android-01",
+   "note": "Also found the emulator search missed the byte order IndexedDB uses for names. Added."
+  }
+ ],
+ "fix_history": [
+  {
+   "run_id": "RS-20261228-android-01",
+   "fix": "Disk check needs a confirmed save; the browser check looks for whole words and inside base64"
+  }
+ ],
+ "original_failure_retest": {
+  "test": "nothing readable on the disk or in the phone log",
+  "result": "pass"
+ },
+ "neighbor_retest": {
+  "test": "nothing readable on disk, sizes and nonces",
+  "result": "pass"
+ },
+ "regression_added": "the saved flag in tests/emulator.mjs",
+ "false_positive_history": [],
+ "last_verified_version": "7ad2ecf45084dcf0cfecf5c7c13413a73528e9e25f53d5c15b3b345d311a998c",
+ "last_verified_commit": "16b95ec8ff6b9c3231d95f3cb2c2a2030a513fe9",
+ "run_ids": [
+  "RS-20261228-android-01"
+ ],
+ "created_at": "2026-12-28T21:43:42+00:00",
+ "updated_at": "2026-12-28T21:43:42+00:00",
+ "uncertainty": "",
+ "state": "RESOLVED"
+}

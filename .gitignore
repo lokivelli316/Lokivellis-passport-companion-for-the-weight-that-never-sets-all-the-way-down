@@ -1,0 +1,11 @@
+node_modules/
+build/
+.gradle/
+*.jks
+*.keystore
+*.apk
+local.properties
+emulator-pictures/
+*.p12
+*.b64
+*-key-*.txt

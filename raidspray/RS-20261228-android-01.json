@@ -1,0 +1,202 @@
+{
+ "run_id": "RS-20261228-android-01",
+ "at": "2026-12-28T21:43:42+00:00",
+ "mode": "full",
+ "skill": "raidspray V1, Lokivellian-skills ab1cd7ef1a5ba47025d360bc62ff96b7ac7051ad",
+ "source_access": {
+  "decision": "granted"
+ },
+ "commit": "16b95ec8ff6b9c3231d95f3cb2c2a2030a513fe9",
+ "scope": {
+  "included": [
+   "android/",
+   ".github/workflows/android.yml",
+   "app/index.html",
+   "tests/"
+  ],
+  "excluded": {
+   "real phone": "no device here",
+   "permanent key": "does not exist yet; signing rehearsed with a throwaway key",
+   "recovery.html": "do-not-edit rule; old suite rerun, one known bug reported",
+   "medical wording": "needs author and clinician",
+   "independent security review": "cannot review my own work independently",
+   "emulator screenshots": "this session could not download them, so nobody has looked at them",
+   "Android 8 to 13 with a current web viewer": "not run"
+  }
+ },
+ "phases": [
+  {
+   "phase": 1,
+   "name": "scope_lock",
+   "status": "done",
+   "note": ""
+  },
+  {
+   "phase": 2,
+   "name": "source_access_gate",
+   "status": "done",
+   "note": ""
+  },
+  {
+   "phase": 3,
+   "name": "intent_recovery",
+   "status": "done",
+   "note": ""
+  },
+  {
+   "phase": 4,
+   "name": "implementation_inventory",
+   "status": "done",
+   "note": ""
+  },
+  {
+   "phase": 5,
+   "name": "requirement_diff",
+   "status": "done",
+   "note": "Handoff shell checklist checked line by line. WORKING_PAGES.md field check rerun: no mismatch"
+  },
+  {
+   "phase": 6,
+   "name": "static_inspection",
+   "status": "done",
+   "note": ""
+  },
+  {
+   "phase": 7,
+   "name": "first_path",
+   "status": "done",
+   "note": "Emulator through the screen: PIN, save, force-stop, reopen, unlock, read back"
+  },
+  {
+   "phase": 8,
+   "name": "second_path",
+   "status": "done",
+   "note": "Raw storage read off the phone and searched; packed files compared with app/; signing fingerprint compared; page inspected from a separate debug build"
+  },
+  {
+   "phase": 9,
+   "name": "negative_testing",
+   "status": "done",
+   "note": "Wrong PIN, wrong key password, half the secrets, cut-off key, seven outside addresses, tampered key data"
+  },
+  {
+   "phase": 10,
+   "name": "boundary_testing",
+   "status": "done",
+   "note": "Android 11 with an old web viewer, 14, 16. Rotation. Text at 36"
+  },
+  {
+   "phase": 11,
+   "name": "failure_injection",
+   "status": "done",
+   "note": "Force-stop straight after Saved; storage copied away from its phone key; cancelled save screen"
+  },
+  {
+   "phase": 12,
+   "name": "bug_classification",
+   "status": "done",
+   "note": ""
+  },
+  {
+   "phase": 13,
+   "name": "bug_hop",
+   "status": "done",
+   "note": "Found the same jumping buttons in recovery.html"
+  },
+  {
+   "phase": 14,
+   "name": "fix",
+   "status": "done",
+   "note": "Two in the app, plus the tests. recovery.html left alone by rule"
+  },
+  {
+   "phase": 15,
+   "name": "original_retest",
+   "status": "done",
+   "note": ""
+  },
+  {
+   "phase": 16,
+   "name": "adjacent_retest",
+   "status": "done",
+   "note": ""
+  },
+  {
+   "phase": 17,
+   "name": "regression",
+   "status": "done",
+   "note": "companion 23/23, recovery 24/24, emulator 16/16 on Android 14 and 16, 2/2 on Android 11"
+  },
+  {
+   "phase": 18,
+   "name": "raidtraps_update",
+   "status": "done",
+   "note": ""
+  },
+  {
+   "phase": 19,
+   "name": "completion_gate",
+   "status": "done",
+   "note": ""
+  },
+  {
+   "phase": 20,
+   "name": "receipt",
+   "status": "done",
+   "note": ""
+  }
+ ],
+ "findings": [
+  "TRAP-0011",
+  "TRAP-0012",
+  "TRAP-0013"
+ ],
+ "open_bugs": [
+  "TRAP-0011, in recovery.html only"
+ ],
+ "tests": {
+  "github_run": "52389014227",
+  "result": "success",
+  "apk_sha256": "445adabc7ef1667763ab643f8aabba9b3ce30107b7e2f4a1784609629fddddd2",
+  "summary": "companion 23/23, recovery 24/24, emulator 16/16 on Android 14 and 16, 2/2 on Android 11"
+ },
+ "evidence_sha256": {
+  ".github/workflows/android.yml": "801a534ad86b1e455e26b866b1060a142048508d5a567827e6a66fe506554962",
+  "android/app/build.gradle.kts": "51b5eafa2486b9dd0b3655b36b0d752565d916e12719b38fcdd5ccb451abca5b",
+  "android/app/src/debug/res/values/strings.xml": "e2ebb371a987d0c9b512cc76ae058103582ecda61d0aecbb6cb19ceab650d972",
+  "android/app/src/main/AndroidManifest.xml": "f778cf0f502871a7ec640f449c5fea5fd59bb9d95eed803d95f05050144d2d60",
+  "android/app/src/main/java/com/lokivelli/passport/MainActivity.java": "be95e6ee487b8def4791efca352ca075d1a8f8fea488aadebe21bf56a0b689f5",
+  "android/app/src/main/java/com/lokivelli/passport/PageView.java": "28df842e66aa7e7cb78c6201d43dec6ca093968e29b42f38907522496a1b041e",
+  "android/app/src/main/java/com/lokivelli/passport/PhoneKey.java": "b230885c6d81e3d312a7e1508462e89dd2a903132cf45e7d9cb2d22a2df8cb94",
+  "android/app/src/main/res/drawable/icon_front.xml": "49908f42904764b9080a1c1979e0385c28b402314e4ff27c98cd888e5bf5bdc5",
+  "android/app/src/main/res/drawable/icon_plain.xml": "7fdd371e658f12436713221be0a296f742fedbea12f4171eb54bde4327fdc64c",
+  "android/app/src/main/res/mipmap-anydpi/ic_launcher.xml": "ae68dd7313caaa0e8e1385fe5420c7cc5dd65e53bda115350093f96fa5589e66",
+  "android/app/src/main/res/values/icon.xml": "b71bb8468e63a81c941af32ad64e4e459f1f942c1f1efbd40208e35fbf445fbc",
+  "android/app/src/main/res/values/strings.xml": "c1b61f0b0835238bfd139b3e49692ba6cb3f1c42db5aa63a4feecbcacdc2ebad",
+  "android/app/src/main/res/values/styles.xml": "735bac620e058aa276f1215043995e9abd117cb799706d054932d41b832ab859",
+  "android/app/src/main/res/xml/no_backup.xml": "78ba6cb577dbff40de0bd20b90415e95de5a2e5a3fd78ec741e55a90a4d56525",
+  "android/app/src/main/res/xml/no_extraction.xml": "8f83df84655382b9f8c735c3503435a9b3a8a7e5fc5213950d695593006ffde2",
+  "android/app/src/tryout/res/values/strings.xml": "e2ebb371a987d0c9b512cc76ae058103582ecda61d0aecbb6cb19ceab650d972",
+  "android/build.gradle.kts": "180b51d262a34abb502b2f0e6caada9160feafd03d5441c947729ffb0129145d",
+  "android/check-apk.sh": "6f8d927fe8823c627053f523f566f069108fb32e4e27f2f777d4c6edecae6164",
+  "android/get-key.sh": "f22dc44aa8987f9bbccbef70518c8446fd0a0ebfe091dd0ea089016070562548",
+  "android/gradle.properties": "ef2a5f551906b7c3bd0d6d48b191f3640f8a02d4df992ce4d6369180be6d8790",
+  "android/settings.gradle.kts": "93a75d742655219c2299aa4de7d8bd84b811e1486ee27b1393d05147f0af12cc",
+  "app/app.webmanifest": "33500bf24fd3f7555c33109cef25cfc9352a538cb83fcd8c290c12c26aa4dc53",
+  "app/icon-192.png": "e1dcd331605485b73b69ff2868f04ba88081127ec2229b382928af3aa89d7f95",
+  "app/icon-512.png": "aecd91290492ec3e5d4ee5a963ff3b4b228b0f23b55615155b70eda420700b74",
+  "app/icon.svg": "49af3ae55035e06b153dcd124de570ecd4cc54d75cef3bdfa1f71857e8bde512",
+  "app/index.html": "00368bfdb781cf50f71508c4ba4438d320cbf188cbd8e5857f19225543f5e018",
+  "app/sw.js": "79cb19a8084fe150ecc94394a05c969f647be3be8713b81f782361de4d33121d",
+  "docs/WORKING_PAGES.md": "5cd1e7aca060b06eafe47ade6e99d1d9078c619b66bd32bf69908eb2a3bb795c",
+  "tests/companion.test.mjs": "ee095b59342eed34069eb240f56003e65bdc0185b9280edf0b0d2642c9a0d32e",
+  "tests/emulator.mjs": "7ad2ecf45084dcf0cfecf5c7c13413a73528e9e25f53d5c15b3b345d311a998c",
+  "tests/recovery.test.mjs": "bc3247b21004e0c1c9abb88b5d63e7a5335f3ea9af05969ac1c5d50f068f2a6f"
+ },
+ "completion_gate": {
+  "terminal_state": "HOLD_BUGS_FOUND",
+  "reason": "recovery.html still has the jumping buttons and may not be edited without the owner. The app itself has no known open bug, but has not run on a real phone or with the permanent key, so PASS is not claimed.",
+  "next_required_action": "Owner decides on recovery.html, makes the key, and tests on their phone"
+ },
+ "receipt_hash": "ead967b6b0f9068aa96b50f63382d350adce7e020e7fd865501bf86e189f655b"
+}

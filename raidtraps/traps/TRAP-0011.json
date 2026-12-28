@@ -1,0 +1,72 @@
+{
+ "trap_id": "TRAP-0011",
+ "title": "Messages moved the call buttons under the thumb",
+ "bug_family": "ui",
+ "trap_type": "ui_backend_wiring",
+ "root_cause": "The message box took up room in the page, so everything moved up by one button when it went away after 9 seconds",
+ "affected_components": [
+  "app/index.html",
+  "recovery.html"
+ ],
+ "severity": "critical",
+ "impact": "A tap meant for Call 988 opened Text 988 on the emulator. Call 911 could become Call 988",
+ "origin": "found before release",
+ "reproduction": "Lock, open the Red-Flag Door, tap a number about 9 seconds later",
+ "expected": "Buttons stay where they are",
+ "observed": "A tap meant for Call 988 opened Text 988 on the emulator. Call 911 could become Call 988",
+ "evidence": [
+  {
+   "kind": "emulator: tap on Call 988 opened Messaging, Android 14 and 16, run 52365357488",
+   "provenance": "OBSERVED"
+  },
+  {
+   "kind": "browser test failed on the old page, passed on the new one",
+   "provenance": "DETERMINISTICALLY_VERIFIED"
+  }
+ ],
+ "source_locations": [
+  {
+   "file": "app/index.html",
+   "symbol": "#say"
+  },
+  {
+   "file": "recovery.html",
+   "symbol": "#say"
+  }
+ ],
+ "shared_mechanism": "Timed layout change above touch targets",
+ "likely_sibling_locations": [
+  "recovery.html #say"
+ ],
+ "bug_hop_search_history": [
+  {
+   "run_id": "RS-20261228-android-01",
+   "note": "recovery.html has the same code. It is on the do-not-edit list, so it was reported and not changed."
+  }
+ ],
+ "fix_history": [
+  {
+   "run_id": "RS-20261228-android-01",
+   "fix": "app/index.html: the message floats above the bottom row and never moves the page. recovery.html: not fixed"
+  }
+ ],
+ "original_failure_retest": {
+  "test": "Red-Flag Door works locked, after a 10 second wait",
+  "result": "pass"
+ },
+ "neighbor_retest": {
+  "test": "looks; no shame words; rough handling",
+  "result": "pass"
+ },
+ "regression_added": "a message showing up or going away never moves a button, and never covers the bottom row",
+ "false_positive_history": [],
+ "last_verified_version": "00368bfdb781cf50f71508c4ba4438d320cbf188cbd8e5857f19225543f5e018",
+ "last_verified_commit": "16b95ec8ff6b9c3231d95f3cb2c2a2030a513fe9",
+ "run_ids": [
+  "RS-20261228-android-01"
+ ],
+ "created_at": "2026-12-28T21:43:42+00:00",
+ "updated_at": "2026-12-28T21:43:42+00:00",
+ "uncertainty": "Still open in recovery.html",
+ "state": "ACTIVE"
+}

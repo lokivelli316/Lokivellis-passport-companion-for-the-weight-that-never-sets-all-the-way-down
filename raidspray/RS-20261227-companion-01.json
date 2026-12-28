@@ -1,0 +1,193 @@
+{
+  "run_id": "RS-20261227-companion-01",
+  "at": "2026-12-27T05:55:23+00:00",
+  "mode": "full",
+  "skill": "raidspray V1",
+  "source_access": {
+    "decision": "granted"
+  },
+  "scope": {
+    "included": [
+      "app/index.html",
+      "app/sw.js",
+      "app/app.webmanifest"
+    ],
+    "excluded": {
+      "Android APK": "not built yet, Claude Code's next step",
+      "real phone": "no device here",
+      "medical wording": "needs author and clinician",
+      "recovery.html": "unchanged; old suite rerun",
+      "independent security review": "cannot review my own work independently"
+    }
+  },
+  "phases": [
+    {
+      "phase": 1,
+      "name": "scope_lock",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 2,
+      "name": "source_access_gate",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 3,
+      "name": "intent_recovery",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 4,
+      "name": "implementation_inventory",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 5,
+      "name": "requirement_diff",
+      "status": "done",
+      "note": "Every printed field in WORKING_PAGES.md for modules 1 to 15 checked by script; 4 checked by its own test"
+    },
+    {
+      "phase": 6,
+      "name": "static_inspection",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 7,
+      "name": "first_path",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 8,
+      "name": "second_path",
+      "status": "done",
+      "note": "Records decrypted from disk by separate Node code after a cold restart; exported file compared with preview; raw profile files searched for plaintext"
+    },
+    {
+      "phase": 9,
+      "name": "negative_testing",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 10,
+      "name": "boundary_testing",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 11,
+      "name": "failure_injection",
+      "status": "done",
+      "note": "Missing phone key, tampered row, broken backup files, offline reload. Killing the browser mid-write was not repeated here; the shared storage method passes that test in recovery.test.mjs"
+    },
+    {
+      "phase": 12,
+      "name": "bug_classification",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 13,
+      "name": "bug_hop",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 14,
+      "name": "fix",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 15,
+      "name": "original_retest",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 16,
+      "name": "adjacent_retest",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 17,
+      "name": "regression",
+      "status": "done",
+      "note": "22 of 22 new, 24 of 24 old"
+    },
+    {
+      "phase": 18,
+      "name": "raidtraps_update",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 19,
+      "name": "completion_gate",
+      "status": "done",
+      "note": ""
+    },
+    {
+      "phase": 20,
+      "name": "receipt",
+      "status": "done",
+      "note": ""
+    }
+  ],
+  "findings": [
+    "TRAP-0008",
+    "TRAP-0009",
+    "TRAP-0010"
+  ],
+  "open_bugs": [],
+  "tests": {
+    "log": [
+      "PASS every page: fill every field, restart, read it back, correct it, export it, and the first version stays 15.5s",
+      "PASS one tap with everything blank is a whole entry on every page 5.0s",
+      "PASS nothing readable on disk, sizes and nonces give nothing away, separate code can read it with the PIN 1.0s",
+      "PASS wrong PIN stays out, waits grow, nothing is wiped; changing the PIN works 1.9s",
+      "PASS a tampered or swapped record is refused, kept, and the rest still opens 1.2s",
+      "PASS leaving locks it, keeps half-written words, and clears the screen; idle locks too 2.2s",
+      "PASS locked phone can write any page but read none 1.2s",
+      "PASS backup moves to a new phone, merges once, wrong passphrase refused, original untouched 2.3s",
+      "PASS backups from the older craving tracker come across 2.0s",
+      "PASS \"I used\" and Work the Case change no earlier record, and only offer 1.1s",
+      "PASS Red-Flag Door: one tap from every screen, locked, offline, all numbers, nothing personal 1.6s",
+      "PASS without the PIN: only what was switched on shows, and it goes away when switched off 2.1s",
+      "PASS Truth Gate: lines move, keep where they were, and assumptions get settled by the person 1.3s",
+      "PASS archive hides, never erases, and comes back 1.2s",
+      "PASS the helpers: 48 hours, counts from the record, treatments, side effects, group, overlap, patterns, show someone 10.5s",
+      "PASS phone shell: the lock is tied to the phone key, and saving a file goes through the shell 2.8s",
+      "PASS looks: every setting sticks, 48px targets, no sideways scroll at 36px, no pink or purple, never leaves the phone 4.3s",
+      "PASS rough handling: script text stays text, huge notes, odd characters, future dates, bad backup files, two tabs, thousands of records 33.1s",
+      "PASS adding to a one-page sheet while locked keeps what was on it, and locked details keep the passports 2.0s",
+      "PASS picking or saving a file never leaves the door open after you come back to the app 2.2s",
+      "PASS no shame words, streaks or scores on any screen 3.6s",
+      "PASS every field printed in docs/WORKING_PAGES.md is on its page 2.2s",
+      "22/22",
+      "recovery.test.mjs: 24 of 24"
+    ]
+  },
+  "evidence_sha256": {
+    "app/index.html": "275270adeab5d33afc73b990b5bc75b74850d4f4f5210c169d325ea039adb287",
+    "app/sw.js": "79cb19a8084fe150ecc94394a05c969f647be3be8713b81f782361de4d33121d",
+    "app/app.webmanifest": "33500bf24fd3f7555c33109cef25cfc9352a538cb83fcd8c290c12c26aa4dc53",
+    "tests/companion.test.mjs": "6d42b4b74e94a5a25c13a5b02c42213cb93edec63fa9662ebcff01f78ffb2fe5",
+    "tests/recovery.test.mjs": "bc3247b21004e0c1c9abb88b5d63e7a5335f3ea9af05969ac1c5d50f068f2a6f",
+    "docs/WORKING_PAGES.md": "5cd1e7aca060b06eafe47ade6e99d1d9078c619b66bd32bf69908eb2a3bb795c"
+  },
+  "completion_gate": {
+    "terminal_state": "HOLD_UNTESTABLE",
+    "reason": "Works in desktop Chrome at phone size. Not run on a real phone and no APK exists yet, so PASS is not claimed.",
+    "next_required_action": "Build the Android shell in docs/HANDOFF.md, then test on the phone"
+  },
+  "receipt_hash": "0354e6c34e69fabf1097adeed3c633f09a98c69eedd636754c075d6484a41dac"
+}

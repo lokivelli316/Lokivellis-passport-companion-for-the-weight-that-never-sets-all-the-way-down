@@ -1,0 +1,78 @@
+{
+ "trap_id": "TRAP-0001",
+ "title": "Private content stays on screen after lock",
+ "bug_family": "security",
+ "trap_type": "state_persistence",
+ "root_cause": "lock() cleared memory but redrew only some screens",
+ "affected_components": [
+  "recovery.html"
+ ],
+ "severity": "high",
+ "impact": "Contact name still shown",
+ "origin": "found before release",
+ "reproduction": "Open with a saved contact, tap Craving, lock",
+ "expected": "No private text visible",
+ "observed": "Contact name still shown",
+ "evidence": [
+  {
+   "kind": "browser test failed, then passed",
+   "provenance": "DETERMINISTICALLY_VERIFIED"
+  }
+ ],
+ "source_locations": [
+  {
+   "file": "recovery.html",
+   "symbol": "lock()"
+  },
+  {
+   "file": "recovery.html",
+   "symbol": "VIEWS.moment"
+  },
+  {
+   "file": "recovery.html",
+   "symbol": "VIEWS.used"
+  },
+  {
+   "file": "recovery.html",
+   "symbol": "VIEWS.earlier"
+  }
+ ],
+ "shared_mechanism": "A list of screens to redraw that must be kept in step by hand",
+ "likely_sibling_locations": [
+  "lock()",
+  "VIEWS.moment",
+  "VIEWS.used",
+  "VIEWS.earlier"
+ ],
+ "bug_hop_search_history": [
+  {
+   "run_id": "RS-20261223-recovery-01",
+   "note": "Sibling FOUND: From earlier form kept typed text on screen. Fixed."
+  }
+ ],
+ "fix_history": [
+  {
+   "run_id": "RS-20261223-recovery-01",
+   "fix": "Every screen except Now is rebuilt on lock; the From earlier form saves and clears its text"
+  }
+ ],
+ "original_failure_retest": {
+  "test": "locking takes private names off every screen",
+  "result": "pass"
+ },
+ "neighbor_retest": {
+  "test": "from-earlier words are hidden and kept when it locks, once",
+  "result": "pass"
+ },
+ "regression_added": "locking takes private names off every screen",
+ "false_positive_history": [],
+ "last_verified_version": "6c094e7e54cd40a16664fd6fa0a2966650f44626add87bd2886b3533e1f56a54",
+ "last_verified_commit": "see git log for this file",
+ "run_ids": [
+  "RS-20261223-recovery-01"
+ ],
+ "created_at": "2026-12-24T01:54:11+00:00",
+ "updated_at": "2026-12-24T01:54:11+00:00",
+ "uncertainty": "Not reproduced on a real phone",
+ "state": "RESOLVED"
+}
