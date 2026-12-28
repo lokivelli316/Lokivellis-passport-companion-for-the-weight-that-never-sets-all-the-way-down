@@ -45,7 +45,7 @@ android {
     androidResources { ignoreAssetsPattern = "!.git:!.DS_Store:!*~" }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     dependenciesInfo { includeInApk = false; includeInBundle = false }
-    lint { abortOnError = true; checkReleaseBuilds = false }
+    lint { abortOnError = true; textReport = true; checkReleaseBuilds = false }
 }
 
 dependencies { implementation("androidx.webkit:webkit:1.14.0") }

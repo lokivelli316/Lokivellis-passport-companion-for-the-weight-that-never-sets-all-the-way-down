@@ -1,5 +1,6 @@
 package com.lokivelli.passport;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -218,7 +219,8 @@ public final class MainActivity extends Activity {
         super.onDestroy();
     }
 
-    @SuppressWarnings("deprecation") @Override public void onBackPressed() { back(); } // Android 12 and older
+    // Android 12 and older. Newer phones use the callback registered in onCreate, which is what this lint check asks for.
+    @SuppressLint("GestureBackNavigation") @SuppressWarnings("deprecation") @Override public void onBackPressed() { back(); }
 
     private void back() {
         if (web == null) { finish(); return; }
