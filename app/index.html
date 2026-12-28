@@ -34,7 +34,8 @@ label{display:block;margin:.8rem 0;font-weight:600}label.tick{display:flex;gap:.
 .card{border:2px solid var(--line);border-radius:.8rem;background:var(--card);padding:.8rem;margin:.8rem 0}.card.hot{border-color:var(--c)}
 .chips{display:flex;flex-wrap:wrap;gap:.5rem}button[aria-pressed=true]{background:var(--b);color:var(--bg);border-color:var(--b)}
 #state{display:flex;justify-content:space-between;align-items:center;gap:.6rem;border-bottom:2px solid var(--line);padding-bottom:.5rem}
-#say{position:sticky;top:0;z-index:2;background:var(--b);color:var(--bg);font-weight:700;padding:.6rem .8rem;border-radius:.6rem;margin:.5rem 0}#say:empty{display:none}
+/* Messages float over the page. If they took up room, every button would jump when one goes away, and a thumb headed for one call button would hit the next. */
+#say{position:absolute;left:.8rem;right:.8rem;bottom:calc(100% + .4rem);max-width:46rem;margin:0 auto;background:var(--b);color:var(--bg);font-weight:700;padding:.6rem .8rem;border-radius:.6rem;box-shadow:0 0 0 .2rem var(--bg)}#say:empty{display:none}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:2px solid var(--line);display:flex;justify-content:center;gap:.3rem;padding:.4rem .4rem calc(.4rem + env(safe-area-inset-bottom))}
 nav button{flex:1;max-width:11rem;padding:.3rem;font-size:min(.85rem,20px)}nav button[aria-current=page]{background:var(--a);color:var(--ink);border-color:var(--a)}
 #ring{width:min(9rem,55vw);aspect-ratio:1;margin:1.5rem auto;border-radius:50%;border:.5rem solid var(--b);transform:scale(.8);animation:breathe var(--breath) ease-in-out infinite}
@@ -57,9 +58,8 @@ summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:p
 </head>
 <body>
 <header><div id="state"><button id="back" hidden>Back</button><b id="lockword">Starting…</b><button id="lockbtn" hidden></button></div><button id="door">Red-Flag Door</button></header>
-<div id="say" role="status" aria-live="polite"></div>
 <main id="main"></main>
-<nav aria-label="Main"><button data-go="home">Now</button><button data-go="pages">Pages</button><button data-go="timeline">Timeline</button><button data-go="set">Settings</button></nav>
+<nav aria-label="Main"><div id="say" role="status" aria-live="polite"></div><button data-go="home">Now</button><button data-go="pages">Pages</button><button data-go="timeline">Timeline</button><button data-go="set">Settings</button></nav>
 <div id="paper"></div>
 <noscript>This page needs JavaScript. In an emergency call 911. For a crisis call or text 988.</noscript>
 <script>
@@ -76,7 +76,7 @@ const el = (tag, props = {}, ...kids) => {
   n.append(...kids.flat(9).filter(x => x != null && x !== false)); return n;
 };
 const btn = (label, onclick, cls = '') => el('button', { type: 'button', class: cls || null, onclick }, label);
-let sayTimer; const say = t => { $('#say').textContent = t; clearTimeout(sayTimer); sayTimer = setTimeout(() => $('#say').textContent = '', 9000); };
+let sayTimer; const say = t => { $('#say').textContent = t; clearTimeout(sayTimer); sayTimer = setTimeout(() => $('#say').textContent = '', 9000); }; $('#say').onclick = () => { $('#say').textContent = ''; };
 
 /* ---------- bytes ---------- */
 const enc = new TextEncoder(), dec = new TextDecoder();
