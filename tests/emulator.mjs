@@ -7,9 +7,12 @@ const MARK = 'zebraquilt', PIN = '482913', PHRASE = 'copperlanternriver', out = 
 const adbB = (...a) => execFileSync('adb', a, { maxBuffer: 1 << 29, timeout: 120000 }), adb = (...a) => adbB(...a).toString().trim(), sh = c => { try { return adb('shell', c); } catch (e) { return (e.stdout || '').toString().trim(); } };
 const nap = ms => new Promise(r => setTimeout(r, ms)), ok = (x, m) => { if (!x) throw new Error(m); }, shot = n => { try { fs.writeFileSync(`${shots}/${n}.png`, adbB('exec-out', 'screencap', '-p')); } catch { } };
 const un = s => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-function screen() {
+function screen(again = 5) {
   const x = sh('rm -f /sdcard/ui.xml; uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; cat /sdcard/ui.xml');
-  return [...x.matchAll(/<node ([^>]*?)\/?>/g)].map(([, a]) => { const g = k => un((a.match(new RegExp(`(?:^| )${k}="([^"]*)"`)) || [])[1] || ''), b = (g('bounds').match(/-?\d+/g) || [0, 0, 0, 0]).map(Number); return { t: g('text') || g('content-desc'), id: g('resource-id'), cls: g('class'), pkg: g('package'), pass: g('password') === 'true', b, x: (b[0] + b[2]) >> 1, y: (b[1] + b[3]) >> 1, seen: b[2] - b[0] > 4 && b[3] - b[1] > 4 }; });
+  const all = [...x.matchAll(/<node ([^>]*?)\/?>/g)].map(([, a]) => { const g = k => un((a.match(new RegExp(`(?:^| )${k}="([^"]*)"`)) || [])[1] || ''), b = (g('bounds').match(/-?\d+/g) || [0, 0, 0, 0]).map(Number); return { t: g('text') || g('content-desc'), id: g('resource-id'), cls: g('class'), pkg: g('package'), pass: g('password') === 'true', b, x: (b[0] + b[2]) >> 1, y: (b[1] + b[3]) >> 1, seen: b[2] - b[0] > 4 && b[3] - b[1] > 4 }; });
+  const stuck = all.find(n => /isn.t responding|keeps stopping/.test(n.t)), shut = all.find(n => n.t === 'Close app'); // the pretend phone's own apps, never ours: ours has to fail the test
+  if (again && stuck && shut && !/Passport/.test(stuck.t)) { console.log('   closed a pop-up:', stuck.t); sh(`input tap ${shut.x} ${shut.y}; sleep 3`); return screen(again - 1); }
+  return all;
 }
 const is = (n, w) => typeof w === 'function' ? w(n) : w instanceof RegExp ? w.test(n.t) : n.t === w;
 async function see(w, ms = 40000) { const end = Date.now() + ms; let s; do { s = screen(); const n = s.find(n => is(n, w)); if (n) return n; await nap(400); } while (Date.now() < end); throw new Error('never saw ' + w + '. On screen: ' + s.map(n => n.t).filter(Boolean).join(' | ').slice(0, 700)); }
@@ -79,6 +82,7 @@ const T = {
 const OLD = { async 'a web viewer that is too old gets a plain message, not a blank screen, and the window is marked private'() { sh(`am start -W -n ${PKG}/${ACT}`); await see(/too old to run Passport/); shot('old-phone'); ok(/fl=[^\n]*SECURE|FLAG_SECURE/.test(sh('dumpsys window windows')), 'not marked private'); sh('input keyevent 4'); await nap(1500); ok(front() !== PKG, 'back does not leave'); ok(!sh('logcat -d -b crash').includes(PKG), 'crashed'); } };
 adb('wait-for-device'); try { adb('root'); } catch { } await nap(2500); adb('wait-for-device'); sh('settings put secure immersive_mode_confirmations confirmed; settings put global window_animation_scale 0'); sh('locksettings set-disabled true');
 sh('settings put global hide_error_dialogs 1'); // the pretend phone's own home screen sometimes freezes and covers everything with a pop-up. Our own crashes are checked at the end.
+sh('input keyevent 3; sleep 15'); screen(); // let the pretend phone finish waking up
 for (const [p, f] of [[PKG, apk], [DBG, debug]]) { try { adb('uninstall', p); } catch { } adb('install', f); } adb('logcat', '-c');
 for (const [n, f] of Object.entries(+sh('getprop ro.build.version.sdk') < 33 ? OLD : T)) { if (process.env.ONLY && !n.includes(process.env.ONLY)) continue; const t = Date.now(); try { await f(); out.push(1); console.log('PASS', n, ((Date.now() - t) / 1000).toFixed(0) + 's'); } catch (e) { out.push(0); shot('FAIL-' + out.length); console.log('FAIL', n, '\n     ', String(e.message).slice(0, 1200)); } }
 { const bad = (sh('logcat -d -b crash') + sh('logcat -d -s ActivityManager:E')).split('\n').filter(l => /(Process:|ANR in|crash).*com\.lokivelli/.test(l)); out.push(bad.length ? 0 : 1); console.log(bad.length ? 'FAIL' : 'PASS', 'the app never crashed or froze', bad.slice(0, 5).join(' | ')); }
