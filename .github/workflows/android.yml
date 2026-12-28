@@ -29,15 +29,8 @@ jobs:
           KEY: ${{ secrets.PASSPORT_KEYSTORE_B64 }}
           PASS: ${{ secrets.PASSPORT_KEYSTORE_PASSWORD }}
         run: |
-          if [ -z "$KEY" ] && [ -z "$PASS" ]; then
-            if [ -f android/signing-cert.sha256 ]; then echo "::error::The permanent key is missing from GitHub Secrets. Not building with any other key."; exit 1; fi
-            echo "No permanent key yet. Building the test app only."; exit 0
-          fi
-          if [ -z "$KEY" ] || [ -z "$PASS" ]; then echo "::error::Only one of the two signing secrets is set. Both are needed."; exit 1; fi
-          umask 077
-          printf '%s' "$KEY" | tr -d '[:space:]' | base64 -d > "$RUNNER_TEMP/passport.p12" || { echo "::error::PASSPORT_KEYSTORE_B64 was not copied completely."; exit 1; }
-          PASS="$PASS" keytool -list -keystore "$RUNNER_TEMP/passport.p12" -storepass:env PASS -alias passport > /dev/null || { echo "::error::The password does not open the key, or the key was not copied completely."; exit 1; }
-          echo "PASSPORT_KEYSTORE_FILE=$RUNNER_TEMP/passport.p12" >> "$GITHUB_ENV"
+          FILE=$(android/get-key.sh "$RUNNER_TEMP/passport.p12")
+          echo "PASSPORT_KEYSTORE_FILE=$FILE" >> "$GITHUB_ENV"
       - name: Build
         env:
           PASSPORT_KEYSTORE_PASSWORD: ${{ secrets.PASSPORT_KEYSTORE_PASSWORD }}
@@ -53,22 +46,28 @@ jobs:
           cp $O/tryout/app-tryout.apk test-only/newer.apk
       - name: Check what was built
         run: |
-          B=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          for f in out/*.apk; do
-            echo "== $f"; "$B/aapt2" dump badging "$f" | grep -E "^package|^sdkVersion|^targetSdk|^application-label:|debuggable" || true
-            if "$B/aapt2" dump permissions "$f" | grep -i "permission:"; then echo "::error::$f asks for a permission"; exit 1; fi
-            if "$B/aapt2" dump badging "$f" | grep -q debuggable; then echo "::error::$f is debuggable"; exit 1; fi
-            rm -rf unpacked; mkdir unpacked; unzip -q "$f" 'assets/*' -d unpacked; diff -r app unpacked/assets && echo "assets are app/ exactly"
-            "$B/apksigner" verify --print-certs "$f" | tee certs.txt
-          done
-          if [ -f out/Passport.apk ]; then
-            GOT=$("$B/apksigner" verify --print-certs out/Passport.apk | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')
-            if [ -f android/signing-cert.sha256 ]; then
-              [ "$GOT" = "$(tr -d '[:space:]' < android/signing-cert.sha256)" ] || { echo "::error::This is not the permanent key. Updates would not install."; exit 1; }
-            else echo "::warning::First build with the permanent key. Save this line in android/signing-cert.sha256: $GOT"; fi
-            echo "**Passport.apk** is the real app, signed with the permanent key ($GOT)." >> "$GITHUB_STEP_SUMMARY"
-          fi
+          echo "Test app signed by: $(android/check-apk.sh out/Passport-TEST.apk)"
           echo "**Passport-TEST.apk** is for trying things out. Use made-up entries in it." >> "$GITHUB_STEP_SUMMARY"
+          [ -f out/Passport.apk ] || exit 0
+          GOT=$(android/check-apk.sh out/Passport.apk)
+          if [ -f android/signing-cert.sha256 ]; then
+            [ "$GOT" = "$(tr -d '[:space:]' < android/signing-cert.sha256)" ] || { echo "::error::This is not the permanent key. Updates would not install."; exit 1; }
+          else echo "::warning::First build with the permanent key. Save this line in android/signing-cert.sha256: $GOT"; fi
+          echo "**Passport.apk** is the real app, signed with the permanent key ($GOT)." >> "$GITHUB_STEP_SUMMARY"
+      - name: Rehearse the real signing with a made-up key that is thrown away
+        if: env.PASSPORT_KEYSTORE_FILE == ''
+        run: |
+          cd "$RUNNER_TEMP"; export PASS=made-up-rehearsal
+          keytool -genkeypair -alias passport -keyalg RSA -keysize 4096 -validity 36500 -storetype PKCS12 -keystore pretend.p12 -dname "CN=Passport Companion" -storepass:env PASS
+          WANT=$(keytool -list -v -keystore pretend.p12 -storepass:env PASS | sed -n 's/.*SHA256: //p' | tr -d ':' | tr 'A-F' 'a-f')
+          cd "$GITHUB_WORKSPACE"; export KEY=$(base64 -w0 "$RUNNER_TEMP/pretend.p12")
+          if PASS=wrong-one android/get-key.sh "$RUNNER_TEMP/try.p12"; then echo "::error::took a wrong password"; exit 1; fi
+          if PASS= android/get-key.sh "$RUNNER_TEMP/try.p12"; then echo "::error::took half the secrets"; exit 1; fi
+          if KEY=${KEY:0:900} android/get-key.sh "$RUNNER_TEMP/try.p12"; then echo "::error::took a cut-off key"; exit 1; fi
+          PASSPORT_KEYSTORE_FILE=$(android/get-key.sh "$RUNNER_TEMP/try.p12") PASSPORT_KEYSTORE_PASSWORD=$PASS gradle -p android --no-daemon assembleRelease
+          GOT=$(android/check-apk.sh android/app/build/outputs/apk/release/app-release.apk)
+          rm -f "$RUNNER_TEMP"/*.p12 android/app/build/outputs/apk/release/app-release.apk
+          [ "$GOT" = "$WANT" ] && echo "The real app builds and signs. Fingerprints match."
       - name: Throw away the temporary key file
         if: always()
         run: rm -f "$RUNNER_TEMP/passport.p12"
